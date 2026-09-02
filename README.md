@@ -58,7 +58,7 @@ Snapnatic requests **no host permissions**. It cannot see or touch any page unti
 
 ## Install
 
-**Chrome Web Store:** coming soon.
+**Chrome Web Store:** [Install Snapnatic](https://chromewebstore.google.com/detail/gbjoienmdbmgjlengdgiefleobipgbpn)
 
 **Manual install (any Chromium browser: Chrome, Edge, Brave, Vivaldi, Opera):**
 
