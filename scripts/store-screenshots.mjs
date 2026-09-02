@@ -1,0 +1,310 @@
+#!/usr/bin/env node
+// Snapnatic – Chrome Web Store screenshots.
+// Loads the extension into headless Chrome, captures a demo page with Snapnatic
+// for real, and composes 1280×800 store screenshots from the result. Uses only
+// Node.js built-ins and a local Chrome; ImageMagick (optional) strips the alpha
+// channel the Web Store dislikes.
+//
+//   node scripts/store-screenshots.mjs        writes dist/store/*.png
+
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { sleep, log, findChrome, waitFor, Cdp, prepareExtension, launchChrome, fetchJson, findDownloadedFile } from './e2e.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const OUT_DIR = path.join(ROOT, 'dist', 'store');
+const WIDTH = 1280;
+const HEIGHT = 800;
+
+// -----------------------------------------------------------------------------
+// Demo page: a fictional magazine article, tall enough for several frames
+// -----------------------------------------------------------------------------
+
+const DEMO_HTML = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>A slow week on the Baltic coast – Fieldnotes</title>
+<style>
+  :root { --ink: #1d1a17; --muted: #6c655c; --paper: #fbf8f2; --accent: #2f6f5e; --sand: #e9dcc5; --sea: #6ea6b8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; color: var(--ink); background: var(--paper); font-size: 20px; line-height: 1.6; }
+  .nav { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 18px 64px; background: rgba(251,248,242,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid #e2d9c9; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .brand { font-weight: 800; font-size: 22px; letter-spacing: -0.02em; }
+  .nav ul { display: flex; gap: 32px; list-style: none; margin: 0; padding: 0; font-size: 15px; color: var(--muted); }
+  .nav .cta { padding: 10px 18px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 14px; font-weight: 600; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 32px; }
+  .kicker { margin: 72px 0 12px; font-family: system-ui, sans-serif; font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1 { font-size: 66px; line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 24px; font-weight: 500; }
+  .standfirst { font-size: 26px; line-height: 1.4; color: var(--muted); margin: 0 0 28px; }
+  .meta { display: flex; gap: 18px; align-items: center; font-family: system-ui, sans-serif; font-size: 14px; color: var(--muted); margin-bottom: 48px; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, #d9a066, #7a4b2a); }
+  .photo { position: relative; height: 520px; border-radius: 20px; overflow: hidden; background: linear-gradient(180deg, #cfe3ea 0%, #9cc4d1 42%, #6ea6b8 43%, #4f8fa3 70%, #e9dcc5 70.5%, #d8c7a8 100%); }
+  .photo::before { content: ""; position: absolute; left: 12%; top: 14%; width: 120px; height: 120px; border-radius: 50%; background: #fff3d6; box-shadow: 0 0 60px 20px rgba(255,243,214,0.6); }
+  .photo::after { content: ""; position: absolute; right: 8%; bottom: 22%; width: 260px; height: 80px; border-radius: 40px 40px 8px 8px; background: #2b3a3f; opacity: 0.85; }
+  .wide { max-width: 1152px; margin: 0 auto; padding: 0 32px; }
+  .caption { font-family: system-ui, sans-serif; font-size: 13px; color: var(--muted); margin: 12px 0 56px; }
+  p { margin: 0 0 28px; }
+  p.lead::first-letter { float: left; font-size: 84px; line-height: 0.8; padding: 8px 10px 0 0; color: var(--accent); }
+  h2 { font-size: 34px; margin: 56px 0 20px; font-weight: 500; letter-spacing: -0.01em; }
+  blockquote { margin: 48px 0; padding: 8px 0 8px 28px; border-left: 4px solid var(--accent); font-size: 30px; line-height: 1.35; font-style: italic; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 56px auto; }
+  .grid div { height: 240px; border-radius: 16px; }
+  .g1 { background: linear-gradient(160deg, #f1e4c9, #c9a978); }
+  .g2 { background: linear-gradient(160deg, #a9cfd9, #3f7a8c); }
+  .g3 { background: linear-gradient(160deg, #d6e3d0, #4f7d62); }
+  .card { margin: 72px auto; padding: 44px 48px; border-radius: 20px; background: var(--sand); font-family: system-ui, sans-serif; }
+  .card h3 { margin: 0 0 8px; font-size: 26px; letter-spacing: -0.01em; }
+  .card p { margin: 0 0 20px; color: var(--muted); font-size: 17px; }
+  .card form { display: flex; gap: 12px; }
+  .card input { flex: 1; padding: 14px 18px; border: 1px solid #c9b995; border-radius: 12px; font-size: 16px; background: #fff; }
+  .card button { padding: 14px 24px; border: 0; border-radius: 12px; background: var(--ink); color: #fff; font-size: 16px; font-weight: 600; }
+  footer { margin-top: 96px; padding: 48px 64px 64px; background: var(--ink); color: #cfc7bb; font-family: system-ui, sans-serif; font-size: 14px; display: flex; justify-content: space-between; }
+  footer b { color: #fff; font-size: 18px; display: block; margin-bottom: 8px; }
+  footer ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 40px; }
+</style></head>
+<body>
+<nav class="nav"><span class="brand">Fieldnotes</span><ul><li>Journal</li><li>Places</li><li>Recipes</li><li>About</li></ul><span class="cta">Subscribe</span></nav>
+<div class="wrap">
+  <p class="kicker">Journal · Issue 14</p>
+  <h1>A slow week on the Baltic coast</h1>
+  <p class="standfirst">Seven days of walking, wind and very little else. Notes on what happens when the schedule finally runs out.</p>
+  <div class="meta"><span class="avatar"></span><span><b>Mara Lindqvist</b> · 11 min read · September 2026</span></div>
+</div>
+<div class="wide"><div class="photo"></div><p class="caption">Low tide at Ahrenshoop, just after six in the morning.</p></div>
+<div class="wrap">
+  <p class="lead">The first thing you notice is the sound. Not the sea, which is quieter than you expect, but the reeds. They run for miles along the lagoon side of the peninsula and they never stop moving, a dry, papery hiss that follows you all the way from the ferry to the village.</p>
+  <p>We had booked a small house at the end of a sand track with no particular plan beyond walking. The house came with two bicycles, a shelf of damp paperbacks and a kitchen window that looked straight into the dunes. On the first evening we cooked pasta, watched the light go and were asleep by nine.</p>
+  <p>It takes about two days for a week like this to work. The first day you check your phone at the usual intervals. The second you check it less, mostly out of habit. By the third morning the habit has gone and what replaces it is a kind of attention that is hard to describe without sounding precious: the tide tables pinned to the door, the weather on the horizon, the exact moment the bakery opens.</p>
+  <blockquote>“Nothing happens here, and it happens all day long.”</blockquote>
+  <h2>Walking the outer beach</h2>
+  <p>The outer beach faces open water and gets the full weight of the wind. It is wide, hard-packed and almost empty in September. We walked it every morning, heading north with the sun on our right and turning back when the cliffs began, a round trip of about twelve kilometres that never once felt long.</p>
+  <p>Along the way there are things to collect: sea glass, a few pieces of amber if you are lucky, the small flat stones that skip best. There are also things to watch: cormorants drying their wings on the groynes, a seal that appeared on the fourth day and stayed, the fishing boats that go out at dawn and come back before we had finished breakfast.</p>
+</div>
+<div class="wide"><div class="grid"><div class="g1"></div><div class="g2"></div><div class="g3"></div></div></div>
+<div class="wrap">
+  <h2>What we ate</h2>
+  <p>Smoked fish, mostly, from the hut by the harbour that sells whatever came in that morning. Rye bread from the bakery. Apples from a stall with an honesty box. On the last night the neighbours brought over a bucket of plums and we made a tart that was better than it had any right to be.</p>
+  <p>None of this was planned. That, in the end, was the point. A week with nothing in it turns out to be full of things, they are just smaller and slower than the ones we usually make room for.</p>
+  <div class="card"><h3>Get the next issue</h3><p>One letter a month. Places, recipes and long walks. No noise.</p><form><input placeholder="you@example.com"><button type="button">Subscribe</button></form></div>
+</div>
+<footer><div><b>Fieldnotes</b>Slow travel, written down.</div><ul><li>Journal</li><li>Places</li><li>Recipes</li><li>Imprint</li><li>Privacy</li></ul></footer>
+</body></html>`;
+
+// -----------------------------------------------------------------------------
+// Hero composition, in the same neo-brutalist style as the options page
+// -----------------------------------------------------------------------------
+
+function heroHtml({ fullWidth, fullHeight }) {
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Snapnatic – store screenshot</title>
+<style>
+  :root { --bg: #f7eedb; --paper: #fffaf0; --white: #fffdf8; --ink: #16130f; --muted: #6b6255; --orange: #ff7a1a; --yellow: #ffd43b; --mint: #9be7c4; --pink: #ffb3c7; --sky: #a8d8ff;
+    --border: 3px solid var(--ink); --shadow: 8px 8px 0 var(--ink); --shadow-sm: 4px 4px 0 var(--ink);
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: ${WIDTH}px; height: ${HEIGHT}px; overflow: hidden; }
+  body { position: relative; font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased;
+    background: radial-gradient(circle at 10% 0%, rgba(255,122,26,0.18), transparent 40%), radial-gradient(circle at 100% 15%, rgba(255,212,59,0.26), transparent 38%), var(--bg); }
+
+  .copy { position: absolute; left: 60px; top: 116px; width: 480px; }
+  .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 44px; }
+  .brand img { width: 64px; height: 64px; border-radius: 17px; border: var(--border); box-shadow: var(--shadow-sm); background: var(--orange); }
+  .brand span { font-size: 30px; font-weight: 900; letter-spacing: -0.03em; }
+  h1 { margin: 0 0 22px; font-size: 64px; line-height: 1.0; font-weight: 900; letter-spacing: -0.04em; }
+  h1 mark { background: none; color: inherit; position: relative; white-space: nowrap; }
+  h1 mark::before { content: ""; position: absolute; left: -6px; right: -6px; bottom: 9px; height: 28px; background: var(--yellow); border-radius: 6px; z-index: -1; transform: rotate(-1.2deg); }
+  .sub { margin: 0 0 30px; font-size: 21px; line-height: 1.45; color: var(--muted); font-weight: 500; }
+  .sub b { color: var(--ink); font-weight: 700; }
+  .stats { display: flex; gap: 12px; margin: 0 0 34px; padding: 0; list-style: none; }
+  .stat { display: flex; align-items: baseline; gap: 7px; padding: 9px 14px 9px 12px; background: var(--white); border: var(--border); border-radius: 999px; box-shadow: var(--shadow-sm); font-size: 14px; font-weight: 700; }
+  .stat em { font-style: normal; font-size: 20px; font-weight: 900; color: var(--orange); }
+  .how { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: var(--muted); }
+  kbd { display: inline-block; min-width: 34px; padding: 6px 10px; text-align: center; font-family: var(--font); font-size: 14px; font-weight: 800; color: var(--ink); background: var(--white); border: var(--border); border-radius: 9px; box-shadow: 3px 3px 0 var(--ink); }
+  .how .plus { font-weight: 900; }
+  .how .or { margin-left: 6px; }
+
+  .full { position: absolute; right: 60px; top: 56px; height: ${HEIGHT - 112}px; border: var(--border); border-radius: 16px; box-shadow: var(--shadow); background: #fff; display: block; }
+  .tag { position: absolute; right: 44px; top: ${HEIGHT - 84}px; padding: 8px 14px; background: var(--yellow); border: var(--border); border-radius: 999px; box-shadow: var(--shadow-sm); font-family: var(--mono); font-size: 13px; font-weight: 700; transform: rotate(-2deg); white-space: nowrap; }
+
+  .browser { position: absolute; left: 574px; top: 236px; width: 440px; border: var(--border); border-radius: 18px; background: var(--white); box-shadow: var(--shadow); overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border-bottom: var(--border); background: var(--paper); }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--ink); background: var(--white); }
+  .dots i:nth-child(1) { background: #ff5c5c; } .dots i:nth-child(2) { background: var(--yellow); } .dots i:nth-child(3) { background: var(--mint); }
+  .url { flex: 1; height: 26px; margin-left: 4px; padding: 0 12px; display: flex; align-items: center; font-size: 12px; font-weight: 600; color: var(--muted); background: var(--white); border: 2px solid var(--ink); border-radius: 999px; }
+  .action { position: relative; width: 30px; height: 30px; }
+  .action img { width: 26px; height: 26px; border-radius: 7px; border: 2px solid var(--ink); background: var(--orange); }
+  .badge { position: absolute; right: -8px; bottom: -6px; padding: 1px 5px; font-size: 10px; font-weight: 900; color: var(--ink); background: var(--orange); border: 2px solid var(--ink); border-radius: 999px; }
+  .viewport { display: block; width: 100%; height: auto; }
+</style></head>
+<body>
+  <div class="copy">
+    <div class="brand"><img src="/assets/icon.svg" alt=""><span>Snapnatic</span></div>
+    <h1>One click.<br><mark>The whole page.</mark></h1>
+    <p class="sub">Full-page screenshots as <b>PNG</b> or <b>JPG</b>, saved straight to your downloads. No popup, no upload, no account.</p>
+    <ul class="stats">
+      <li class="stat"><em>0</em> network requests</li>
+      <li class="stat"><em>0</em> dependencies</li>
+      <li class="stat"><em>0</em> trackers</li>
+    </ul>
+    <p class="how"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>S</kbd><span class="or">or click the icon</span></p>
+  </div>
+
+  <img class="full" src="/assets/full.png" alt="">
+  <span class="tag">fieldnotes-journal-baltic.png · ${fullWidth} × ${fullHeight}</span>
+
+  <div class="browser">
+    <div class="bar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="url">fieldnotes.example/journal/baltic-coast</span>
+      <span class="action"><img src="/assets/icon.svg" alt=""><span class="badge">62%</span></span>
+    </div>
+    <img class="viewport" src="/assets/viewport.png" alt="">
+  </div>
+</body></html>`;
+}
+
+// -----------------------------------------------------------------------------
+// Local server for the demo page, the composition and its assets
+// -----------------------------------------------------------------------------
+
+const assets = new Map();
+let heroPage = '';
+
+function startServer() {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      const url = req.url.split('?')[0];
+      if (url === '/demo') {
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        res.end(DEMO_HTML);
+      } else if (url === '/hero') {
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+        res.end(heroPage);
+      } else if (assets.has(url)) {
+        const { type, body } = assets.get(url);
+        res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store' });
+        res.end(body);
+      } else {
+        res.writeHead(404);
+        res.end();
+      }
+    });
+    server.listen(0, '127.0.0.1', () => resolve(server));
+  });
+}
+
+// -----------------------------------------------------------------------------
+// Output
+// -----------------------------------------------------------------------------
+
+function hasMagick() {
+  try { execFileSync('magick', ['-version'], { stdio: 'ignore' }); return true; } catch { return false; }
+}
+
+function pngSize(buffer) {
+  return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+}
+
+function savePng(file, base64, magick) {
+  const buffer = Buffer.from(base64, 'base64');
+  const { width, height } = pngSize(buffer);
+  if (width !== WIDTH || height !== HEIGHT) throw new Error(`${path.basename(file)} is ${width}×${height}, expected ${WIDTH}×${HEIGHT}`);
+  if (magick) {
+    const tmp = `${file}.rgba.png`;
+    fs.writeFileSync(tmp, buffer);
+    execFileSync('magick', [tmp, '-alpha', 'off', `PNG24:${file}`]);
+    fs.rmSync(tmp);
+  } else {
+    fs.writeFileSync(file, buffer);
+  }
+  log(`wrote ${path.relative(ROOT, file)} (${width}×${height}${magick ? ', no alpha' : ''})`);
+}
+
+// -----------------------------------------------------------------------------
+
+async function main() {
+  const chromeBin = findChrome();
+  const magick = hasMagick();
+  if (!magick) console.warn('[store] ImageMagick not found; PNGs keep their alpha channel.');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'snapnatic-store-'));
+  const extensionDir = path.join(tmp, 'ext');
+  const profileDir = path.join(tmp, 'profile');
+  const downloadDir = path.join(tmp, 'downloads');
+  fs.mkdirSync(downloadDir, { recursive: true });
+  fs.mkdirSync(OUT_DIR, { recursive: true });
+  prepareExtension(extensionDir);
+  assets.set('/assets/icon.svg', { type: 'image/svg+xml', body: fs.readFileSync(path.join(ROOT, 'icons/snapnatic.svg')) });
+
+  const server = await startServer();
+  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  const port = 20000 + Math.floor(Math.random() * 20000);
+  log('Chrome:', chromeBin);
+  const chrome = launchChrome(chromeBin, { extensionDir, profileDir, downloadDir, port });
+  let cdp = null;
+
+  const shot = (session) => cdp.send('Page.captureScreenshot', { format: 'png' }, session).then((r) => r.data);
+  const open = async (url) => {
+    const { targetId } = await cdp.send('Target.createTarget', { url });
+    const session = await cdp.attach(targetId);
+    await waitFor(() => cdp.evaluate(session, `location.href === ${JSON.stringify(url)} && document.readyState === "complete"`), { label: url });
+    return { targetId, session };
+  };
+  const fit = (session) => cdp.send('Emulation.setDeviceMetricsOverride', { width: WIDTH, height: HEIGHT, deviceScaleFactor: 1, mobile: false }, session);
+  const settled = (session) => cdp.evaluate(session, 'Promise.all([...document.images].map((i) => i.decode())).then(() => document.fonts.ready).then(() => true)');
+
+  try {
+    const version = await waitFor(() => fetchJson(`http://127.0.0.1:${port}/json/version`).catch(() => null), { label: 'DevTools endpoint' });
+    cdp = await Cdp.connect(version.webSocketDebuggerUrl);
+    const swTarget = await waitFor(async () => {
+      const { targetInfos } = await cdp.send('Target.getTargets');
+      return targetInfos.find((t) => t.type === 'service_worker' && t.url.includes('background.js')) || null;
+    }, { label: 'extension service worker' });
+    const extensionId = new URL(swTarget.url).host;
+    log('Extension id:', extensionId);
+
+    // 2 · Settings page, as is.
+    const options = await open(`chrome-extension://${extensionId}/options/options.html`);
+    await fit(options.session);
+    await settled(options.session);
+    await sleep(400);
+    savePng(path.join(OUT_DIR, 'screenshot-2-settings.png'), await shot(options.session), magick);
+
+    // 1 · Demo page: viewport shot for the browser mock, then a real Snapnatic capture.
+    const demoUrl = `${baseUrl}/demo`;
+    const demo = await open(demoUrl);
+    await settled(demo.session);
+    await sleep(400);
+    const viewport = await cdp.evaluate(demo.session, '({ w: innerWidth, h: innerHeight, page: document.documentElement.scrollHeight })');
+    log(`demo page: viewport ${viewport.w}×${viewport.h}, height ${viewport.page}`);
+    assets.set('/assets/viewport.png', { type: 'image/png', body: Buffer.from(await shot(demo.session), 'base64') });
+
+    const result = await cdp.evaluate(options.session, `chrome.runtime.sendMessage(${JSON.stringify({ e2e: true, url: demoUrl, settings: { format: 'png', saveMode: 'default', filenamePattern: '{slug}' } })})`);
+    if (!result || !result.ok || result.badge === '!') throw new Error(`capture failed: ${result && (result.error || result.title)}`);
+    const file = await findDownloadedFile(downloadDir, '.png');
+    const full = fs.readFileSync(file);
+    const size = pngSize(full);
+    log(`snapnatic capture: ${size.width}×${size.height} (${path.basename(file)})`);
+    assets.set('/assets/full.png', { type: 'image/png', body: full });
+    await cdp.send('Target.closeTarget', { targetId: demo.targetId });
+
+    heroPage = heroHtml({ fullWidth: size.width, fullHeight: size.height });
+    const hero = await open(`${baseUrl}/hero`);
+    await fit(hero.session);
+    await settled(hero.session);
+    await sleep(300);
+    savePng(path.join(OUT_DIR, 'screenshot-1-hero.png'), await shot(hero.session), magick);
+  } finally {
+    if (cdp) cdp.close();
+    chrome.kill('SIGKILL');
+    server.close();
+    if (!process.env.KEEP_TMP) fs.rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
+main().catch((err) => {
+  console.error('[store] fatal:', err);
+  process.exit(1);
+});

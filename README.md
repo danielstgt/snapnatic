@@ -147,6 +147,7 @@ snapnatic/
 | Same, at Retina scale (device scale factor 2) | `E2E_DPR=2 node scripts/e2e.mjs` |
 | Re-render icons from the SVG | `scripts/build-icons.sh` |
 | Build the Web Store zip | `scripts/package.sh` |
+| Render the Web Store screenshots (1280 × 800) into `dist/store/` | `node scripts/store-screenshots.mjs` |
 
 The scripts need only Node.js (22+) and a local browser. Nothing is downloaded.
 

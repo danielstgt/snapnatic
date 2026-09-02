@@ -609,7 +609,12 @@ async function main() {
   log('All tests passed');
 }
 
-main().catch((err) => {
-  console.error('[e2e] fatal:', err);
-  process.exit(1);
-});
+export { sleep, log, findChrome, waitFor, Cdp, prepareExtension, launchChrome, fetchJson, findDownloadedFile };
+
+// Run the suite only when executed directly; scripts/store-screenshots.mjs imports the helpers.
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((err) => {
+    console.error('[e2e] fatal:', err);
+    process.exit(1);
+  });
+}
