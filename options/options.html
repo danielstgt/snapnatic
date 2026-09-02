@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="optTitle">Snapnatic settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to settings</a>
+
+  <header class="hero">
+    <img class="hero__logo" src="../icons/snapnatic.svg" width="112" height="112" alt="">
+    <div class="hero__text">
+      <h1 class="hero__title">Snapnatic <span class="hero__version" id="version"></span></h1>
+      <p class="hero__tagline" data-i18n="tagline"></p>
+    </div>
+  </header>
+
+  <main id="main" class="stack">
+
+    <!-- 1 · Save location -->
+    <section class="card" aria-labelledby="h-location">
+      <h2 class="card__title" id="h-location"><span class="num num--orange">1</span><span data-i18n="secLocation"></span></h2>
+
+      <div class="choices" role="radiogroup" aria-labelledby="h-location">
+        <label class="choice">
+          <input type="radio" name="saveMode" value="default">
+          <span class="choice__mark" aria-hidden="true"></span>
+          <span class="choice__body">
+            <strong data-i18n="locDefaultTitle"></strong>
+            <small data-i18n="locDefaultDesc"></small>
+          </span>
+        </label>
+
+        <label class="choice">
+          <input type="radio" name="saveMode" value="folder">
+          <span class="choice__mark" aria-hidden="true"></span>
+          <span class="choice__body">
+            <strong data-i18n="locFolderTitle"></strong>
+            <small data-i18n="locFolderDesc"></small>
+            <span class="folder-row">
+              <span class="folder-row__prefix">Downloads /</span>
+              <input class="input input--inline" type="text" id="folder" data-i18n-placeholder="locFolderPlaceholder" autocomplete="off" spellcheck="false" maxlength="200">
+            </span>
+          </span>
+        </label>
+
+        <label class="choice">
+          <input type="radio" name="saveMode" value="ask">
+          <span class="choice__mark" aria-hidden="true"></span>
+          <span class="choice__body">
+            <strong data-i18n="locAskTitle"></strong>
+            <small data-i18n="locAskDesc"></small>
+          </span>
+        </label>
+      </div>
+
+      <p class="hint" data-i18n="locHint"></p>
+    </section>
+
+    <!-- 2 · Format -->
+    <section class="card" aria-labelledby="h-format">
+      <h2 class="card__title" id="h-format"><span class="num num--pink">2</span><span data-i18n="secFormat"></span></h2>
+
+      <div class="tiles" role="radiogroup" aria-labelledby="h-format">
+        <label class="tile">
+          <input type="radio" name="format" value="png">
+          <span class="tile__big" data-i18n="fmtPngTitle"></span>
+          <small data-i18n="fmtPngDesc"></small>
+        </label>
+        <label class="tile">
+          <input type="radio" name="format" value="jpeg">
+          <span class="tile__big" data-i18n="fmtJpgTitle"></span>
+          <small data-i18n="fmtJpgDesc"></small>
+        </label>
+      </div>
+
+      <div class="quality" id="quality-row" hidden>
+        <label class="quality__label" for="jpegQuality"><span data-i18n="fmtQuality"></span> <output class="quality__value" id="quality-value" for="jpegQuality">92</output></label>
+        <input class="range" type="range" id="jpegQuality" min="50" max="100" step="1" value="92">
+      </div>
+    </section>
+
+    <!-- 3 · File name -->
+    <section class="card" aria-labelledby="h-filename">
+      <h2 class="card__title" id="h-filename"><span class="num num--mint">3</span><span data-i18n="secFilename"></span></h2>
+
+      <label class="field-label" for="pattern" data-i18n="fnPatternLabel"></label>
+      <div class="pattern-row">
+        <input class="input input--mono" type="text" id="pattern" autocomplete="off" spellcheck="false" maxlength="200">
+        <button class="btn btn--ghost" type="button" id="reset-pattern" data-i18n="fnReset"></button>
+      </div>
+
+      <p class="chips__label" data-i18n="fnPlaceholders"></p>
+      <div class="chips" id="chips"></div>
+
+      <p class="field-label" data-i18n="fnPreview"></p>
+      <div class="preview"><code id="preview"></code></div>
+
+      <p class="hint" data-i18n="fnHint"></p>
+    </section>
+
+    <!-- 4 · Shortcut -->
+    <section class="card" aria-labelledby="h-shortcut">
+      <h2 class="card__title" id="h-shortcut"><span class="num num--sky">4</span><span data-i18n="secShortcut"></span></h2>
+      <div class="shortcut">
+        <p class="shortcut__current"><span data-i18n="scCurrent"></span>: <kbd id="shortcut"></kbd></p>
+        <button class="btn" type="button" id="change-shortcut" data-i18n="scChange"></button>
+      </div>
+      <p class="hint" data-i18n="scHint"></p>
+    </section>
+
+    <!-- Privacy -->
+    <section class="card card--privacy" aria-labelledby="h-privacy">
+      <h2 class="card__title" id="h-privacy"><span class="num num--ink">&#10003;</span><span data-i18n="secPrivacy"></span></h2>
+      <p class="privacy__text" data-i18n="privacyText"></p>
+      <ul class="stats">
+        <li class="stat"><span class="stat__value">0</span><span class="stat__label" data-i18n="statRequests"></span></li>
+        <li class="stat"><span class="stat__value">0</span><span class="stat__label" data-i18n="statDeps"></span></li>
+        <li class="stat"><span class="stat__value">0</span><span class="stat__label" data-i18n="statTrackers"></span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer__links">
+      <a id="link-source" href="https://github.com/danielstgt/snapnatic" target="_blank" rel="noopener" data-i18n="footerSource"></a>
+      <span aria-hidden="true">·</span>
+      <a href="https://github.com/danielstgt/snapnatic/blob/main/LICENSE" target="_blank" rel="noopener" data-i18n="footerLicense"></a>
+    </nav>
+    <button class="btn btn--ghost btn--small" type="button" id="reset-all" data-i18n="footerResetAll"></button>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" data-i18n="saved"></div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>

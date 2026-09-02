@@ -1,0 +1,179 @@
+{
+  "extName": {
+    "message": "Snapnatic – Full Page Screenshot"
+  },
+  "extDescription": {
+    "message": "One click, whole page. Full-page screenshots as PNG or JPG. Privacy first, zero dependencies, no tracking."
+  },
+  "actionTitle": {
+    "message": "Snapnatic – capture full page"
+  },
+  "optTitle": {
+    "message": "Snapnatic settings"
+  },
+  "tagline": {
+    "message": "One click. The whole page. Nothing else."
+  },
+  "secLocation": {
+    "message": "Save location"
+  },
+  "locDefaultTitle": {
+    "message": "Chrome download folder"
+  },
+  "locDefaultDesc": {
+    "message": "Screenshots land wherever Chrome saves your downloads."
+  },
+  "locFolderTitle": {
+    "message": "Subfolder inside Downloads"
+  },
+  "locFolderDesc": {
+    "message": "Keeps screenshots tidy in their own folder. Nested folders like snaps/work work too."
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "Ask every time"
+  },
+  "locAskDesc": {
+    "message": "Opens the system save dialog for every capture, so you can pick any location."
+  },
+  "locHint": {
+    "message": "Chrome only lets extensions write inside its download folder. Choose “Ask every time” to save anywhere else."
+  },
+  "secFormat": {
+    "message": "Image format"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "Lossless and pixel-perfect. Larger files. Recommended."
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "Much smaller files with slight compression."
+  },
+  "fmtQuality": {
+    "message": "JPG quality"
+  },
+  "secFilename": {
+    "message": "File name"
+  },
+  "fnPatternLabel": {
+    "message": "Pattern"
+  },
+  "fnPlaceholders": {
+    "message": "Click to insert"
+  },
+  "fnPreview": {
+    "message": "Preview"
+  },
+  "fnReset": {
+    "message": "Reset"
+  },
+  "fnHint": {
+    "message": "Everything becomes a safe slug: lowercase, ASCII only, no special characters. Umlauts are transliterated (ä → ae)."
+  },
+  "phSlug": {
+    "message": "host + path"
+  },
+  "phHost": {
+    "message": "host name"
+  },
+  "phPath": {
+    "message": "path only"
+  },
+  "phTitle": {
+    "message": "page title"
+  },
+  "phDate": {
+    "message": "YYYY-MM-DD"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "date + time"
+  },
+  "secShortcut": {
+    "message": "Keyboard shortcut"
+  },
+  "scCurrent": {
+    "message": "Current shortcut"
+  },
+  "scNone": {
+    "message": "not set"
+  },
+  "scChange": {
+    "message": "Change in Chrome"
+  },
+  "scHint": {
+    "message": "Chrome manages extension shortcuts on its own settings page."
+  },
+  "secPrivacy": {
+    "message": "Privacy first"
+  },
+  "privacyText": {
+    "message": "Snapnatic never talks to the internet. No tracking, no analytics, no accounts, no external code, no dependencies. Everything happens on your machine."
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "footerSource": {
+    "message": "Source code"
+  },
+  "footerLicense": {
+    "message": "MIT license"
+  },
+  "footerResetAll": {
+    "message": "Reset all settings"
+  },
+  "toastSaved": {
+    "message": "Saved $FILE$",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "Saved $COUNT$ parts: $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "Chrome does not allow screenshots of this page."
+  },
+  "errBusy": {
+    "message": "A capture is already running in this tab."
+  },
+  "errGeneric": {
+    "message": "Snapnatic could not capture this page: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "network requests"
+  },
+  "statDeps": {
+    "message": "dependencies"
+  },
+  "statTrackers": {
+    "message": "trackers"
+  },
+  "confirmReset": {
+    "message": "Reset all Snapnatic settings to their defaults?"
+  }
+}

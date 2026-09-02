@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Snapnatic">
+  <!-- Snapnatic icon: a page being captured in one snap. Neo-brutalist: bold shapes, ink outlines, hard shadow. -->
+  <rect class="bg" x="14" y="14" width="484" height="484" rx="118" fill="#ff7a1a" stroke="#16130f" stroke-width="20"/>
+
+  <!-- page with hard shadow -->
+  <rect x="150" y="110" width="236" height="316" rx="34" fill="#16130f"/>
+  <rect class="page" x="132" y="92" width="236" height="316" rx="34" fill="#fff6e5" stroke="#16130f" stroke-width="18"/>
+
+  <!-- text lines (hidden at tiny sizes) -->
+  <g class="detail" fill="#16130f">
+    <rect x="176" y="146" width="148" height="22" rx="11"/>
+    <rect x="176" y="192" width="100" height="22" rx="11" opacity="0.38"/>
+    <rect x="176" y="238" width="124" height="22" rx="11" opacity="0.38"/>
+    <rect x="176" y="284" width="84" height="22" rx="11" opacity="0.38"/>
+  </g>
+
+  <!-- shutter with a bolt: one snap -->
+  <circle cx="352" cy="372" r="98" fill="#fff6e5"/>
+  <circle cx="352" cy="372" r="82" fill="#16130f"/>
+  <path d="M366 314 L310 388 L346 388 L336 432 L394 356 L358 356 Z" fill="#ffd43b"/>
+</svg>
