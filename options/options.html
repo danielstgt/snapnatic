@@ -7,12 +7,12 @@
   <link rel="stylesheet" href="options.css">
 </head>
 <body>
-  <a class="skip" href="#main">Skip to settings</a>
+  <a class="skip" href="#main" data-i18n="skipToSettings">Skip to settings</a>
 
   <header class="hero">
     <img class="hero__logo" src="../icons/snapnatic.svg" width="112" height="112" alt="">
     <div class="hero__text">
-      <h1 class="hero__title">Snapnatic <span class="hero__version" id="version"></span></h1>
+      <h1 class="hero__title">Snapnatic <span class="hero__version" id="version" dir="ltr"></span></h1>
       <p class="hero__tagline" data-i18n="tagline"></p>
     </div>
   </header>
@@ -39,7 +39,7 @@
           <span class="choice__body">
             <strong data-i18n="locFolderTitle"></strong>
             <small data-i18n="locFolderDesc"></small>
-            <span class="folder-row">
+            <span class="folder-row" dir="ltr">
               <span class="folder-row__prefix">Downloads /</span>
               <input class="input input--inline" type="text" id="folder" data-i18n-placeholder="locFolderPlaceholder" autocomplete="off" spellcheck="false" maxlength="200">
             </span>
@@ -88,7 +88,7 @@
 
       <label class="field-label" for="pattern" data-i18n="fnPatternLabel"></label>
       <div class="pattern-row">
-        <input class="input input--mono" type="text" id="pattern" autocomplete="off" spellcheck="false" maxlength="200">
+        <input class="input input--mono" type="text" id="pattern" dir="ltr" autocomplete="off" spellcheck="false" maxlength="200">
         <button class="btn btn--ghost" type="button" id="reset-pattern" data-i18n="fnReset"></button>
       </div>
 
@@ -96,7 +96,7 @@
       <div class="chips" id="chips"></div>
 
       <p class="field-label" data-i18n="fnPreview"></p>
-      <div class="preview"><code id="preview"></code></div>
+      <div class="preview" dir="ltr"><code id="preview"></code></div>
 
       <p class="hint" data-i18n="fnHint"></p>
     </section>
@@ -105,7 +105,7 @@
     <section class="card" aria-labelledby="h-shortcut">
       <h2 class="card__title" id="h-shortcut"><span class="num num--sky">4</span><span data-i18n="secShortcut"></span></h2>
       <div class="shortcut">
-        <p class="shortcut__current"><span data-i18n="scCurrent"></span>: <kbd id="shortcut"></kbd></p>
+        <p class="shortcut__current"><span data-i18n="scCurrent"></span> <kbd id="shortcut" dir="auto"></kbd></p>
         <button class="btn" type="button" id="change-shortcut" data-i18n="scChange"></button>
       </div>
       <p class="hint" data-i18n="scHint"></p>

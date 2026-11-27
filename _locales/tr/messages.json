@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "tr"
+  },
+  "extName": {
+    "message": "Snapnatic – Tam Sayfa Ekran Görüntüsü"
+  },
+  "extDescription": {
+    "message": "Tek tıkla tüm sayfa. PNG veya JPG olarak tam sayfa ekran görüntüsü. Önce gizlilik, sıfır bağımlılık, izleme yok."
+  },
+  "actionTitle": {
+    "message": "Snapnatic – tam sayfa ekran görüntüsü al"
+  },
+  "optTitle": {
+    "message": "Snapnatic ayarları"
+  },
+  "skipToSettings": {
+    "message": "Ayarlara geç"
+  },
+  "tagline": {
+    "message": "Tek tık. Tüm sayfa. Fazlası yok."
+  },
+  "secLocation": {
+    "message": "Kaydetme konumu"
+  },
+  "locDefaultTitle": {
+    "message": "Chrome indirme klasörü"
+  },
+  "locDefaultDesc": {
+    "message": "Ekran görüntüleri, Chrome’un indirilenleri kaydettiği yere kaydedilir."
+  },
+  "locFolderTitle": {
+    "message": "İndirilenler içinde alt klasör"
+  },
+  "locFolderDesc": {
+    "message": "Ekran görüntülerini ayrı bir klasörde düzenli tutar. snaps/work gibi iç içe klasörler de kullanılabilir."
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "Her seferinde sor"
+  },
+  "locAskDesc": {
+    "message": "Her çekimde sistemin kaydetme iletişim kutusunu açar; böylece istediğiniz konumu seçebilirsiniz."
+  },
+  "locHint": {
+    "message": "Chrome, uzantıların yalnızca kendi indirme klasörüne yazmasına izin verir. Başka bir yere kaydetmek için “Her seferinde sor” seçeneğini belirleyin."
+  },
+  "secFormat": {
+    "message": "Görüntü biçimi"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "Kayıpsız ve pikseli pikseline. Daha büyük dosyalar. Önerilir."
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "Hafif sıkıştırmayla çok daha küçük dosyalar."
+  },
+  "fmtQuality": {
+    "message": "JPG kalitesi"
+  },
+  "secFilename": {
+    "message": "Dosya adı"
+  },
+  "fnPatternLabel": {
+    "message": "Şablon"
+  },
+  "fnPlaceholders": {
+    "message": "Eklemek için tıklayın"
+  },
+  "fnPreview": {
+    "message": "Önizleme"
+  },
+  "fnReset": {
+    "message": "Sıfırla"
+  },
+  "fnHint": {
+    "message": "Her şey güvenli bir slug’a dönüştürülür: küçük harf, yalnızca ASCII, özel karakter yok. Aksanlı harfler ASCII karşılıklarına çevrilir (ä → ae)."
+  },
+  "phSlug": {
+    "message": "ana makine + yol"
+  },
+  "phHost": {
+    "message": "ana makine adı"
+  },
+  "phPath": {
+    "message": "yalnızca yol"
+  },
+  "phTitle": {
+    "message": "sayfa başlığı"
+  },
+  "phDate": {
+    "message": "YYYY-MM-DD"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "tarih + saat"
+  },
+  "secShortcut": {
+    "message": "Klavye kısayolu"
+  },
+  "scCurrent": {
+    "message": "Geçerli kısayol:"
+  },
+  "scNone": {
+    "message": "ayarlanmadı"
+  },
+  "scChange": {
+    "message": "Chrome’da değiştir"
+  },
+  "scHint": {
+    "message": "Chrome, uzantı kısayollarını kendi ayarlar sayfasında yönetir."
+  },
+  "secPrivacy": {
+    "message": "Önce gizlilik"
+  },
+  "privacyText": {
+    "message": "Snapnatic internete asla bağlanmaz. İzleme yok, analiz yok, hesap yok, harici kod yok, bağımlılık yok. Her şey kendi cihazınızda gerçekleşir."
+  },
+  "saved": {
+    "message": "Kaydedildi"
+  },
+  "footerSource": {
+    "message": "Kaynak kodu"
+  },
+  "footerLicense": {
+    "message": "MIT lisansı"
+  },
+  "footerResetAll": {
+    "message": "Tüm ayarları sıfırla"
+  },
+  "toastSaved": {
+    "message": "$FILE$ kaydedildi",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "$COUNT$ parça kaydedildi: $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "Chrome bu sayfanın ekran görüntüsünün alınmasına izin vermiyor."
+  },
+  "errBusy": {
+    "message": "Bu sekmede zaten bir ekran görüntüsü alınıyor."
+  },
+  "errGeneric": {
+    "message": "Snapnatic bu sayfanın ekran görüntüsünü alamadı: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "ağ isteği"
+  },
+  "statDeps": {
+    "message": "bağımlılık"
+  },
+  "statTrackers": {
+    "message": "izleyici"
+  },
+  "confirmReset": {
+    "message": "Tüm Snapnatic ayarları varsayılan değerlerine sıfırlansın mı?"
+  }
+}

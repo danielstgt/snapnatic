@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "th"
+  },
+  "extName": {
+    "message": "Snapnatic – จับภาพหน้าจอทั้งหน้าเว็บ"
+  },
+  "extDescription": {
+    "message": "คลิกเดียว ได้ทั้งหน้า จับภาพหน้าจอเต็มหน้าเว็บเป็น PNG หรือ JPG เน้นความเป็นส่วนตัว ไม่พึ่งไลบรารีภายนอก ไม่มีการติดตาม"
+  },
+  "actionTitle": {
+    "message": "Snapnatic – จับภาพทั้งหน้าเว็บ"
+  },
+  "optTitle": {
+    "message": "การตั้งค่า Snapnatic"
+  },
+  "skipToSettings": {
+    "message": "ข้ามไปยังการตั้งค่า"
+  },
+  "tagline": {
+    "message": "คลิกเดียว ได้ทั้งหน้า แค่นั้นเอง"
+  },
+  "secLocation": {
+    "message": "ตำแหน่งที่บันทึก"
+  },
+  "locDefaultTitle": {
+    "message": "โฟลเดอร์ดาวน์โหลดของ Chrome"
+  },
+  "locDefaultDesc": {
+    "message": "ภาพหน้าจอจะบันทึกไว้ในตำแหน่งที่ Chrome ใช้เก็บไฟล์ที่ดาวน์โหลด"
+  },
+  "locFolderTitle": {
+    "message": "โฟลเดอร์ย่อยในโฟลเดอร์ดาวน์โหลด"
+  },
+  "locFolderDesc": {
+    "message": "เก็บภาพหน้าจอแยกไว้ในโฟลเดอร์ของตัวเองอย่างเป็นระเบียบ ใช้โฟลเดอร์ซ้อนกันอย่าง snaps/work ก็ได้"
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "ถามทุกครั้ง"
+  },
+  "locAskDesc": {
+    "message": "เปิดกล่องโต้ตอบบันทึกไฟล์ของระบบทุกครั้งที่จับภาพ คุณจึงเลือกตำแหน่งใดก็ได้"
+  },
+  "locHint": {
+    "message": "Chrome อนุญาตให้ส่วนขยายเขียนไฟล์ได้เฉพาะในโฟลเดอร์ดาวน์โหลดเท่านั้น หากต้องการบันทึกไว้ที่อื่น ให้เลือก “ถามทุกครั้ง”"
+  },
+  "secFormat": {
+    "message": "รูปแบบไฟล์ภาพ"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "ไม่สูญเสียคุณภาพ ตรงทุกพิกเซล ไฟล์ใหญ่กว่า แนะนำ"
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "ไฟล์เล็กกว่ามาก บีบอัดเพียงเล็กน้อย"
+  },
+  "fmtQuality": {
+    "message": "คุณภาพ JPG"
+  },
+  "secFilename": {
+    "message": "ชื่อไฟล์"
+  },
+  "fnPatternLabel": {
+    "message": "รูปแบบชื่อไฟล์"
+  },
+  "fnPlaceholders": {
+    "message": "คลิกเพื่อแทรก"
+  },
+  "fnPreview": {
+    "message": "ตัวอย่าง"
+  },
+  "fnReset": {
+    "message": "รีเซ็ต"
+  },
+  "fnHint": {
+    "message": "ทุกอย่างจะถูกแปลงเป็น slug ที่ปลอดภัย คือเป็นตัวพิมพ์เล็ก ใช้เฉพาะอักขระ ASCII และไม่มีอักขระพิเศษ ตัวอักษรที่มีเครื่องหมายกำกับเสียง เช่น อุมเลาท์ จะถูกถอดเป็นอักษรละตินธรรมดา (ä → ae)"
+  },
+  "phSlug": {
+    "message": "ชื่อโฮสต์ + เส้นทาง"
+  },
+  "phHost": {
+    "message": "ชื่อโฮสต์"
+  },
+  "phPath": {
+    "message": "เฉพาะเส้นทาง"
+  },
+  "phTitle": {
+    "message": "ชื่อหน้าเว็บ"
+  },
+  "phDate": {
+    "message": "YYYY-MM-DD"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "วันที่ + เวลา"
+  },
+  "secShortcut": {
+    "message": "แป้นพิมพ์ลัด"
+  },
+  "scCurrent": {
+    "message": "แป้นพิมพ์ลัดปัจจุบัน:"
+  },
+  "scNone": {
+    "message": "ยังไม่ได้ตั้งค่า"
+  },
+  "scChange": {
+    "message": "เปลี่ยนใน Chrome"
+  },
+  "scHint": {
+    "message": "Chrome จัดการแป้นพิมพ์ลัดของส่วนขยายในหน้าการตั้งค่าของ Chrome เอง"
+  },
+  "secPrivacy": {
+    "message": "ความเป็นส่วนตัวมาก่อน"
+  },
+  "privacyText": {
+    "message": "Snapnatic ไม่เชื่อมต่ออินเทอร์เน็ตเลย ไม่มีการติดตาม ไม่มีการวิเคราะห์การใช้งาน ไม่ต้องมีบัญชี ไม่มีโค้ดภายนอก ไม่พึ่งไลบรารีภายนอก ทุกอย่างทำงานบนเครื่องของคุณ"
+  },
+  "saved": {
+    "message": "บันทึกแล้ว"
+  },
+  "footerSource": {
+    "message": "ซอร์สโค้ด"
+  },
+  "footerLicense": {
+    "message": "สัญญาอนุญาต MIT"
+  },
+  "footerResetAll": {
+    "message": "รีเซ็ตการตั้งค่าทั้งหมด"
+  },
+  "toastSaved": {
+    "message": "บันทึก $FILE$ แล้ว",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "บันทึกเป็น $COUNT$ ส่วนแล้ว: $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "Chrome ไม่อนุญาตให้จับภาพหน้าจอของหน้านี้"
+  },
+  "errBusy": {
+    "message": "แท็บนี้กำลังจับภาพอยู่แล้ว"
+  },
+  "errGeneric": {
+    "message": "Snapnatic จับภาพหน้านี้ไม่ได้: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "คำขอเครือข่าย"
+  },
+  "statDeps": {
+    "message": "ไลบรารีภายนอก"
+  },
+  "statTrackers": {
+    "message": "ตัวติดตาม"
+  },
+  "confirmReset": {
+    "message": "ต้องการรีเซ็ตการตั้งค่าทั้งหมดของ Snapnatic เป็นค่าเริ่มต้นไหม"
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "it"
+  },
+  "extName": {
+    "message": "Snapnatic – Screenshot a pagina intera"
+  },
+  "extDescription": {
+    "message": "Un clic, tutta la pagina. Screenshot a pagina intera in PNG o JPG. Prima la privacy, zero dipendenze, nessun tracciamento."
+  },
+  "actionTitle": {
+    "message": "Snapnatic – cattura l’intera pagina"
+  },
+  "optTitle": {
+    "message": "Impostazioni di Snapnatic"
+  },
+  "skipToSettings": {
+    "message": "Vai alle impostazioni"
+  },
+  "tagline": {
+    "message": "Un clic. Tutta la pagina. Nient’altro."
+  },
+  "secLocation": {
+    "message": "Posizione di salvataggio"
+  },
+  "locDefaultTitle": {
+    "message": "Cartella dei download di Chrome"
+  },
+  "locDefaultDesc": {
+    "message": "Gli screenshot finiscono dove Chrome salva i tuoi download."
+  },
+  "locFolderTitle": {
+    "message": "Sottocartella in Download"
+  },
+  "locFolderDesc": {
+    "message": "Tiene in ordine gli screenshot in una cartella tutta loro. Funzionano anche le cartelle annidate, come snaps/lavoro."
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "Chiedi ogni volta"
+  },
+  "locAskDesc": {
+    "message": "Apre la finestra di salvataggio del sistema a ogni screenshot, così puoi scegliere qualsiasi posizione."
+  },
+  "locHint": {
+    "message": "Chrome consente alle estensioni di scrivere solo nella sua cartella dei download. Scegli “Chiedi ogni volta” per salvare altrove."
+  },
+  "secFormat": {
+    "message": "Formato immagine"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "Senza perdita di qualità, fedele al pixel. File più grandi. Consigliato."
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "File molto più piccoli, con una leggera compressione."
+  },
+  "fmtQuality": {
+    "message": "Qualità JPG"
+  },
+  "secFilename": {
+    "message": "Nome file"
+  },
+  "fnPatternLabel": {
+    "message": "Modello"
+  },
+  "fnPlaceholders": {
+    "message": "Fai clic per inserire"
+  },
+  "fnPreview": {
+    "message": "Anteprima"
+  },
+  "fnReset": {
+    "message": "Reimposta"
+  },
+  "fnHint": {
+    "message": "Tutto diventa uno slug sicuro: minuscole, solo ASCII, nessun carattere speciale. Le lettere con accenti o dieresi vengono convertite (ä → ae)."
+  },
+  "phSlug": {
+    "message": "host + percorso"
+  },
+  "phHost": {
+    "message": "nome host"
+  },
+  "phPath": {
+    "message": "solo percorso"
+  },
+  "phTitle": {
+    "message": "titolo della pagina"
+  },
+  "phDate": {
+    "message": "AAAA-MM-GG"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "data + ora"
+  },
+  "secShortcut": {
+    "message": "Scorciatoia da tastiera"
+  },
+  "scCurrent": {
+    "message": "Scorciatoia attuale:"
+  },
+  "scNone": {
+    "message": "non impostata"
+  },
+  "scChange": {
+    "message": "Modifica in Chrome"
+  },
+  "scHint": {
+    "message": "Chrome gestisce le scorciatoie delle estensioni in una pagina delle impostazioni dedicata."
+  },
+  "secPrivacy": {
+    "message": "La privacy prima di tutto"
+  },
+  "privacyText": {
+    "message": "Snapnatic non si connette mai a Internet. Nessun tracciamento, nessuna statistica d’uso, nessun account, nessun codice esterno, nessuna dipendenza. Tutto avviene sul tuo dispositivo."
+  },
+  "saved": {
+    "message": "Salvato"
+  },
+  "footerSource": {
+    "message": "Codice sorgente"
+  },
+  "footerLicense": {
+    "message": "Licenza MIT"
+  },
+  "footerResetAll": {
+    "message": "Reimposta tutto"
+  },
+  "toastSaved": {
+    "message": "Salvato: $FILE$",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "$COUNT$ parti salvate: $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "Chrome non consente gli screenshot di questa pagina."
+  },
+  "errBusy": {
+    "message": "In questa scheda è già in corso una cattura."
+  },
+  "errGeneric": {
+    "message": "Snapnatic non è riuscito a catturare questa pagina: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "richieste di rete"
+  },
+  "statDeps": {
+    "message": "dipendenze"
+  },
+  "statTrackers": {
+    "message": "tracker"
+  },
+  "confirmReset": {
+    "message": "Reimpostare tutte le impostazioni di Snapnatic ai valori predefiniti?"
+  }
+}

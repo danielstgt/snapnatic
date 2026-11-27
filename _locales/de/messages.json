@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "de"
+  },
+  "extName": {
+    "message": "Snapnatic – Ganze Seite als Screenshot"
+  },
+  "extDescription": {
+    "message": "Ein Klick, die ganze Seite. Ganzseitige Screenshots als PNG oder JPG. Datenschutz zuerst, null Abhängigkeiten, kein Tracking."
+  },
+  "actionTitle": {
+    "message": "Snapnatic – ganze Seite aufnehmen"
+  },
+  "optTitle": {
+    "message": "Snapnatic-Einstellungen"
+  },
+  "skipToSettings": {
+    "message": "Zu den Einstellungen springen"
+  },
+  "tagline": {
+    "message": "Ein Klick. Die ganze Seite. Sonst nichts."
+  },
+  "secLocation": {
+    "message": "Speicherort"
+  },
+  "locDefaultTitle": {
+    "message": "Chrome-Downloadordner"
+  },
+  "locDefaultDesc": {
+    "message": "Screenshots landen dort, wo Chrome deine Downloads speichert."
+  },
+  "locFolderTitle": {
+    "message": "Unterordner im Downloadordner"
+  },
+  "locFolderDesc": {
+    "message": "Sammelt Screenshots übersichtlich in einem eigenen Ordner. Verschachtelte Ordner wie snaps/arbeit funktionieren auch."
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "Jedes Mal fragen"
+  },
+  "locAskDesc": {
+    "message": "Öffnet bei jeder Aufnahme den Speichern-Dialog des Systems, damit du einen beliebigen Ort wählen kannst."
+  },
+  "locHint": {
+    "message": "Chrome lässt Erweiterungen nur in seinen Downloadordner schreiben. Wähle „Jedes Mal fragen“, um woanders zu speichern."
+  },
+  "secFormat": {
+    "message": "Bildformat"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "Verlustfrei und pixelgenau. Größere Dateien. Empfohlen."
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "Deutlich kleinere Dateien bei leichter Komprimierung."
+  },
+  "fmtQuality": {
+    "message": "JPG-Qualität"
+  },
+  "secFilename": {
+    "message": "Dateiname"
+  },
+  "fnPatternLabel": {
+    "message": "Muster"
+  },
+  "fnPlaceholders": {
+    "message": "Zum Einfügen klicken"
+  },
+  "fnPreview": {
+    "message": "Vorschau"
+  },
+  "fnReset": {
+    "message": "Zurücksetzen"
+  },
+  "fnHint": {
+    "message": "Alles wird zu einem sicheren Slug: Kleinbuchstaben, nur ASCII, keine Sonderzeichen. Umlaute werden umgewandelt (ä → ae)."
+  },
+  "phSlug": {
+    "message": "Host + Pfad"
+  },
+  "phHost": {
+    "message": "Hostname"
+  },
+  "phPath": {
+    "message": "nur Pfad"
+  },
+  "phTitle": {
+    "message": "Seitentitel"
+  },
+  "phDate": {
+    "message": "JJJJ-MM-TT"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "Datum + Uhrzeit"
+  },
+  "secShortcut": {
+    "message": "Tastenkombination"
+  },
+  "scCurrent": {
+    "message": "Aktuelle Tastenkombination:"
+  },
+  "scNone": {
+    "message": "nicht festgelegt"
+  },
+  "scChange": {
+    "message": "In Chrome ändern"
+  },
+  "scHint": {
+    "message": "Chrome verwaltet die Tastenkombinationen von Erweiterungen auf einer eigenen Einstellungsseite."
+  },
+  "secPrivacy": {
+    "message": "Datenschutz zuerst"
+  },
+  "privacyText": {
+    "message": "Snapnatic verbindet sich nie mit dem Internet. Kein Tracking, keine Nutzungsanalyse, keine Konten, kein externer Code, keine Abhängigkeiten. Alles passiert auf deinem Gerät."
+  },
+  "saved": {
+    "message": "Gespeichert"
+  },
+  "footerSource": {
+    "message": "Quellcode"
+  },
+  "footerLicense": {
+    "message": "MIT-Lizenz"
+  },
+  "footerResetAll": {
+    "message": "Alles zurücksetzen"
+  },
+  "toastSaved": {
+    "message": "Gespeichert: $FILE$",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "$COUNT$ Teile gespeichert: $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "Chrome erlaubt keine Screenshots dieser Seite."
+  },
+  "errBusy": {
+    "message": "In diesem Tab läuft bereits eine Aufnahme."
+  },
+  "errGeneric": {
+    "message": "Snapnatic konnte diese Seite nicht aufnehmen: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "Netzwerkanfragen"
+  },
+  "statDeps": {
+    "message": "Abhängigkeiten"
+  },
+  "statTrackers": {
+    "message": "Tracker"
+  },
+  "confirmReset": {
+    "message": "Alle Snapnatic-Einstellungen auf die Standardwerte zurücksetzen?"
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "ru"
+  },
+  "extName": {
+    "message": "Snapnatic – скриншот всей страницы"
+  },
+  "extDescription": {
+    "message": "Скриншот всей страницы в один клик: PNG или JPG. Конфиденциальность прежде всего, ноль зависимостей, без слежки."
+  },
+  "actionTitle": {
+    "message": "Snapnatic – сделать скриншот всей страницы"
+  },
+  "optTitle": {
+    "message": "Настройки Snapnatic"
+  },
+  "skipToSettings": {
+    "message": "Перейти к настройкам"
+  },
+  "tagline": {
+    "message": "Один клик. Вся страница. Ничего лишнего."
+  },
+  "secLocation": {
+    "message": "Место сохранения"
+  },
+  "locDefaultTitle": {
+    "message": "Папка загрузок Chrome"
+  },
+  "locDefaultDesc": {
+    "message": "Скриншоты попадают туда же, куда Chrome сохраняет скачанные файлы."
+  },
+  "locFolderTitle": {
+    "message": "Подпапка в папке загрузок"
+  },
+  "locFolderDesc": {
+    "message": "Скриншоты аккуратно складываются в отдельную папку. Вложенные папки, например snaps/work, тоже работают."
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "Спрашивать каждый раз"
+  },
+  "locAskDesc": {
+    "message": "Для каждого скриншота открывается системное окно сохранения, так что вы можете выбрать любое место."
+  },
+  "locHint": {
+    "message": "Chrome разрешает расширениям записывать файлы только в папку загрузок. Чтобы сохранять в другое место, выберите «Спрашивать каждый раз»."
+  },
+  "secFormat": {
+    "message": "Формат изображения"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "Без потери качества, с точностью до пикселя. Файлы больше. Рекомендуется."
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "Файлы намного меньше за счёт небольшого сжатия."
+  },
+  "fmtQuality": {
+    "message": "Качество JPG"
+  },
+  "secFilename": {
+    "message": "Имя файла"
+  },
+  "fnPatternLabel": {
+    "message": "Шаблон"
+  },
+  "fnPlaceholders": {
+    "message": "Нажмите, чтобы вставить"
+  },
+  "fnPreview": {
+    "message": "Предпросмотр"
+  },
+  "fnReset": {
+    "message": "Сбросить"
+  },
+  "fnHint": {
+    "message": "Всё превращается в безопасный slug: строчные буквы, только ASCII, без специальных символов. Умлауты и буквы с диакритикой транслитерируются (ä → ae)."
+  },
+  "phSlug": {
+    "message": "хост + путь"
+  },
+  "phHost": {
+    "message": "имя хоста"
+  },
+  "phPath": {
+    "message": "только путь"
+  },
+  "phTitle": {
+    "message": "заголовок страницы"
+  },
+  "phDate": {
+    "message": "ГГГГ-ММ-ДД"
+  },
+  "phTime": {
+    "message": "ЧЧ-ММ-СС"
+  },
+  "phTimestamp": {
+    "message": "дата + время"
+  },
+  "secShortcut": {
+    "message": "Быстрые клавиши"
+  },
+  "scCurrent": {
+    "message": "Текущее сочетание клавиш:"
+  },
+  "scNone": {
+    "message": "не задано"
+  },
+  "scChange": {
+    "message": "Изменить в Chrome"
+  },
+  "scHint": {
+    "message": "Chrome управляет быстрыми клавишами расширений на отдельной странице настроек."
+  },
+  "secPrivacy": {
+    "message": "Конфиденциальность прежде всего"
+  },
+  "privacyText": {
+    "message": "Snapnatic никогда не выходит в интернет. Никакой слежки и аналитики, никаких аккаунтов, стороннего кода и зависимостей. Всё происходит на вашем устройстве."
+  },
+  "saved": {
+    "message": "Сохранено"
+  },
+  "footerSource": {
+    "message": "Исходный код"
+  },
+  "footerLicense": {
+    "message": "Лицензия MIT"
+  },
+  "footerResetAll": {
+    "message": "Сбросить все настройки"
+  },
+  "toastSaved": {
+    "message": "Сохранено: $FILE$",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "Сохранено по частям ($COUNT$): $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "Chrome не разрешает делать скриншоты этой страницы."
+  },
+  "errBusy": {
+    "message": "На этой вкладке уже создаётся скриншот."
+  },
+  "errGeneric": {
+    "message": "Snapnatic не удалось сделать скриншот этой страницы: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "сетевых запросов"
+  },
+  "statDeps": {
+    "message": "зависимостей"
+  },
+  "statTrackers": {
+    "message": "трекеров"
+  },
+  "confirmReset": {
+    "message": "Сбросить все настройки Snapnatic до значений по умолчанию?"
+  }
+}

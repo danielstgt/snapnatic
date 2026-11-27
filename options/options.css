@@ -49,11 +49,11 @@ body {
 
 .skip {
   position: absolute;
-  left: -999px;
+  inset-inline-start: -999px;
   top: 8px;
 }
 .skip:focus {
-  left: 24px;
+  inset-inline-start: 24px;
   z-index: 10;
   padding: 8px 12px;
   background: var(--yellow);
@@ -141,6 +141,7 @@ body {
   display: flex;
   align-items: center;
   gap: 14px;
+  overflow-wrap: anywhere;
 }
 
 .num {
@@ -244,6 +245,8 @@ body {
   margin-top: 10px;
   flex-wrap: wrap;
 }
+/* The row is a path and always reads left to right; keep it on the reading side. */
+[dir="rtl"] .folder-row { justify-content: flex-end; }
 .folder-row__prefix {
   font-family: var(--mono);
   font-size: 14px;
@@ -279,7 +282,7 @@ body {
   content: "\2713";
   position: absolute;
   top: 14px;
-  right: 14px;
+  inset-inline-end: 14px;
   width: 30px;
   height: 30px;
   display: grid;
@@ -459,7 +462,7 @@ kbd {
   border-radius: 10px;
   background: var(--white);
   box-shadow: var(--shadow-xs);
-  margin-left: 6px;
+  margin-inline-start: 6px;
 }
 
 /* ---------- Privacy ---------- */
@@ -484,7 +487,7 @@ kbd {
   text-align: center;
 }
 .stat__value { font-size: 40px; font-weight: 900; line-height: 1; letter-spacing: -0.04em; }
-.stat__label { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.stat__label { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); overflow-wrap: anywhere; }
 
 /* ---------- Footer ---------- */
 
@@ -507,7 +510,7 @@ kbd {
 
 .toast {
   position: fixed;
-  right: 24px;
+  inset-inline-end: 24px;
   bottom: 24px;
   padding: 12px 18px;
   font-weight: 800;
@@ -521,6 +524,17 @@ kbd {
   pointer-events: none;
 }
 .toast.is-visible { opacity: 1; transform: translateY(0); }
+
+/* ---------- Scripts ---------- */
+
+/* Tracking tears apart scripts whose letters connect (Arabic, Devanagari, Bengali). */
+:is(:lang(ar), :lang(fa), :lang(hi), :lang(mr), :lang(bn)) :is(.card__title, .field-label, .chips__label, .stat__label) {
+  letter-spacing: normal;
+}
+
+/* Arabic script has no capitals and reads smaller than Latin at the same size. */
+:is(:lang(ar), :lang(fa)) :is(.field-label, .chips__label, .stat__label) { font-size: 15px; }
+:is(:lang(ar), :lang(fa)) .chip span { font-size: 14px; }
 
 /* ---------- Responsive ---------- */
 

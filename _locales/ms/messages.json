@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "ms"
+  },
+  "extName": {
+    "message": "Snapnatic – Tangkapan Skrin Halaman Penuh"
+  },
+  "extDescription": {
+    "message": "Tangkapan skrin seluruh halaman dengan satu klik: PNG atau JPG. Privasi diutamakan, sifar kebergantungan, tiada penjejakan."
+  },
+  "actionTitle": {
+    "message": "Snapnatic – tangkap halaman penuh"
+  },
+  "optTitle": {
+    "message": "Tetapan Snapnatic"
+  },
+  "skipToSettings": {
+    "message": "Langkau ke tetapan"
+  },
+  "tagline": {
+    "message": "Satu klik. Seluruh halaman. Itu sahaja."
+  },
+  "secLocation": {
+    "message": "Lokasi simpanan"
+  },
+  "locDefaultTitle": {
+    "message": "Folder muat turun Chrome"
+  },
+  "locDefaultDesc": {
+    "message": "Tangkapan skrin disimpan di tempat Chrome menyimpan muat turun anda."
+  },
+  "locFolderTitle": {
+    "message": "Subfolder dalam folder Muat Turun"
+  },
+  "locFolderDesc": {
+    "message": "Tangkapan skrin tersusun kemas dalam folder sendiri. Folder bersarang seperti snaps/work juga boleh digunakan."
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "Tanya setiap kali"
+  },
+  "locAskDesc": {
+    "message": "Membuka dialog simpan sistem bagi setiap tangkapan, supaya anda boleh memilih mana-mana lokasi."
+  },
+  "locHint": {
+    "message": "Chrome hanya membenarkan sambungan menulis di dalam folder muat turunnya. Pilih “Tanya setiap kali” untuk menyimpan di tempat lain."
+  },
+  "secFormat": {
+    "message": "Format imej"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "Tanpa kehilangan kualiti dan tepat hingga ke piksel. Fail lebih besar. Disyorkan."
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "Fail jauh lebih kecil dengan sedikit mampatan."
+  },
+  "fmtQuality": {
+    "message": "Kualiti JPG"
+  },
+  "secFilename": {
+    "message": "Nama fail"
+  },
+  "fnPatternLabel": {
+    "message": "Corak"
+  },
+  "fnPlaceholders": {
+    "message": "Klik untuk masukkan"
+  },
+  "fnPreview": {
+    "message": "Pratonton"
+  },
+  "fnReset": {
+    "message": "Set semula"
+  },
+  "fnHint": {
+    "message": "Semuanya ditukar menjadi slug yang selamat: huruf kecil, ASCII sahaja, tanpa aksara khas. Huruf berumlaut dan beraksen ditransliterasikan (ä → ae)."
+  },
+  "phSlug": {
+    "message": "hos + laluan"
+  },
+  "phHost": {
+    "message": "nama hos"
+  },
+  "phPath": {
+    "message": "laluan sahaja"
+  },
+  "phTitle": {
+    "message": "tajuk halaman"
+  },
+  "phDate": {
+    "message": "YYYY-MM-DD"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "tarikh + masa"
+  },
+  "secShortcut": {
+    "message": "Pintasan papan kekunci"
+  },
+  "scCurrent": {
+    "message": "Pintasan semasa:"
+  },
+  "scNone": {
+    "message": "tidak ditetapkan"
+  },
+  "scChange": {
+    "message": "Tukar dalam Chrome"
+  },
+  "scHint": {
+    "message": "Chrome mengurus pintasan sambungan pada halaman tetapannya sendiri."
+  },
+  "secPrivacy": {
+    "message": "Privasi diutamakan"
+  },
+  "privacyText": {
+    "message": "Snapnatic tidak pernah berhubung dengan Internet. Tiada penjejakan, tiada analitis, tiada akaun, tiada kod luaran, tiada kebergantungan. Semuanya berlaku pada peranti anda."
+  },
+  "saved": {
+    "message": "Disimpan"
+  },
+  "footerSource": {
+    "message": "Kod sumber"
+  },
+  "footerLicense": {
+    "message": "Lesen MIT"
+  },
+  "footerResetAll": {
+    "message": "Set semula semua tetapan"
+  },
+  "toastSaved": {
+    "message": "Disimpan: $FILE$",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "$COUNT$ bahagian disimpan: $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "Chrome tidak membenarkan tangkapan skrin halaman ini."
+  },
+  "errBusy": {
+    "message": "Tangkapan sedang berjalan dalam tab ini."
+  },
+  "errGeneric": {
+    "message": "Snapnatic tidak dapat menangkap halaman ini: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "permintaan rangkaian"
+  },
+  "statDeps": {
+    "message": "kebergantungan"
+  },
+  "statTrackers": {
+    "message": "penjejak"
+  },
+  "confirmReset": {
+    "message": "Set semula semua tetapan Snapnatic kepada lalai?"
+  }
+}

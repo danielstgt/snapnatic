@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "sw"
+  },
+  "extName": {
+    "message": "Snapnatic – Picha ya Skrini ya Ukurasa Mzima"
+  },
+  "extDescription": {
+    "message": "Mbofyo mmoja hupiga picha ya skrini ya ukurasa mzima, kama PNG au JPG. Faragha kwanza, bila vitegemezi, bila ufuatiliaji."
+  },
+  "actionTitle": {
+    "message": "Snapnatic – piga picha ya ukurasa mzima"
+  },
+  "optTitle": {
+    "message": "Mipangilio ya Snapnatic"
+  },
+  "skipToSettings": {
+    "message": "Ruka hadi kwenye mipangilio"
+  },
+  "tagline": {
+    "message": "Mbofyo mmoja. Ukurasa mzima. Hakuna kingine."
+  },
+  "secLocation": {
+    "message": "Mahali pa kuhifadhi"
+  },
+  "locDefaultTitle": {
+    "message": "Folda ya vipakuliwa ya Chrome"
+  },
+  "locDefaultDesc": {
+    "message": "Picha za skrini huhifadhiwa mahali ambapo Chrome huhifadhi vipakuliwa vyako."
+  },
+  "locFolderTitle": {
+    "message": "Folda ndogo ndani ya Vipakuliwa"
+  },
+  "locFolderDesc": {
+    "message": "Huweka picha za skrini kwa mpangilio katika folda yake maalum. Folda zilizo ndani ya nyingine kama snaps/work pia zinafanya kazi."
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "Uliza kila wakati"
+  },
+  "locAskDesc": {
+    "message": "Hufungua kidirisha cha mfumo cha kuhifadhi kwa kila picha ya skrini, ili uweze kuchagua mahali popote."
+  },
+  "locHint": {
+    "message": "Chrome huruhusu viendelezi kuandika ndani ya folda yake ya vipakuliwa pekee. Chagua “Uliza kila wakati” ili kuhifadhi mahali pengine popote."
+  },
+  "secFormat": {
+    "message": "Muundo wa picha"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "Haipotezi ubora, sahihi kwa kila pikseli. Faili kubwa zaidi. Inapendekezwa."
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "Faili ndogo sana, zimebanwa kidogo."
+  },
+  "fmtQuality": {
+    "message": "Ubora wa JPG"
+  },
+  "secFilename": {
+    "message": "Jina la faili"
+  },
+  "fnPatternLabel": {
+    "message": "Ruwaza"
+  },
+  "fnPlaceholders": {
+    "message": "Bofya ili kuweka"
+  },
+  "fnPreview": {
+    "message": "Onyesho la kukagua"
+  },
+  "fnReset": {
+    "message": "Weka upya"
+  },
+  "fnHint": {
+    "message": "Kila kitu hugeuzwa kuwa slug salama: herufi ndogo, ASCII pekee, bila herufi maalum. Herufi zenye alama kama umlaut hubadilishwa (ä → ae)."
+  },
+  "phSlug": {
+    "message": "seva pangishi + njia"
+  },
+  "phHost": {
+    "message": "jina la seva pangishi"
+  },
+  "phPath": {
+    "message": "njia pekee"
+  },
+  "phTitle": {
+    "message": "kichwa cha ukurasa"
+  },
+  "phDate": {
+    "message": "YYYY-MM-DD"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "tarehe + saa"
+  },
+  "secShortcut": {
+    "message": "Mkato wa kibodi"
+  },
+  "scCurrent": {
+    "message": "Mkato wa sasa:"
+  },
+  "scNone": {
+    "message": "haujawekwa"
+  },
+  "scChange": {
+    "message": "Badilisha kwenye Chrome"
+  },
+  "scHint": {
+    "message": "Chrome hudhibiti mikato ya viendelezi kwenye ukurasa wake wa mipangilio."
+  },
+  "secPrivacy": {
+    "message": "Faragha kwanza"
+  },
+  "privacyText": {
+    "message": "Snapnatic haiwasiliani na intaneti kamwe. Hakuna ufuatiliaji, hakuna takwimu, hakuna akaunti, hakuna msimbo wa nje, hakuna vitegemezi. Kila kitu hufanyika kwenye kifaa chako."
+  },
+  "saved": {
+    "message": "Imehifadhiwa"
+  },
+  "footerSource": {
+    "message": "Msimbo wa chanzo"
+  },
+  "footerLicense": {
+    "message": "Leseni ya MIT"
+  },
+  "footerResetAll": {
+    "message": "Weka upya mipangilio yote"
+  },
+  "toastSaved": {
+    "message": "Imehifadhiwa: $FILE$",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "Sehemu $COUNT$ zimehifadhiwa: $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "Chrome hairuhusu kupiga picha za skrini za ukurasa huu."
+  },
+  "errBusy": {
+    "message": "Upigaji picha tayari unaendelea kwenye kichupo hiki."
+  },
+  "errGeneric": {
+    "message": "Snapnatic imeshindwa kupiga picha ya ukurasa huu: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "maombi ya mtandao"
+  },
+  "statDeps": {
+    "message": "vitegemezi"
+  },
+  "statTrackers": {
+    "message": "vifuatiliaji"
+  },
+  "confirmReset": {
+    "message": "Ungependa kurejesha mipangilio yote ya Snapnatic iwe chaguomsingi?"
+  }
+}

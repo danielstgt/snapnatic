@@ -1,12 +1,16 @@
 // Unit tests for the pure helpers. Run with: node --test scripts/test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import {
   slugify, sanitizeFilename, sanitizeFolder, buildContext, renderPattern,
   buildDownloadPath, decodeHostname, DEFAULT_PATTERN,
 } from '../lib/filename.js';
 import { normalizeSettings, DEFAULTS } from '../lib/settings.js';
+import { directionFor, isolateLtr } from '../lib/locale.js';
 
 const fixedDate = new Date(2026, 8, 2, 14, 5, 9);
 
@@ -115,4 +119,112 @@ test('normalizeSettings repairs invalid values', () => {
   assert.equal(fixed.folder, DEFAULTS.folder);
   assert.equal(normalizeSettings({ jpegQuality: 250 }).jpegQuality, 100);
   assert.equal(normalizeSettings({ saveMode: 'ask', format: 'jpeg' }).format, 'jpeg');
+});
+
+// -----------------------------------------------------------------------------
+// Locales
+// -----------------------------------------------------------------------------
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const LOCALES_DIR = path.join(ROOT, '_locales');
+const DEFAULT_LOCALE = 'en';
+
+// Locale codes the Chrome Web Store accepts. Chrome ignores any other folder.
+// https://developer.chrome.com/docs/extensions/reference/api/i18n#locales
+const STORE_LOCALES = new Set([
+  'ar', 'am', 'bg', 'bn', 'ca', 'cs', 'da', 'de', 'el', 'en', 'en_AU', 'en_GB', 'en_US', 'es', 'es_419',
+  'et', 'fa', 'fi', 'fil', 'fr', 'gu', 'he', 'hi', 'hr', 'hu', 'id', 'it', 'ja', 'kn', 'ko', 'lt', 'lv',
+  'ml', 'mr', 'ms', 'nl', 'no', 'pl', 'pt_BR', 'pt_PT', 'ro', 'ru', 'sk', 'sl', 'sr', 'sv', 'sw', 'ta',
+  'te', 'th', 'tr', 'uk', 'vi', 'zh_CN', 'zh_TW',
+]);
+const MAX_NAME_LENGTH = 75;         // manifest "name"
+const MAX_DESCRIPTION_LENGTH = 132; // manifest "description"
+
+const locales = fs.readdirSync(LOCALES_DIR, { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => entry.name)
+  .sort();
+const readMessages = (locale) => JSON.parse(fs.readFileSync(path.join(LOCALES_DIR, locale, 'messages.json'), 'utf8'));
+const english = readMessages(DEFAULT_LOCALE);
+const tokens = (message) => (message.match(/\$[A-Za-z0-9_@]+\$/g) || []).sort();
+const length = (text) => Array.from(text).length;
+
+test('directionFor knows the right-to-left languages', () => {
+  assert.equal(directionFor('ar'), 'rtl');
+  assert.equal(directionFor('fa'), 'rtl');
+  assert.equal(directionFor('he-IL'), 'rtl');
+  assert.equal(directionFor('en'), 'ltr');
+  assert.equal(directionFor('pt-BR'), 'ltr');
+  assert.equal(directionFor('zh_TW'), 'ltr');
+  assert.equal(directionFor(undefined), 'ltr');
+});
+
+test('isolateLtr only wraps text for right-to-left locales', () => {
+  assert.equal(isolateLtr('a.png', 'ltr'), 'a.png');
+  assert.equal(isolateLtr('a.png', 'rtl'), '\u2066a.png\u2069');
+});
+
+test('every locale is one the Chrome Web Store accepts', () => {
+  assert.ok(locales.includes(DEFAULT_LOCALE));
+  for (const locale of locales) {
+    assert.ok(STORE_LOCALES.has(locale), `unsupported locale folder: ${locale}`);
+  }
+});
+
+test('every locale has exactly the English messages and placeholders', () => {
+  const keys = Object.keys(english);
+  for (const locale of locales) {
+    const messages = readMessages(locale);
+    assert.deepEqual(Object.keys(messages), keys, `${locale}: keys differ from ${DEFAULT_LOCALE}`);
+    for (const key of keys) {
+      const { message, placeholders } = messages[key];
+      assert.ok(typeof message === 'string' && message.trim() !== '', `${locale}.${key}: empty message`);
+      assert.deepEqual(placeholders, english[key].placeholders, `${locale}.${key}: placeholders differ`);
+      assert.deepEqual(tokens(message), tokens(english[key].message), `${locale}.${key}: $TOKENS$ differ`);
+      // A lone "$" would be read by Chrome as the start of a placeholder.
+      assert.ok(!message.replace(/\$[A-Za-z0-9_@]+\$/g, '').includes('$'), `${locale}.${key}: stray "$"`);
+    }
+  }
+});
+
+test('every locale names itself and keeps brand strings untouched', () => {
+  for (const locale of locales) {
+    const messages = readMessages(locale);
+    assert.equal(messages.langTag.message, locale.replace('_', '-'), `${locale}: langTag`);
+    assert.ok(messages.extName.message.startsWith('Snapnatic'), `${locale}: extName must start with the brand`);
+    for (const key of ['locFolderPlaceholder', 'fmtPngTitle', 'fmtJpgTitle']) {
+      assert.equal(messages[key].message, english[key].message, `${locale}.${key}: must not be translated`);
+    }
+  }
+});
+
+test('store name and description fit the Chrome Web Store limits in every locale', () => {
+  for (const locale of locales) {
+    const messages = readMessages(locale);
+    const name = length(messages.extName.message);
+    const description = length(messages.extDescription.message);
+    assert.ok(name <= MAX_NAME_LENGTH, `${locale}: name has ${name} characters (max ${MAX_NAME_LENGTH})`);
+    assert.ok(description <= MAX_DESCRIPTION_LENGTH, `${locale}: description has ${description} characters (max ${MAX_DESCRIPTION_LENGTH})`);
+  }
+});
+
+test('the hint about "Ask every time" quotes that option by its exact label', () => {
+  for (const locale of locales) {
+    const messages = readMessages(locale);
+    assert.ok(
+      messages.locHint.message.includes(messages.locAskTitle.message),
+      `${locale}: locHint must contain the locAskTitle label verbatim`,
+    );
+  }
+});
+
+test('every message key used by the extension exists, and every message is used', () => {
+  const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
+  const used = new Set();
+  for (const [, key] of read('manifest.json').matchAll(/__MSG_(\w+)__/g)) used.add(key);
+  for (const [, key] of read('options/options.html').matchAll(/data-i18n(?:-placeholder)?="(\w+)"/g)) used.add(key);
+  for (const file of ['background.js', 'options/options.js']) {
+    for (const [, key] of read(file).matchAll(/\bt\('(\w+)'/g)) used.add(key);
+  }
+  assert.deepEqual([...used].sort(), Object.keys(english).sort());
 });

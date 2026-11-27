@@ -2,6 +2,7 @@
 
 import { getSettings, saveSettings, resetSettings, DEFAULTS } from '../lib/settings.js';
 import { buildContext, renderPattern, extensionFor, sanitizeFolder, PLACEHOLDERS } from '../lib/filename.js';
+import { directionFor } from '../lib/locale.js';
 
 const t = (key, ...subs) => chrome.i18n.getMessage(key, subs) || key;
 const $ = (selector) => document.querySelector(selector);
@@ -38,7 +39,11 @@ let saveTimer = null;
 // -----------------------------------------------------------------------------
 
 function applyI18n() {
-  document.documentElement.lang = 'en';
+  // langTag names the locale whose messages are actually shown. The browser's UI
+  // language would be wrong whenever Chrome falls back to English.
+  const lang = t('langTag');
+  document.documentElement.lang = lang;
+  document.documentElement.dir = directionFor(lang);
   for (const el of document.querySelectorAll('[data-i18n]')) {
     el.textContent = t(el.dataset.i18n);
   }
@@ -86,6 +91,7 @@ function renderChips() {
     chip.className = 'chip';
     chip.dataset.placeholder = `{${key}}`;
     const code = document.createElement('code');
+    code.dir = 'ltr';
     code.textContent = `{${key}}`;
     const label = document.createElement('span');
     label.textContent = labels[key];

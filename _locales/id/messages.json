@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "id"
+  },
+  "extName": {
+    "message": "Snapnatic – Screenshot Halaman Penuh"
+  },
+  "extDescription": {
+    "message": "Screenshot seluruh halaman dengan sekali klik, sebagai PNG atau JPG. Privasi diutamakan, tanpa dependensi, tanpa pelacakan."
+  },
+  "actionTitle": {
+    "message": "Snapnatic – ambil screenshot halaman penuh"
+  },
+  "optTitle": {
+    "message": "Setelan Snapnatic"
+  },
+  "skipToSettings": {
+    "message": "Langsung ke setelan"
+  },
+  "tagline": {
+    "message": "Sekali klik. Seluruh halaman. Itu saja."
+  },
+  "secLocation": {
+    "message": "Lokasi penyimpanan"
+  },
+  "locDefaultTitle": {
+    "message": "Folder download Chrome"
+  },
+  "locDefaultDesc": {
+    "message": "Screenshot disimpan di tempat Chrome menyimpan hasil download Anda."
+  },
+  "locFolderTitle": {
+    "message": "Subfolder di dalam folder Download"
+  },
+  "locFolderDesc": {
+    "message": "Screenshot tersimpan rapi di foldernya sendiri. Folder bertingkat seperti snaps/work juga bisa."
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "Tanyakan setiap kali"
+  },
+  "locAskDesc": {
+    "message": "Membuka dialog simpan sistem untuk setiap screenshot, sehingga Anda bisa memilih lokasi mana pun."
+  },
+  "locHint": {
+    "message": "Chrome hanya mengizinkan ekstensi menulis ke dalam folder download-nya. Pilih “Tanyakan setiap kali” untuk menyimpan di tempat lain."
+  },
+  "secFormat": {
+    "message": "Format gambar"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "Tanpa penurunan kualitas dan akurat hingga piksel. File lebih besar. Direkomendasikan."
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "File jauh lebih kecil dengan sedikit kompresi."
+  },
+  "fmtQuality": {
+    "message": "Kualitas JPG"
+  },
+  "secFilename": {
+    "message": "Nama file"
+  },
+  "fnPatternLabel": {
+    "message": "Pola"
+  },
+  "fnPlaceholders": {
+    "message": "Klik untuk menyisipkan"
+  },
+  "fnPreview": {
+    "message": "Pratinjau"
+  },
+  "fnReset": {
+    "message": "Reset"
+  },
+  "fnHint": {
+    "message": "Semuanya diubah menjadi slug yang aman: huruf kecil, hanya ASCII, tanpa karakter khusus. Huruf berumlaut dan beraksen ditransliterasi (ä → ae)."
+  },
+  "phSlug": {
+    "message": "host + jalur"
+  },
+  "phHost": {
+    "message": "nama host"
+  },
+  "phPath": {
+    "message": "jalur saja"
+  },
+  "phTitle": {
+    "message": "judul halaman"
+  },
+  "phDate": {
+    "message": "YYYY-MM-DD"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "tanggal + waktu"
+  },
+  "secShortcut": {
+    "message": "Pintasan keyboard"
+  },
+  "scCurrent": {
+    "message": "Pintasan saat ini:"
+  },
+  "scNone": {
+    "message": "belum disetel"
+  },
+  "scChange": {
+    "message": "Ubah di Chrome"
+  },
+  "scHint": {
+    "message": "Chrome mengelola pintasan ekstensi di halaman setelannya sendiri."
+  },
+  "secPrivacy": {
+    "message": "Privasi diutamakan"
+  },
+  "privacyText": {
+    "message": "Snapnatic tidak pernah terhubung ke internet. Tanpa pelacakan, tanpa analitik, tanpa akun, tanpa kode eksternal, tanpa dependensi. Semuanya terjadi di perangkat Anda."
+  },
+  "saved": {
+    "message": "Tersimpan"
+  },
+  "footerSource": {
+    "message": "Kode sumber"
+  },
+  "footerLicense": {
+    "message": "Lisensi MIT"
+  },
+  "footerResetAll": {
+    "message": "Reset semua setelan"
+  },
+  "toastSaved": {
+    "message": "Tersimpan: $FILE$",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "$COUNT$ bagian tersimpan: $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "Chrome tidak mengizinkan screenshot halaman ini."
+  },
+  "errBusy": {
+    "message": "Pengambilan screenshot sedang berjalan di tab ini."
+  },
+  "errGeneric": {
+    "message": "Snapnatic tidak dapat mengambil screenshot halaman ini: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "permintaan jaringan"
+  },
+  "statDeps": {
+    "message": "dependensi"
+  },
+  "statTrackers": {
+    "message": "pelacak"
+  },
+  "confirmReset": {
+    "message": "Reset semua setelan Snapnatic ke default?"
+  }
+}

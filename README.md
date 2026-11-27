@@ -24,6 +24,7 @@ Click the Snapnatic icon in your toolbar (or press <kbd>Alt</kbd>+<kbd>Shift</kb
 - **Safe file names, always.** Everything is turned into a safe slug: lowercase, ASCII only, umlauts transliterated (`ä → ae`), no special characters, no Windows-reserved names, no path tricks.
 - **Handles the annoying bits.** Sticky headers, fixed cookie banners, fixed backgrounds, smooth-scroll pages, lazy-loaded images, scrollbars, apps that scroll inside a container instead of the window.
 - **Never fails on huge pages.** Pages taller than the browser's canvas limit are saved in numbered parts instead of erroring out.
+- **Speaks your language.** Translated into [30 languages](#languages), including right-to-left layouts for Arabic and Persian.
 
 ## Privacy first
 
@@ -115,6 +116,16 @@ Any other text in the pattern is kept as long as it is safe for a file name. Int
 
 The default is <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>. Change it at `chrome://extensions/shortcuts`.
 
+## Languages
+
+Snapnatic follows the language of your browser. It is available in the 30 most widely spoken languages that Chrome supports:
+
+Amharic, Arabic, Bengali, Chinese (Simplified and Traditional), English, Filipino, French, German, Gujarati, Hindi, Indonesian, Italian, Japanese, Kannada, Korean, Malay, Malayalam, Marathi, Persian, Polish, Portuguese (Brazil and Portugal), Russian, Spanish, Swahili, Tamil, Telugu, Thai, Turkish, Ukrainian and Vietnamese.
+
+Any other browser language falls back to English. File names are always plain ASCII, whatever the language.
+
+Found a wording that sounds off? Each language is one file, `_locales/<code>/messages.json`. Corrections from native speakers are very welcome.
+
 ## Limitations
 
 - Chrome does not allow screenshots of its own pages (`chrome://…`), the Chrome Web Store, other extensions' pages or your new-tab page. Snapnatic shows a short message in that case.
@@ -134,15 +145,15 @@ snapnatic/
 ├── content/content.js     injected on demand: scrolls, hides scrollbars and fixed elements
 ├── offscreen/             stitches frames on a canvas, creates the blob URL
 ├── options/               settings page (plain HTML/CSS/JS)
-├── lib/                   shared pure helpers (file names, settings)
-├── _locales/              en
+├── lib/                   shared pure helpers (file names, settings, locale)
+├── _locales/              en (source) and 31 translations, one messages.json each
 ├── icons/                 snapnatic.svg (source) and rendered PNGs
 └── scripts/               icon rendering, tests, packaging
 ```
 
 | Task | Command |
 | ---- | ------- |
-| Unit tests (file names, settings) | `node --test scripts/test.mjs` |
+| Unit tests (file names, settings, locales) | `node --test scripts/test.mjs` |
 | End-to-end test in headless Chrome | `node scripts/e2e.mjs` |
 | Same, at Retina scale (device scale factor 2) | `E2E_DPR=2 node scripts/e2e.mjs` |
 | Re-render icons from the SVG | `scripts/build-icons.sh` |
@@ -152,6 +163,10 @@ snapnatic/
 The scripts need only Node.js (22+) and a local browser. Nothing is downloaded.
 
 The end-to-end test loads the extension into a headless browser and verifies the stitched image pixel by pixel. Branded Google Chrome ignores `--load-extension` since version 137, so the test looks for **Chrome for Testing** (Puppeteer/Playwright caches) or **Chromium**. Point it at any binary with `CHROME=/path/to/chrome node scripts/e2e.mjs`.
+
+### Translations
+
+`_locales/en/messages.json` is the source. Every other locale must have exactly the same keys and placeholders; the unit tests check that, along with the Chrome Web Store limits for the name (75 characters) and the description (132 characters). Only [locales the Chrome Web Store supports](https://developer.chrome.com/docs/extensions/reference/api/i18n#locales) can be added. Chrome ignores any other folder.
 
 ## Contributing
 

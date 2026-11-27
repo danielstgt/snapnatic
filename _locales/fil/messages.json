@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "fil"
+  },
+  "extName": {
+    "message": "Snapnatic – Screenshot ng Buong Page"
+  },
+  "extDescription": {
+    "message": "Isang click, buong page. Mga full-page screenshot bilang PNG o JPG. Privacy muna, walang dependency, walang tracking."
+  },
+  "actionTitle": {
+    "message": "Snapnatic – i-capture ang buong page"
+  },
+  "optTitle": {
+    "message": "Mga setting ng Snapnatic"
+  },
+  "skipToSettings": {
+    "message": "Lumaktaw sa mga setting"
+  },
+  "tagline": {
+    "message": "Isang click. Buong page. Wala nang iba."
+  },
+  "secLocation": {
+    "message": "Lokasyon ng pag-save"
+  },
+  "locDefaultTitle": {
+    "message": "Download folder ng Chrome"
+  },
+  "locDefaultDesc": {
+    "message": "Mapupunta ang mga screenshot kung saan sine-save ng Chrome ang mga download mo."
+  },
+  "locFolderTitle": {
+    "message": "Subfolder sa loob ng Mga Download"
+  },
+  "locFolderDesc": {
+    "message": "Pinapanatiling maayos ang mga screenshot sa sarili nilang folder. Gumagana rin ang mga nested na folder gaya ng snaps/work."
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "Itanong sa bawat pagkakataon"
+  },
+  "locAskDesc": {
+    "message": "Binubuksan ang save dialog ng system sa bawat capture, para makapili ka ng kahit anong lokasyon."
+  },
+  "locHint": {
+    "message": "Sa loob lang ng download folder nito pinapayagan ng Chrome na mag-save ang mga extension. Piliin ang “Itanong sa bawat pagkakataon” para makapag-save sa ibang lugar."
+  },
+  "secFormat": {
+    "message": "Format ng larawan"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "Lossless at pixel-perfect. Mas malalaking file. Inirerekomenda."
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "Di-hamak na mas maliliit na file, may kaunting compression."
+  },
+  "fmtQuality": {
+    "message": "Kalidad ng JPG"
+  },
+  "secFilename": {
+    "message": "Pangalan ng file"
+  },
+  "fnPatternLabel": {
+    "message": "Pattern"
+  },
+  "fnPlaceholders": {
+    "message": "I-click para ilagay"
+  },
+  "fnPreview": {
+    "message": "Preview"
+  },
+  "fnReset": {
+    "message": "I-reset"
+  },
+  "fnHint": {
+    "message": "Ginagawang ligtas na slug ang lahat: lowercase, ASCII lang, walang special character. Tina-transliterate ang mga umlaut (ä → ae)."
+  },
+  "phSlug": {
+    "message": "host + path"
+  },
+  "phHost": {
+    "message": "pangalan ng host"
+  },
+  "phPath": {
+    "message": "path lang"
+  },
+  "phTitle": {
+    "message": "pamagat ng page"
+  },
+  "phDate": {
+    "message": "YYYY-MM-DD"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "petsa + oras"
+  },
+  "secShortcut": {
+    "message": "Keyboard shortcut"
+  },
+  "scCurrent": {
+    "message": "Kasalukuyang shortcut:"
+  },
+  "scNone": {
+    "message": "hindi nakatakda"
+  },
+  "scChange": {
+    "message": "Baguhin sa Chrome"
+  },
+  "scHint": {
+    "message": "Pinapamahalaan ng Chrome ang mga shortcut ng extension sa sarili nitong page ng mga setting."
+  },
+  "secPrivacy": {
+    "message": "Privacy muna"
+  },
+  "privacyText": {
+    "message": "Hindi kailanman kumokonekta sa internet ang Snapnatic. Walang tracking, walang analytics, walang account, walang external na code, walang dependency. Sa device mo lang nangyayari ang lahat."
+  },
+  "saved": {
+    "message": "Na-save"
+  },
+  "footerSource": {
+    "message": "Source code"
+  },
+  "footerLicense": {
+    "message": "Lisensyang MIT"
+  },
+  "footerResetAll": {
+    "message": "I-reset ang lahat ng setting"
+  },
+  "toastSaved": {
+    "message": "Na-save ang $FILE$",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "Na-save ang $COUNT$ bahagi: $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "Hindi pinapayagan ng Chrome ang pag-screenshot sa page na ito."
+  },
+  "errBusy": {
+    "message": "May tumatakbo nang capture sa tab na ito."
+  },
+  "errGeneric": {
+    "message": "Hindi ma-capture ng Snapnatic ang page na ito: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "network request"
+  },
+  "statDeps": {
+    "message": "dependency"
+  },
+  "statTrackers": {
+    "message": "tracker"
+  },
+  "confirmReset": {
+    "message": "I-reset sa default ang lahat ng setting ng Snapnatic?"
+  }
+}

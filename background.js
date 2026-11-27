@@ -5,6 +5,7 @@
 
 import { getSettings } from './lib/settings.js';
 import { buildContext, buildDownloadPath } from './lib/filename.js';
+import { directionFor, isolateLtr } from './lib/locale.js';
 
 const NS = 'snapnatic';
 const CAPTURE_MIN_INTERVAL_MS = 550;   // captureVisibleTab is limited to 2 calls per second
@@ -21,6 +22,9 @@ const pendingDownloads = new Map();    // downloadId -> blob URL
 let offscreenCreating = null;
 
 const t = (key, ...subs) => chrome.i18n.getMessage(key, subs) || key;
+const UI_LANG = t('langTag');           // locale whose messages are actually shown
+const UI_DIR = directionFor(UI_LANG);
+const ltr = (text) => isolateLtr(text, UI_DIR);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 chrome.runtime.onInstalled.addListener(({ reason }) => {
@@ -143,7 +147,7 @@ async function captureTab(tab) {
     }
 
     await setBadge(tabId, '✓');
-    const shownName = savedPaths[0].split('/').pop();
+    const shownName = ltr(savedPaths[0].split('/').pop());
     await showToast(
       tabId,
       savedPaths.length > 1 ? t('toastSavedParts', String(savedPaths.length), shownName) : t('toastSaved', shownName),
@@ -179,7 +183,7 @@ function describeError(err) {
   if (/cannot access|cannot be scripted|extensions gallery|chrome:\/\/|edge:\/\/|activeTab|permission|missing host/i.test(raw)) {
     return t('errRestricted');
   }
-  return t('errGeneric', raw);
+  return t('errGeneric', ltr(raw));
 }
 
 // -----------------------------------------------------------------------------
@@ -201,7 +205,7 @@ async function sendToTab(tabId, message) {
 }
 
 async function showToast(tabId, text, kind) {
-  await sendToTab(tabId, { type: 'toast', text, kind }).catch(() => {});
+  await sendToTab(tabId, { type: 'toast', text, kind, lang: UI_LANG, dir: UI_DIR }).catch(() => {});
 }
 
 async function setBadge(tabId, text) {

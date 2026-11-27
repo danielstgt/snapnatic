@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "am"
+  },
+  "extName": {
+    "message": "Snapnatic – የሙሉ ገጽ ስክሪንሾት"
+  },
+  "extDescription": {
+    "message": "በአንድ ጠቅታ ሙሉውን ገጽ ያንሱ። ቅጽበታዊ ገጽ እይታ በPNG ወይም JPG። ቅድሚያ ለግላዊነት፣ ዜሮ ጥገኝነት፣ ምንም ክትትል የለም።"
+  },
+  "actionTitle": {
+    "message": "Snapnatic – ሙሉውን ገጽ አንሳ"
+  },
+  "optTitle": {
+    "message": "የSnapnatic ቅንብሮች"
+  },
+  "skipToSettings": {
+    "message": "ወደ ቅንብሮች ዝለል"
+  },
+  "tagline": {
+    "message": "አንድ ጠቅታ። ሙሉው ገጽ። ሌላ ምንም።"
+  },
+  "secLocation": {
+    "message": "የማስቀመጫ ቦታ"
+  },
+  "locDefaultTitle": {
+    "message": "የChrome ውርዶች አቃፊ"
+  },
+  "locDefaultDesc": {
+    "message": "ቅጽበታዊ ገጽ እይታዎች Chrome ውርዶችዎን በሚያስቀምጥበት ቦታ ይቀመጣሉ።"
+  },
+  "locFolderTitle": {
+    "message": "በውርዶች ውስጥ ያለ ንዑስ አቃፊ"
+  },
+  "locFolderDesc": {
+    "message": "ቅጽበታዊ ገጽ እይታዎችን በራሳቸው አቃፊ ውስጥ ተደራጅተው እንዲቀመጡ ያደርጋል። እንደ snaps/work ያሉ የተደራረቡ አቃፊዎችም ይሰራሉ።"
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "ሁልጊዜ ጠይቅ"
+  },
+  "locAskDesc": {
+    "message": "ለእያንዳንዱ ቅጽበታዊ ገጽ እይታ የሥርዓቱን የማስቀመጫ መገናኛ ይከፍታል፣ ስለዚህ የፈለጉትን ቦታ መምረጥ ይችላሉ።"
+  },
+  "locHint": {
+    "message": "Chrome ቅጥያዎች በውርዶች አቃፊው ውስጥ ብቻ እንዲጽፉ ይፈቅዳል። ሌላ ቦታ ለማስቀመጥ «ሁልጊዜ ጠይቅ»ን ይምረጡ።"
+  },
+  "secFormat": {
+    "message": "የምስል ቅርጸት"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "ጥራት የማይቀንስ፣ ፒክሰል በፒክሰል ትክክለኛ። ተለቅ ያሉ ፋይሎች። የሚመከር።"
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "በትንሽ ጭመቃ በጣም ያነሱ ፋይሎች።"
+  },
+  "fmtQuality": {
+    "message": "የJPG ጥራት"
+  },
+  "secFilename": {
+    "message": "የፋይል ስም"
+  },
+  "fnPatternLabel": {
+    "message": "ሥርዓተ ጥለት"
+  },
+  "fnPlaceholders": {
+    "message": "ለማስገባት ጠቅ ያድርጉ"
+  },
+  "fnPreview": {
+    "message": "ቅድመ-እይታ"
+  },
+  "fnReset": {
+    "message": "ዳግም አስጀምር"
+  },
+  "fnHint": {
+    "message": "ሁሉም ነገር ወደ ደህንነቱ የተጠበቀ slug ይቀየራል፦ ትናንሽ የላቲን ፊደላት፣ ASCII ብቻ፣ ያለ ልዩ ቁምፊዎች። ምልክት ያላቸው ፊደላት በላቲን አቻቸው ይተካሉ (ä → ae)።"
+  },
+  "phSlug": {
+    "message": "አስተናጋጅ + ዱካ"
+  },
+  "phHost": {
+    "message": "የአስተናጋጅ ስም"
+  },
+  "phPath": {
+    "message": "ዱካ ብቻ"
+  },
+  "phTitle": {
+    "message": "የገጽ ርዕስ"
+  },
+  "phDate": {
+    "message": "YYYY-MM-DD"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "ቀን + ሰዓት"
+  },
+  "secShortcut": {
+    "message": "የቁልፍ ሰሌዳ አቋራጭ"
+  },
+  "scCurrent": {
+    "message": "የአሁኑ አቋራጭ፦"
+  },
+  "scNone": {
+    "message": "አልተቀናበረም"
+  },
+  "scChange": {
+    "message": "በChrome ውስጥ ቀይር"
+  },
+  "scHint": {
+    "message": "Chrome የቅጥያ አቋራጮችን በራሱ የቅንብሮች ገጽ ላይ ያስተዳድራል።"
+  },
+  "secPrivacy": {
+    "message": "ቅድሚያ ለግላዊነት"
+  },
+  "privacyText": {
+    "message": "Snapnatic ከበይነመረብ ጋር በጭራሽ አይገናኝም። ክትትል የለም፣ ትንታኔ የለም፣ መለያ የለም፣ የውጭ ኮድ የለም፣ ጥገኝነት የለም። ሁሉም ነገር የሚከናወነው በእርስዎ መሣሪያ ላይ ነው።"
+  },
+  "saved": {
+    "message": "ተቀምጧል"
+  },
+  "footerSource": {
+    "message": "የምንጭ ኮድ"
+  },
+  "footerLicense": {
+    "message": "የMIT ፈቃድ"
+  },
+  "footerResetAll": {
+    "message": "ሁሉንም ቅንብሮች ዳግም አስጀምር"
+  },
+  "toastSaved": {
+    "message": "$FILE$ ተቀምጧል",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "በ$COUNT$ ክፍሎች ተቀምጧል፦ $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "Chrome የዚህን ገጽ ቅጽበታዊ ገጽ እይታ ማንሳት አይፈቅድም።"
+  },
+  "errBusy": {
+    "message": "በዚህ ትር ውስጥ ገጽ የማንሳት ሂደት አስቀድሞ እየተካሄደ ነው።"
+  },
+  "errGeneric": {
+    "message": "Snapnatic ይህን ገጽ ማንሳት አልቻለም፦ $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "የአውታረ መረብ ጥያቄዎች"
+  },
+  "statDeps": {
+    "message": "ጥገኝነቶች"
+  },
+  "statTrackers": {
+    "message": "መከታተያዎች"
+  },
+  "confirmReset": {
+    "message": "ሁሉንም የSnapnatic ቅንብሮች ወደ ነባሪ ዳግም ማስጀመር ይፈልጋሉ?"
+  }
+}

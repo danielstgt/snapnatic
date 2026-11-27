@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "zh-CN"
+  },
+  "extName": {
+    "message": "Snapnatic – 网页长截图"
+  },
+  "extDescription": {
+    "message": "一键截取整个网页。整页长截图，保存为 PNG 或 JPG。隐私优先，零依赖，无跟踪。"
+  },
+  "actionTitle": {
+    "message": "Snapnatic – 截取整个网页"
+  },
+  "optTitle": {
+    "message": "Snapnatic 设置"
+  },
+  "skipToSettings": {
+    "message": "跳至设置"
+  },
+  "tagline": {
+    "message": "一键。整页。仅此而已。"
+  },
+  "secLocation": {
+    "message": "保存位置"
+  },
+  "locDefaultTitle": {
+    "message": "Chrome 下载文件夹"
+  },
+  "locDefaultDesc": {
+    "message": "截图会保存到 Chrome 存放下载内容的位置。"
+  },
+  "locFolderTitle": {
+    "message": "下载文件夹中的子文件夹"
+  },
+  "locFolderDesc": {
+    "message": "把截图单独放进一个文件夹，更整洁。也支持 snaps/work 这样的多级文件夹。"
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "每次都询问"
+  },
+  "locAskDesc": {
+    "message": "每次截图时都会打开系统的保存对话框，可任意选择保存位置。"
+  },
+  "locHint": {
+    "message": "Chrome 只允许扩展程序在其下载文件夹内写入文件。如需保存到其他位置，请选择“每次都询问”。"
+  },
+  "secFormat": {
+    "message": "图片格式"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "无损，像素级精确。文件较大。推荐。"
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "文件小得多，略有压缩。"
+  },
+  "fmtQuality": {
+    "message": "JPG 质量"
+  },
+  "secFilename": {
+    "message": "文件名"
+  },
+  "fnPatternLabel": {
+    "message": "命名规则"
+  },
+  "fnPlaceholders": {
+    "message": "点击插入"
+  },
+  "fnPreview": {
+    "message": "预览"
+  },
+  "fnReset": {
+    "message": "重置"
+  },
+  "fnHint": {
+    "message": "所有内容都会转换为安全的 slug：全部小写，仅含 ASCII 字符，不含特殊字符。变音字母会被转写（ä → ae）。"
+  },
+  "phSlug": {
+    "message": "主机名 + 路径"
+  },
+  "phHost": {
+    "message": "主机名"
+  },
+  "phPath": {
+    "message": "仅路径"
+  },
+  "phTitle": {
+    "message": "网页标题"
+  },
+  "phDate": {
+    "message": "YYYY-MM-DD"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "日期 + 时间"
+  },
+  "secShortcut": {
+    "message": "键盘快捷键"
+  },
+  "scCurrent": {
+    "message": "当前快捷键："
+  },
+  "scNone": {
+    "message": "未设置"
+  },
+  "scChange": {
+    "message": "在 Chrome 中更改"
+  },
+  "scHint": {
+    "message": "扩展程序的快捷键由 Chrome 在其专门的设置页面中管理。"
+  },
+  "secPrivacy": {
+    "message": "隐私优先"
+  },
+  "privacyText": {
+    "message": "Snapnatic 从不联网。无跟踪、无统计分析、无需账号、无外部代码、无依赖。一切都在本机完成。"
+  },
+  "saved": {
+    "message": "已保存"
+  },
+  "footerSource": {
+    "message": "源代码"
+  },
+  "footerLicense": {
+    "message": "MIT 许可证"
+  },
+  "footerResetAll": {
+    "message": "重置所有设置"
+  },
+  "toastSaved": {
+    "message": "已保存 $FILE$",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "已分 $COUNT$ 部分保存：$FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "Chrome 不允许对此页面截图。"
+  },
+  "errBusy": {
+    "message": "此标签页已有截图正在进行。"
+  },
+  "errGeneric": {
+    "message": "Snapnatic 无法截取此页面：$MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "网络请求"
+  },
+  "statDeps": {
+    "message": "依赖项"
+  },
+  "statTrackers": {
+    "message": "跟踪器"
+  },
+  "confirmReset": {
+    "message": "要将 Snapnatic 的所有设置恢复为默认值吗？"
+  }
+}

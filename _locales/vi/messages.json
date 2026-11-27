@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "vi"
+  },
+  "extName": {
+    "message": "Snapnatic – Chụp màn hình toàn trang"
+  },
+  "extDescription": {
+    "message": "Một cú nhấp, chụp trọn cả trang web. Lưu ảnh PNG hoặc JPG. Ưu tiên quyền riêng tư, không có phần phụ thuộc, không theo dõi."
+  },
+  "actionTitle": {
+    "message": "Snapnatic – chụp toàn bộ trang"
+  },
+  "optTitle": {
+    "message": "Cài đặt Snapnatic"
+  },
+  "skipToSettings": {
+    "message": "Chuyển đến phần cài đặt"
+  },
+  "tagline": {
+    "message": "Một cú nhấp. Trọn cả trang. Chỉ vậy thôi."
+  },
+  "secLocation": {
+    "message": "Vị trí lưu"
+  },
+  "locDefaultTitle": {
+    "message": "Thư mục tải xuống của Chrome"
+  },
+  "locDefaultDesc": {
+    "message": "Ảnh chụp màn hình được lưu vào nơi Chrome lưu các tệp bạn tải xuống."
+  },
+  "locFolderTitle": {
+    "message": "Thư mục con trong thư mục Tải xuống"
+  },
+  "locFolderDesc": {
+    "message": "Giữ ảnh chụp màn hình gọn gàng trong một thư mục riêng. Cũng dùng được thư mục lồng nhau như snaps/work."
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "Hỏi mỗi lần"
+  },
+  "locAskDesc": {
+    "message": "Mở hộp thoại lưu của hệ thống mỗi lần chụp để bạn chọn vị trí bất kỳ."
+  },
+  "locHint": {
+    "message": "Chrome chỉ cho phép tiện ích ghi tệp vào bên trong thư mục tải xuống. Hãy chọn “Hỏi mỗi lần” để lưu ở nơi khác."
+  },
+  "secFormat": {
+    "message": "Định dạng ảnh"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "Không giảm chất lượng, chính xác từng điểm ảnh. Tệp lớn hơn. Khuyên dùng."
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "Tệp nhỏ hơn nhiều, chỉ nén nhẹ."
+  },
+  "fmtQuality": {
+    "message": "Chất lượng JPG"
+  },
+  "secFilename": {
+    "message": "Tên tệp"
+  },
+  "fnPatternLabel": {
+    "message": "Mẫu đặt tên"
+  },
+  "fnPlaceholders": {
+    "message": "Nhấp để chèn"
+  },
+  "fnPreview": {
+    "message": "Xem trước"
+  },
+  "fnReset": {
+    "message": "Đặt lại"
+  },
+  "fnHint": {
+    "message": "Mọi thứ đều được chuyển thành slug an toàn: chữ thường, chỉ gồm ký tự ASCII, không có ký tự đặc biệt. Chữ có dấu được chuyển thành chữ Latinh không dấu (ä → ae)."
+  },
+  "phSlug": {
+    "message": "tên máy chủ + đường dẫn"
+  },
+  "phHost": {
+    "message": "tên máy chủ"
+  },
+  "phPath": {
+    "message": "chỉ phần đường dẫn"
+  },
+  "phTitle": {
+    "message": "tiêu đề trang"
+  },
+  "phDate": {
+    "message": "YYYY-MM-DD"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "ngày + giờ"
+  },
+  "secShortcut": {
+    "message": "Phím tắt"
+  },
+  "scCurrent": {
+    "message": "Phím tắt hiện tại:"
+  },
+  "scNone": {
+    "message": "chưa đặt"
+  },
+  "scChange": {
+    "message": "Đổi trong Chrome"
+  },
+  "scHint": {
+    "message": "Chrome quản lý phím tắt của tiện ích trên trang cài đặt riêng."
+  },
+  "secPrivacy": {
+    "message": "Ưu tiên quyền riêng tư"
+  },
+  "privacyText": {
+    "message": "Snapnatic không bao giờ kết nối Internet. Không theo dõi, không phân tích, không tài khoản, không mã bên ngoài, không phần phụ thuộc. Mọi thứ đều diễn ra trên máy của bạn."
+  },
+  "saved": {
+    "message": "Đã lưu"
+  },
+  "footerSource": {
+    "message": "Mã nguồn"
+  },
+  "footerLicense": {
+    "message": "Giấy phép MIT"
+  },
+  "footerResetAll": {
+    "message": "Đặt lại mọi cài đặt"
+  },
+  "toastSaved": {
+    "message": "Đã lưu $FILE$",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "Đã lưu thành $COUNT$ phần: $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "Chrome không cho phép chụp ảnh màn hình trang này."
+  },
+  "errBusy": {
+    "message": "Một lượt chụp khác đang chạy trong thẻ này."
+  },
+  "errGeneric": {
+    "message": "Snapnatic không chụp được trang này: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "yêu cầu mạng"
+  },
+  "statDeps": {
+    "message": "phần phụ thuộc"
+  },
+  "statTrackers": {
+    "message": "trình theo dõi"
+  },
+  "confirmReset": {
+    "message": "Đặt lại mọi cài đặt của Snapnatic về mặc định?"
+  }
+}

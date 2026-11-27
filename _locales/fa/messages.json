@@ -1,0 +1,186 @@
+{
+  "langTag": {
+    "message": "fa"
+  },
+  "extName": {
+    "message": "Snapnatic – اسکرین‌شات از کل صفحه"
+  },
+  "extDescription": {
+    "message": "با یک کلیک از کل صفحه اسکرین‌شات بگیرید، با قالب PNG یا JPG. اولویت با حریم خصوصی، بدون وابستگی، بدون ردیابی."
+  },
+  "actionTitle": {
+    "message": "Snapnatic – گرفتن اسکرین‌شات از کل صفحه"
+  },
+  "optTitle": {
+    "message": "تنظیمات Snapnatic"
+  },
+  "skipToSettings": {
+    "message": "پرش به تنظیمات"
+  },
+  "tagline": {
+    "message": "یک کلیک. کل صفحه. همین و بس."
+  },
+  "secLocation": {
+    "message": "محل ذخیره"
+  },
+  "locDefaultTitle": {
+    "message": "پوشه بارگیری‌های Chrome"
+  },
+  "locDefaultDesc": {
+    "message": "اسکرین‌شات‌ها همان‌جایی ذخیره می‌شوند که Chrome بارگیری‌هایتان را ذخیره می‌کند."
+  },
+  "locFolderTitle": {
+    "message": "زیرپوشه‌ای در پوشه بارگیری‌ها"
+  },
+  "locFolderDesc": {
+    "message": "اسکرین‌شات‌ها را مرتب در پوشه‌ای جداگانه نگه می‌دارد. پوشه‌های تودرتو مثل snaps/work هم کار می‌کنند."
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "هر بار پرسیده شود"
+  },
+  "locAskDesc": {
+    "message": "برای هر اسکرین‌شات، کادر گفتگوی ذخیره سیستم باز می‌شود تا هر محلی را که می‌خواهید انتخاب کنید."
+  },
+  "locHint": {
+    "message": "Chrome به افزونه‌ها اجازه می‌دهد فقط در پوشه بارگیری‌های خودش فایل ذخیره کنند. برای ذخیره در جای دیگر، «هر بار پرسیده شود» را انتخاب کنید."
+  },
+  "secFormat": {
+    "message": "قالب تصویر"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "بدون افت کیفیت و دقیق تا آخرین پیکسل. فایل‌های بزرگ‌تر. توصیه می‌شود."
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "فایل‌های بسیار کوچک‌تر با کمی فشرده‌سازی."
+  },
+  "fmtQuality": {
+    "message": "کیفیت JPG"
+  },
+  "secFilename": {
+    "message": "نام فایل"
+  },
+  "fnPatternLabel": {
+    "message": "الگو"
+  },
+  "fnPlaceholders": {
+    "message": "برای درج کلیک کنید"
+  },
+  "fnPreview": {
+    "message": "پیش‌نمایش"
+  },
+  "fnReset": {
+    "message": "بازنشانی"
+  },
+  "fnHint": {
+    "message": "همه‌چیز به یک slug امن تبدیل می‌شود: حروف کوچک لاتین، فقط ASCII، بدون نویسه‌های خاص. حروف علامت‌دار مثل اوملات نویسه‌گردانی می‌شوند (ä → ae).",
+    "description": "The spaces around the arrow are no-break spaces (U+00A0), so the example cannot wrap and get reordered inside right-to-left text."
+  },
+  "phSlug": {
+    "message": "میزبان + مسیر"
+  },
+  "phHost": {
+    "message": "نام میزبان"
+  },
+  "phPath": {
+    "message": "فقط مسیر"
+  },
+  "phTitle": {
+    "message": "عنوان صفحه"
+  },
+  "phDate": {
+    "message": "YYYY-MM-DD"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "تاریخ + ساعت"
+  },
+  "secShortcut": {
+    "message": "میان‌بر صفحه‌کلید"
+  },
+  "scCurrent": {
+    "message": "میان‌بر فعلی:"
+  },
+  "scNone": {
+    "message": "تنظیم نشده"
+  },
+  "scChange": {
+    "message": "تغییر در Chrome"
+  },
+  "scHint": {
+    "message": "Chrome میان‌برهای افزونه‌ها را در صفحه تنظیمات خودش مدیریت می‌کند."
+  },
+  "secPrivacy": {
+    "message": "اولویت با حریم خصوصی"
+  },
+  "privacyText": {
+    "message": "Snapnatic هرگز به اینترنت وصل نمی‌شود. بدون ردیابی، بدون تحلیل آماری، بدون حساب کاربری، بدون کد خارجی، بدون وابستگی. همه‌چیز روی دستگاه خودتان انجام می‌شود."
+  },
+  "saved": {
+    "message": "ذخیره شد"
+  },
+  "footerSource": {
+    "message": "کد منبع"
+  },
+  "footerLicense": {
+    "message": "مجوز MIT"
+  },
+  "footerResetAll": {
+    "message": "بازنشانی همه تنظیمات"
+  },
+  "toastSaved": {
+    "message": "$FILE$ ذخیره شد",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "در $COUNT$ بخش ذخیره شد: $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "Chrome اجازه نمی‌دهد از این صفحه اسکرین‌شات گرفته شود."
+  },
+  "errBusy": {
+    "message": "گرفتن اسکرین‌شات در این برگه از قبل در جریان است."
+  },
+  "errGeneric": {
+    "message": "Snapnatic نتوانست از این صفحه اسکرین‌شات بگیرد: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "درخواست شبکه"
+  },
+  "statDeps": {
+    "message": "وابستگی"
+  },
+  "statTrackers": {
+    "message": "ردیاب"
+  },
+  "confirmReset": {
+    "message": "همه تنظیمات Snapnatic به پیش‌فرض بازنشانی شود؟"
+  }
+}

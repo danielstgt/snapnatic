@@ -1,4 +1,7 @@
 {
+  "langTag": {
+    "message": "en"
+  },
   "extName": {
     "message": "Snapnatic – Full Page Screenshot"
   },
@@ -10,6 +13,9 @@
   },
   "optTitle": {
     "message": "Snapnatic settings"
+  },
+  "skipToSettings": {
+    "message": "Skip to settings"
   },
   "tagline": {
     "message": "One click. The whole page. Nothing else."
@@ -102,7 +108,7 @@
     "message": "Keyboard shortcut"
   },
   "scCurrent": {
-    "message": "Current shortcut"
+    "message": "Current shortcut:"
   },
   "scNone": {
     "message": "not set"

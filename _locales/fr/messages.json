@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "fr"
+  },
+  "extName": {
+    "message": "Snapnatic – Capture d’écran pleine page"
+  },
+  "extDescription": {
+    "message": "Un clic, toute la page. Captures d’écran pleine page en PNG ou JPG. Confidentialité avant tout, sans dépendance ni pistage."
+  },
+  "actionTitle": {
+    "message": "Snapnatic – capturer la page entière"
+  },
+  "optTitle": {
+    "message": "Paramètres de Snapnatic"
+  },
+  "skipToSettings": {
+    "message": "Aller aux paramètres"
+  },
+  "tagline": {
+    "message": "Un clic. Toute la page. Rien d’autre."
+  },
+  "secLocation": {
+    "message": "Emplacement d’enregistrement"
+  },
+  "locDefaultTitle": {
+    "message": "Dossier de téléchargement de Chrome"
+  },
+  "locDefaultDesc": {
+    "message": "Les captures arrivent là où Chrome enregistre vos téléchargements."
+  },
+  "locFolderTitle": {
+    "message": "Sous-dossier dans Téléchargements"
+  },
+  "locFolderDesc": {
+    "message": "Vos captures restent bien rangées dans leur propre dossier. Les dossiers imbriqués, comme snaps/travail, fonctionnent aussi."
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "Toujours demander"
+  },
+  "locAskDesc": {
+    "message": "Ouvre la boîte de dialogue d’enregistrement du système à chaque capture, pour enregistrer où vous voulez."
+  },
+  "locHint": {
+    "message": "Chrome n’autorise les extensions à écrire que dans son dossier de téléchargement. Choisissez « Toujours demander » pour enregistrer ailleurs."
+  },
+  "secFormat": {
+    "message": "Format d’image"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "Sans perte, au pixel près. Fichiers plus volumineux. Recommandé."
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "Fichiers bien plus petits, avec une légère compression."
+  },
+  "fmtQuality": {
+    "message": "Qualité JPG"
+  },
+  "secFilename": {
+    "message": "Nom de fichier"
+  },
+  "fnPatternLabel": {
+    "message": "Modèle"
+  },
+  "fnPlaceholders": {
+    "message": "Cliquez pour insérer"
+  },
+  "fnPreview": {
+    "message": "Aperçu"
+  },
+  "fnReset": {
+    "message": "Réinitialiser"
+  },
+  "fnHint": {
+    "message": "Tout devient un slug sûr : minuscules, ASCII uniquement, aucun caractère spécial. Les lettres accentuées sont converties (ä → ae)."
+  },
+  "phSlug": {
+    "message": "hôte + chemin"
+  },
+  "phHost": {
+    "message": "nom d’hôte"
+  },
+  "phPath": {
+    "message": "chemin seul"
+  },
+  "phTitle": {
+    "message": "titre de la page"
+  },
+  "phDate": {
+    "message": "AAAA-MM-JJ"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "date + heure"
+  },
+  "secShortcut": {
+    "message": "Raccourci clavier"
+  },
+  "scCurrent": {
+    "message": "Raccourci actuel :"
+  },
+  "scNone": {
+    "message": "non défini"
+  },
+  "scChange": {
+    "message": "Modifier dans Chrome"
+  },
+  "scHint": {
+    "message": "Chrome gère les raccourcis des extensions sur sa propre page de paramètres."
+  },
+  "secPrivacy": {
+    "message": "Confidentialité avant tout"
+  },
+  "privacyText": {
+    "message": "Snapnatic ne se connecte jamais à Internet. Aucun pistage, aucune statistique d’utilisation, aucun compte, aucun code externe, aucune dépendance. Tout se passe sur votre appareil."
+  },
+  "saved": {
+    "message": "Enregistré"
+  },
+  "footerSource": {
+    "message": "Code source"
+  },
+  "footerLicense": {
+    "message": "Licence MIT"
+  },
+  "footerResetAll": {
+    "message": "Tout réinitialiser"
+  },
+  "toastSaved": {
+    "message": "Enregistré : $FILE$",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "$COUNT$ parties enregistrées : $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "Chrome n’autorise pas les captures d’écran de cette page."
+  },
+  "errBusy": {
+    "message": "Une capture est déjà en cours dans cet onglet."
+  },
+  "errGeneric": {
+    "message": "Snapnatic n’a pas pu capturer cette page : $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "requête réseau"
+  },
+  "statDeps": {
+    "message": "dépendance"
+  },
+  "statTrackers": {
+    "message": "traqueur"
+  },
+  "confirmReset": {
+    "message": "Rétablir tous les paramètres par défaut de Snapnatic ?"
+  }
+}

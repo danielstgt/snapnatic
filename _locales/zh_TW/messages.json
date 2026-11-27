@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "zh-TW"
+  },
+  "extName": {
+    "message": "Snapnatic – 網頁整頁截圖"
+  },
+  "extDescription": {
+    "message": "一鍵擷取整個網頁，將整頁螢幕截圖存成 PNG 或 JPG。隱私優先、零相依套件、不追蹤。"
+  },
+  "actionTitle": {
+    "message": "Snapnatic – 擷取整個網頁"
+  },
+  "optTitle": {
+    "message": "Snapnatic 設定"
+  },
+  "skipToSettings": {
+    "message": "跳至設定"
+  },
+  "tagline": {
+    "message": "一鍵。整頁。僅此而已。"
+  },
+  "secLocation": {
+    "message": "儲存位置"
+  },
+  "locDefaultTitle": {
+    "message": "Chrome 下載資料夾"
+  },
+  "locDefaultDesc": {
+    "message": "螢幕截圖會儲存到 Chrome 存放下載檔案的位置。"
+  },
+  "locFolderTitle": {
+    "message": "下載資料夾中的子資料夾"
+  },
+  "locFolderDesc": {
+    "message": "將螢幕截圖集中放在專屬資料夾，整齊不雜亂。也可以使用 snaps/work 這類多層資料夾。"
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "每次都詢問"
+  },
+  "locAskDesc": {
+    "message": "每次擷取時都會開啟系統的儲存對話方塊，讓你自由選擇位置。"
+  },
+  "locHint": {
+    "message": "Chrome 只允許擴充功能將檔案寫入下載資料夾。如要儲存到其他位置，請選擇「每次都詢問」。"
+  },
+  "secFormat": {
+    "message": "圖片格式"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "無失真，像素完全精準。檔案較大。建議使用。"
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "檔案小很多，僅輕微壓縮。"
+  },
+  "fmtQuality": {
+    "message": "JPG 品質"
+  },
+  "secFilename": {
+    "message": "檔案名稱"
+  },
+  "fnPatternLabel": {
+    "message": "命名規則"
+  },
+  "fnPlaceholders": {
+    "message": "按一下即可插入"
+  },
+  "fnPreview": {
+    "message": "預覽"
+  },
+  "fnReset": {
+    "message": "重設"
+  },
+  "fnHint": {
+    "message": "所有內容都會轉換成安全的 slug：全部小寫、僅限 ASCII 字元、不含特殊字元。帶變音符號的字母會轉寫（ä → ae）。"
+  },
+  "phSlug": {
+    "message": "主機名稱 + 路徑"
+  },
+  "phHost": {
+    "message": "主機名稱"
+  },
+  "phPath": {
+    "message": "僅路徑"
+  },
+  "phTitle": {
+    "message": "網頁標題"
+  },
+  "phDate": {
+    "message": "YYYY-MM-DD"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "日期 + 時間"
+  },
+  "secShortcut": {
+    "message": "鍵盤快速鍵"
+  },
+  "scCurrent": {
+    "message": "目前的快速鍵："
+  },
+  "scNone": {
+    "message": "未設定"
+  },
+  "scChange": {
+    "message": "在 Chrome 中變更"
+  },
+  "scHint": {
+    "message": "擴充功能的快速鍵是由 Chrome 在專屬的設定頁面統一管理。"
+  },
+  "secPrivacy": {
+    "message": "隱私優先"
+  },
+  "privacyText": {
+    "message": "Snapnatic 完全不會連上網路。沒有追蹤、沒有分析、不需帳戶、沒有外部程式碼，也沒有相依套件。一切都在你的裝置上完成。"
+  },
+  "saved": {
+    "message": "已儲存"
+  },
+  "footerSource": {
+    "message": "原始碼"
+  },
+  "footerLicense": {
+    "message": "MIT 授權條款"
+  },
+  "footerResetAll": {
+    "message": "重設所有設定"
+  },
+  "toastSaved": {
+    "message": "已儲存 $FILE$",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "已分成 $COUNT$ 個部分儲存：$FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "Chrome 不允許擷取這個頁面的螢幕截圖。"
+  },
+  "errBusy": {
+    "message": "這個分頁已有擷取作業正在進行。"
+  },
+  "errGeneric": {
+    "message": "Snapnatic 無法擷取這個頁面：$MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "網路請求"
+  },
+  "statDeps": {
+    "message": "相依套件"
+  },
+  "statTrackers": {
+    "message": "追蹤器"
+  },
+  "confirmReset": {
+    "message": "要將 Snapnatic 的所有設定重設為預設值嗎？"
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "uk"
+  },
+  "extName": {
+    "message": "Snapnatic – скріншот усієї сторінки"
+  },
+  "extDescription": {
+    "message": "Знімок екрана всієї сторінки в один клік: PNG або JPG. Приватність понад усе, нуль залежностей, без відстеження."
+  },
+  "actionTitle": {
+    "message": "Snapnatic – зробити знімок усієї сторінки"
+  },
+  "optTitle": {
+    "message": "Налаштування Snapnatic"
+  },
+  "skipToSettings": {
+    "message": "Перейти до налаштувань"
+  },
+  "tagline": {
+    "message": "Один клік. Уся сторінка. Нічого зайвого."
+  },
+  "secLocation": {
+    "message": "Місце збереження"
+  },
+  "locDefaultTitle": {
+    "message": "Папка завантажень Chrome"
+  },
+  "locDefaultDesc": {
+    "message": "Знімки екрана потрапляють туди, куди Chrome зберігає завантажені файли."
+  },
+  "locFolderTitle": {
+    "message": "Підпапка в папці завантажень"
+  },
+  "locFolderDesc": {
+    "message": "Знімки екрана акуратно складаються в окрему папку. Вкладені папки, як-от snaps/work, теж працюють."
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "Запитувати щоразу"
+  },
+  "locAskDesc": {
+    "message": "Для кожного знімка відкривається системне вікно збереження, тож ви можете вибрати будь-яке місце."
+  },
+  "locHint": {
+    "message": "Chrome дозволяє розширенням записувати файли лише в папку завантажень. Щоб зберігати деінде, виберіть «Запитувати щоразу»."
+  },
+  "secFormat": {
+    "message": "Формат зображення"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "Без втрати якості, з точністю до пікселя. Файли більші. Рекомендовано."
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "Файли набагато менші завдяки невеликому стисненню."
+  },
+  "fmtQuality": {
+    "message": "Якість JPG"
+  },
+  "secFilename": {
+    "message": "Назва файлу"
+  },
+  "fnPatternLabel": {
+    "message": "Шаблон"
+  },
+  "fnPlaceholders": {
+    "message": "Натисніть, щоб вставити"
+  },
+  "fnPreview": {
+    "message": "Попередній перегляд"
+  },
+  "fnReset": {
+    "message": "Скинути"
+  },
+  "fnHint": {
+    "message": "Усе перетворюється на безпечний slug: малі літери, лише ASCII, без спеціальних символів. Умлаути й літери з діакритикою транслітеруються (ä → ae)."
+  },
+  "phSlug": {
+    "message": "хост + шлях"
+  },
+  "phHost": {
+    "message": "назва хоста"
+  },
+  "phPath": {
+    "message": "лише шлях"
+  },
+  "phTitle": {
+    "message": "заголовок сторінки"
+  },
+  "phDate": {
+    "message": "РРРР-ММ-ДД"
+  },
+  "phTime": {
+    "message": "ГГ-ХХ-СС"
+  },
+  "phTimestamp": {
+    "message": "дата + час"
+  },
+  "secShortcut": {
+    "message": "Комбінація клавіш"
+  },
+  "scCurrent": {
+    "message": "Поточна комбінація клавіш:"
+  },
+  "scNone": {
+    "message": "не задано"
+  },
+  "scChange": {
+    "message": "Змінити в Chrome"
+  },
+  "scHint": {
+    "message": "Chrome керує комбінаціями клавіш розширень на окремій сторінці налаштувань."
+  },
+  "secPrivacy": {
+    "message": "Приватність понад усе"
+  },
+  "privacyText": {
+    "message": "Snapnatic ніколи не виходить в інтернет. Жодного відстеження й аналітики, жодних облікових записів, стороннього коду чи залежностей. Усе відбувається на вашому пристрої."
+  },
+  "saved": {
+    "message": "Збережено"
+  },
+  "footerSource": {
+    "message": "Початковий код"
+  },
+  "footerLicense": {
+    "message": "Ліцензія MIT"
+  },
+  "footerResetAll": {
+    "message": "Скинути всі налаштування"
+  },
+  "toastSaved": {
+    "message": "Збережено: $FILE$",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "Збережено частинами ($COUNT$): $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "Chrome не дозволяє робити знімки екрана цієї сторінки."
+  },
+  "errBusy": {
+    "message": "На цій вкладці вже створюється знімок екрана."
+  },
+  "errGeneric": {
+    "message": "Snapnatic не вдалося зробити знімок цієї сторінки: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "мережевих запитів"
+  },
+  "statDeps": {
+    "message": "залежностей"
+  },
+  "statTrackers": {
+    "message": "трекерів"
+  },
+  "confirmReset": {
+    "message": "Скинути всі налаштування Snapnatic до типових?"
+  }
+}

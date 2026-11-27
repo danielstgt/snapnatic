@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "bn"
+  },
+  "extName": {
+    "message": "Snapnatic – পুরো পেজের স্ক্রিনশট"
+  },
+  "extDescription": {
+    "message": "এক ক্লিকে পুরো পেজ। PNG বা JPG ফর্ম্যাটে পুরো পেজের স্ক্রিনশট। গোপনীয়তা সবার আগে, ডিপেন্ডেন্সি নেই, ট্র্যাকিং নেই।"
+  },
+  "actionTitle": {
+    "message": "Snapnatic – পুরো পেজ ক্যাপচার করুন"
+  },
+  "optTitle": {
+    "message": "Snapnatic সেটিংস"
+  },
+  "skipToSettings": {
+    "message": "সরাসরি সেটিংসে যান"
+  },
+  "tagline": {
+    "message": "এক ক্লিক। পুরো পেজ। আর কিছু নয়।"
+  },
+  "secLocation": {
+    "message": "সেভ করার লোকেশন"
+  },
+  "locDefaultTitle": {
+    "message": "Chrome-এর ডাউনলোড ফোল্ডার"
+  },
+  "locDefaultDesc": {
+    "message": "Chrome যেখানে আপনার ডাউনলোড সেভ করে, স্ক্রিনশটও সেখানেই সেভ হয়।"
+  },
+  "locFolderTitle": {
+    "message": "ডাউনলোডের ভিতরে সাবফোল্ডার"
+  },
+  "locFolderDesc": {
+    "message": "স্ক্রিনশটগুলো নিজস্ব ফোল্ডারে গোছানো থাকে। snaps/work-এর মতো ফোল্ডারের ভিতরের ফোল্ডারও চলবে।"
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "প্রতিবার জিজ্ঞাসা করুন"
+  },
+  "locAskDesc": {
+    "message": "প্রতিটি ক্যাপচারের সময় সিস্টেমের সেভ ডায়ালগ খোলে, তাই আপনি যেকোনো জায়গা বেছে নিতে পারেন।"
+  },
+  "locHint": {
+    "message": "Chrome এক্সটেনশনকে শুধু তার ডাউনলোড ফোল্ডারের ভিতরেই ফাইল সেভ করতে দেয়। অন্য কোথাও সেভ করতে “প্রতিবার জিজ্ঞাসা করুন” বেছে নিন।"
+  },
+  "secFormat": {
+    "message": "ছবির ফর্ম্যাট"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "কোয়ালিটি একটুও কমে না, প্রতিটি পিক্সেল নিখুঁত। ফাইল বড় হয়। প্রস্তাবিত।"
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "সামান্য কম্প্রেশনে অনেক ছোট ফাইল।"
+  },
+  "fmtQuality": {
+    "message": "JPG কোয়ালিটি"
+  },
+  "secFilename": {
+    "message": "ফাইলের নাম"
+  },
+  "fnPatternLabel": {
+    "message": "প্যাটার্ন"
+  },
+  "fnPlaceholders": {
+    "message": "যোগ করতে ক্লিক করুন"
+  },
+  "fnPreview": {
+    "message": "প্রিভিউ"
+  },
+  "fnReset": {
+    "message": "রিসেট করুন"
+  },
+  "fnHint": {
+    "message": "সবকিছু একটি নিরাপদ স্লাগে পরিণত হয়: ইংরেজি ছোট হাতের অক্ষর, শুধু ASCII, কোনো বিশেষ অক্ষর নয়। উমলাউটের মতো চিহ্নযুক্ত অক্ষর সাধারণ অক্ষরে বদলে যায় (ä → ae)।"
+  },
+  "phSlug": {
+    "message": "হোস্ট + পাথ"
+  },
+  "phHost": {
+    "message": "হোস্টের নাম"
+  },
+  "phPath": {
+    "message": "শুধু পাথ"
+  },
+  "phTitle": {
+    "message": "পেজের শিরোনাম"
+  },
+  "phDate": {
+    "message": "YYYY-MM-DD"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "তারিখ + সময়"
+  },
+  "secShortcut": {
+    "message": "কীবোর্ড শর্টকাট"
+  },
+  "scCurrent": {
+    "message": "বর্তমান শর্টকাট:"
+  },
+  "scNone": {
+    "message": "সেট করা নেই"
+  },
+  "scChange": {
+    "message": "Chrome-এ বদলান"
+  },
+  "scHint": {
+    "message": "এক্সটেনশনের শর্টকাট Chrome তার নিজের সেটিংস পেজে ম্যানেজ করে।"
+  },
+  "secPrivacy": {
+    "message": "গোপনীয়তা সবার আগে"
+  },
+  "privacyText": {
+    "message": "Snapnatic কখনো ইন্টারনেটের সাথে যোগাযোগ করে না। কোনো ট্র্যাকিং নেই, অ্যানালিটিক্স নেই, অ্যাকাউন্ট নেই, বাইরের কোড নেই, ডিপেন্ডেন্সি নেই। সবকিছু আপনার কম্পিউটারেই হয়।"
+  },
+  "saved": {
+    "message": "সেভ হয়েছে"
+  },
+  "footerSource": {
+    "message": "সোর্স কোড"
+  },
+  "footerLicense": {
+    "message": "MIT লাইসেন্স"
+  },
+  "footerResetAll": {
+    "message": "সব সেটিংস রিসেট করুন"
+  },
+  "toastSaved": {
+    "message": "সেভ হয়েছে: $FILE$",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "$COUNT$টি অংশে সেভ হয়েছে: $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "Chrome এই পেজের স্ক্রিনশট নিতে দেয় না।"
+  },
+  "errBusy": {
+    "message": "এই ট্যাবে আগে থেকেই একটি ক্যাপচার চলছে।"
+  },
+  "errGeneric": {
+    "message": "Snapnatic এই পেজটি ক্যাপচার করতে পারেনি: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "নেটওয়ার্ক অনুরোধ"
+  },
+  "statDeps": {
+    "message": "ডিপেন্ডেন্সি"
+  },
+  "statTrackers": {
+    "message": "ট্র্যাকার"
+  },
+  "confirmReset": {
+    "message": "Snapnatic-এর সব সেটিংস ডিফল্টে রিসেট করবেন?"
+  }
+}

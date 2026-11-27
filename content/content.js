@@ -243,7 +243,7 @@
   // Tiny in-page toast (never shown while capturing)
   // ---------------------------------------------------------------------------
 
-  function toast({ text, kind = 'info' }) {
+  function toast({ text, kind = 'info', lang = '', dir = '' }) {
     const old = document.getElementById(TOAST_ID);
     if (old) old.remove();
 
@@ -256,6 +256,9 @@
     const el = document.createElement('div');
     el.id = TOAST_ID;
     el.setAttribute('role', 'status');
+    // The toast speaks the extension's language, not the page's.
+    if (lang) el.lang = lang;
+    if (dir) el.dir = dir;
     el.textContent = text;
     Object.assign(el.style, {
       position: 'fixed',

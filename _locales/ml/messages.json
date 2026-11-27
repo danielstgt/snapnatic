@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "ml"
+  },
+  "extName": {
+    "message": "Snapnatic – മുഴുവൻ പേജ് സ്ക്രീൻഷോട്ട്"
+  },
+  "extDescription": {
+    "message": "ഒറ്റ ക്ലിക്കിൽ മുഴുവൻ പേജ് സ്ക്രീൻഷോട്ട്. PNG അല്ലെങ്കിൽ JPG. സ്വകാര്യതയ്ക്ക് മുൻഗണന, ഡിപൻഡൻസികളില്ല, ട്രാക്കിംഗില്ല."
+  },
+  "actionTitle": {
+    "message": "Snapnatic – മുഴുവൻ പേജിന്റെയും സ്ക്രീൻഷോട്ട് എടുക്കുക"
+  },
+  "optTitle": {
+    "message": "Snapnatic ക്രമീകരണം"
+  },
+  "skipToSettings": {
+    "message": "ക്രമീകരണത്തിലേക്ക് പോകുക"
+  },
+  "tagline": {
+    "message": "ഒറ്റ ക്ലിക്ക്. മുഴുവൻ പേജ്. മറ്റൊന്നുമില്ല."
+  },
+  "secLocation": {
+    "message": "സംരക്ഷിക്കേണ്ട ലൊക്കേഷൻ"
+  },
+  "locDefaultTitle": {
+    "message": "Chrome ഡൗൺലോഡ് ഫോൾഡർ"
+  },
+  "locDefaultDesc": {
+    "message": "Chrome നിങ്ങളുടെ ഡൗൺലോഡുകൾ സംരക്ഷിക്കുന്നിടത്ത് തന്നെ സ്ക്രീൻഷോട്ടുകളും സംരക്ഷിക്കും."
+  },
+  "locFolderTitle": {
+    "message": "ഡൗൺലോഡുകൾക്കുള്ളിലെ സബ്‌ഫോൾഡർ"
+  },
+  "locFolderDesc": {
+    "message": "സ്ക്രീൻഷോട്ടുകൾ അവയുടേതായ ഫോൾഡറിൽ അടുക്കി സൂക്ഷിക്കുന്നു. snaps/work പോലെ ഫോൾഡറിനുള്ളിലെ ഫോൾഡറുകളും ഉപയോഗിക്കാം."
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "ഓരോ തവണയും ചോദിക്കുക"
+  },
+  "locAskDesc": {
+    "message": "ഓരോ സ്ക്രീൻഷോട്ടിനും സംരക്ഷിക്കാനുള്ള സിസ്റ്റം ഡയലോഗ് തുറക്കുന്നതിനാൽ ഏത് ലൊക്കേഷനും തിരഞ്ഞെടുക്കാം."
+  },
+  "locHint": {
+    "message": "സ്വന്തം ഡൗൺലോഡ് ഫോൾഡറിനുള്ളിൽ ഫയലുകൾ സംരക്ഷിക്കാൻ മാത്രമേ Chrome വിപുലീകരണങ്ങളെ അനുവദിക്കൂ. മറ്റെവിടെയെങ്കിലും സംരക്ഷിക്കാൻ “ഓരോ തവണയും ചോദിക്കുക” തിരഞ്ഞെടുക്കുക."
+  },
+  "secFormat": {
+    "message": "ചിത്രത്തിന്റെ ഫോർമാറ്റ്"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "നിലവാരം കുറയില്ല, ഓരോ പിക്സലും കൃത്യം. വലിയ ഫയലുകൾ. ശുപാർശ ചെയ്യുന്നു."
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "നേരിയ കംപ്രഷനോടെ വളരെ ചെറിയ ഫയലുകൾ."
+  },
+  "fmtQuality": {
+    "message": "JPG നിലവാരം"
+  },
+  "secFilename": {
+    "message": "ഫയലിന്റെ പേര്"
+  },
+  "fnPatternLabel": {
+    "message": "പാറ്റേൺ"
+  },
+  "fnPlaceholders": {
+    "message": "ചേർക്കാൻ ക്ലിക്ക് ചെയ്യുക"
+  },
+  "fnPreview": {
+    "message": "പ്രിവ്യൂ"
+  },
+  "fnReset": {
+    "message": "റീസെറ്റ് ചെയ്യുക"
+  },
+  "fnHint": {
+    "message": "എല്ലാം സുരക്ഷിതമായ സ്ലഗ് ആയി മാറും: ഇംഗ്ലീഷ് ചെറിയക്ഷരങ്ങൾ, ASCII മാത്രം, പ്രത്യേക പ്രതീകങ്ങളില്ല. ഉംലൗട്ടുകൾ ഇംഗ്ലീഷ് അക്ഷരങ്ങളായി മാറും (ä → ae)."
+  },
+  "phSlug": {
+    "message": "ഹോസ്റ്റ് + പാത"
+  },
+  "phHost": {
+    "message": "ഹോസ്റ്റിന്റെ പേര്"
+  },
+  "phPath": {
+    "message": "പാത മാത്രം"
+  },
+  "phTitle": {
+    "message": "പേജിന്റെ തലക്കെട്ട്"
+  },
+  "phDate": {
+    "message": "YYYY-MM-DD"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "തീയതി + സമയം"
+  },
+  "secShortcut": {
+    "message": "കീബോർഡ് കുറുക്കുവഴി"
+  },
+  "scCurrent": {
+    "message": "നിലവിലെ കുറുക്കുവഴി:"
+  },
+  "scNone": {
+    "message": "സജ്ജമാക്കിയിട്ടില്ല"
+  },
+  "scChange": {
+    "message": "Chrome-ൽ മാറ്റുക"
+  },
+  "scHint": {
+    "message": "വിപുലീകരണങ്ങളുടെ കുറുക്കുവഴികൾ Chrome അതിന്റെ സ്വന്തം ക്രമീകരണ പേജിലാണ് മാനേജ് ചെയ്യുന്നത്."
+  },
+  "secPrivacy": {
+    "message": "സ്വകാര്യതയ്ക്ക് മുൻഗണന"
+  },
+  "privacyText": {
+    "message": "Snapnatic ഒരിക്കലും ഇന്റർനെറ്റുമായി ബന്ധപ്പെടില്ല. ട്രാക്കിംഗില്ല, അനലിറ്റിക്സില്ല, അക്കൗണ്ടുകളില്ല, പുറത്തുനിന്നുള്ള കോഡില്ല, ഡിപൻഡൻസികളില്ല. എല്ലാം നിങ്ങളുടെ കമ്പ്യൂട്ടറിൽ തന്നെ നടക്കുന്നു."
+  },
+  "saved": {
+    "message": "സംരക്ഷിച്ചു"
+  },
+  "footerSource": {
+    "message": "സോഴ്സ് കോഡ്"
+  },
+  "footerLicense": {
+    "message": "MIT ലൈസൻസ്"
+  },
+  "footerResetAll": {
+    "message": "എല്ലാ ക്രമീകരണവും റീസെറ്റ് ചെയ്യുക"
+  },
+  "toastSaved": {
+    "message": "$FILE$ സംരക്ഷിച്ചു",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "$COUNT$ ഭാഗങ്ങളായി സംരക്ഷിച്ചു: $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "ഈ പേജിന്റെ സ്ക്രീൻഷോട്ട് എടുക്കാൻ Chrome അനുവദിക്കുന്നില്ല."
+  },
+  "errBusy": {
+    "message": "ഈ ടാബിൽ ഇതിനകം ഒരു സ്ക്രീൻഷോട്ട് എടുത്തുകൊണ്ടിരിക്കുകയാണ്."
+  },
+  "errGeneric": {
+    "message": "Snapnatic-ന് ഈ പേജിന്റെ സ്ക്രീൻഷോട്ട് എടുക്കാനായില്ല: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "നെറ്റ്‌വർക്ക് അഭ്യർത്ഥനകൾ"
+  },
+  "statDeps": {
+    "message": "ഡിപൻഡൻസികൾ"
+  },
+  "statTrackers": {
+    "message": "ട്രാക്കറുകൾ"
+  },
+  "confirmReset": {
+    "message": "Snapnatic-ന്റെ എല്ലാ ക്രമീകരണവും ഡിഫോൾട്ടിലേക്ക് റീസെറ്റ് ചെയ്യണോ?"
+  }
+}

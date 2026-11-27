@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "pl"
+  },
+  "extName": {
+    "message": "Snapnatic – zrzut ekranu całej strony"
+  },
+  "extDescription": {
+    "message": "Jedno kliknięcie, cała strona. Zrzuty całych stron w PNG lub JPG. Prywatność przede wszystkim, zero zależności, bez śledzenia."
+  },
+  "actionTitle": {
+    "message": "Snapnatic – zrób zrzut całej strony"
+  },
+  "optTitle": {
+    "message": "Ustawienia Snapnatic"
+  },
+  "skipToSettings": {
+    "message": "Przejdź do ustawień"
+  },
+  "tagline": {
+    "message": "Jedno kliknięcie. Cała strona. Nic więcej."
+  },
+  "secLocation": {
+    "message": "Miejsce zapisu"
+  },
+  "locDefaultTitle": {
+    "message": "Folder pobierania Chrome"
+  },
+  "locDefaultDesc": {
+    "message": "Zrzuty ekranu trafiają tam, gdzie Chrome zapisuje pobrane pliki."
+  },
+  "locFolderTitle": {
+    "message": "Podfolder w folderze pobierania"
+  },
+  "locFolderDesc": {
+    "message": "Zrzuty ekranu trafiają do osobnego folderu, więc łatwiej o porządek. Działają też foldery zagnieżdżone, np. snaps/work."
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "Pytaj za każdym razem"
+  },
+  "locAskDesc": {
+    "message": "Przy każdym zrzucie otwiera się systemowe okno zapisu, więc możesz wybrać dowolne miejsce."
+  },
+  "locHint": {
+    "message": "Chrome pozwala rozszerzeniom zapisywać pliki tylko w swoim folderze pobierania. Aby zapisywać w innym miejscu, wybierz „Pytaj za każdym razem”."
+  },
+  "secFormat": {
+    "message": "Format obrazu"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "Bezstratny i dokładny co do piksela. Większe pliki. Zalecany."
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "Znacznie mniejsze pliki przy niewielkiej kompresji."
+  },
+  "fmtQuality": {
+    "message": "Jakość JPG"
+  },
+  "secFilename": {
+    "message": "Nazwa pliku"
+  },
+  "fnPatternLabel": {
+    "message": "Wzorzec"
+  },
+  "fnPlaceholders": {
+    "message": "Kliknij, aby wstawić"
+  },
+  "fnPreview": {
+    "message": "Podgląd"
+  },
+  "fnReset": {
+    "message": "Resetuj"
+  },
+  "fnHint": {
+    "message": "Wszystko zamienia się w bezpieczny slug: małe litery, tylko ASCII, bez znaków specjalnych. Litery ze znakami diakrytycznymi są transliterowane (ä → ae)."
+  },
+  "phSlug": {
+    "message": "host + ścieżka"
+  },
+  "phHost": {
+    "message": "nazwa hosta"
+  },
+  "phPath": {
+    "message": "tylko ścieżka"
+  },
+  "phTitle": {
+    "message": "tytuł strony"
+  },
+  "phDate": {
+    "message": "RRRR-MM-DD"
+  },
+  "phTime": {
+    "message": "GG-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "data + godzina"
+  },
+  "secShortcut": {
+    "message": "Skrót klawiszowy"
+  },
+  "scCurrent": {
+    "message": "Bieżący skrót:"
+  },
+  "scNone": {
+    "message": "nie ustawiono"
+  },
+  "scChange": {
+    "message": "Zmień w Chrome"
+  },
+  "scHint": {
+    "message": "Chrome zarządza skrótami rozszerzeń na osobnej stronie ustawień."
+  },
+  "secPrivacy": {
+    "message": "Prywatność przede wszystkim"
+  },
+  "privacyText": {
+    "message": "Snapnatic nigdy nie łączy się z internetem. Żadnego śledzenia, analityki, kont, zewnętrznego kodu ani zależności. Wszystko dzieje się na Twoim urządzeniu."
+  },
+  "saved": {
+    "message": "Zapisano"
+  },
+  "footerSource": {
+    "message": "Kod źródłowy"
+  },
+  "footerLicense": {
+    "message": "Licencja MIT"
+  },
+  "footerResetAll": {
+    "message": "Resetuj wszystkie ustawienia"
+  },
+  "toastSaved": {
+    "message": "Zapisano: $FILE$",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "Zapisano $COUNT$ części: $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "Chrome nie pozwala robić zrzutów ekranu tej strony."
+  },
+  "errBusy": {
+    "message": "Na tej karcie już trwa wykonywanie zrzutu ekranu."
+  },
+  "errGeneric": {
+    "message": "Snapnatic nie mógł zrobić zrzutu tej strony: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "żądań sieciowych"
+  },
+  "statDeps": {
+    "message": "zależności"
+  },
+  "statTrackers": {
+    "message": "trackerów"
+  },
+  "confirmReset": {
+    "message": "Przywrócić wszystkie ustawienia Snapnatic do wartości domyślnych?"
+  }
+}

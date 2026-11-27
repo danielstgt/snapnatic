@@ -1,0 +1,186 @@
+{
+  "langTag": {
+    "message": "ar"
+  },
+  "extName": {
+    "message": "Snapnatic – لقطة شاشة لصفحة كاملة"
+  },
+  "extDescription": {
+    "message": "نقرة واحدة تلتقط الصفحة كاملة. لقطات شاشة بصيغة PNG أو JPG. الخصوصية أولاً، بلا تبعيات برمجية، بلا تتبّع."
+  },
+  "actionTitle": {
+    "message": "Snapnatic – التقاط الصفحة كاملة"
+  },
+  "optTitle": {
+    "message": "إعدادات Snapnatic"
+  },
+  "skipToSettings": {
+    "message": "التخطي إلى الإعدادات"
+  },
+  "tagline": {
+    "message": "نقرة واحدة. الصفحة كاملة. لا شيء آخر."
+  },
+  "secLocation": {
+    "message": "مكان الحفظ"
+  },
+  "locDefaultTitle": {
+    "message": "مجلد التنزيلات في Chrome"
+  },
+  "locDefaultDesc": {
+    "message": "تُحفظ لقطات الشاشة حيث يحفظ Chrome تنزيلاتك."
+  },
+  "locFolderTitle": {
+    "message": "مجلد فرعي داخل مجلد التنزيلات"
+  },
+  "locFolderDesc": {
+    "message": "يُبقي لقطات الشاشة مرتّبة في مجلد خاص بها. يمكنك أيضاً استخدام مجلدات متداخلة مثل snaps/work."
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "السؤال في كل مرة"
+  },
+  "locAskDesc": {
+    "message": "يفتح مربّع حوار الحفظ في النظام عند كل التقاط، لتختار أي مكان تريده."
+  },
+  "locHint": {
+    "message": "لا يسمح Chrome للإضافات بالكتابة إلا داخل مجلد التنزيلات الخاص به. اختر «السؤال في كل مرة» للحفظ في أي مكان آخر."
+  },
+  "secFormat": {
+    "message": "صيغة الصورة"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "بلا فقدان في الجودة وبدقة تامة لكل بكسل. ملفات أكبر حجماً. موصى بها."
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "ملفات أصغر بكثير مع ضغط طفيف."
+  },
+  "fmtQuality": {
+    "message": "جودة JPG"
+  },
+  "secFilename": {
+    "message": "اسم الملف"
+  },
+  "fnPatternLabel": {
+    "message": "النمط"
+  },
+  "fnPlaceholders": {
+    "message": "انقر للإدراج"
+  },
+  "fnPreview": {
+    "message": "معاينة"
+  },
+  "fnReset": {
+    "message": "إعادة ضبط"
+  },
+  "fnHint": {
+    "message": "يتحوّل كل شيء إلى نص آمن (slug): أحرف لاتينية صغيرة، ASCII فقط، بلا رموز خاصة. تُستبدل الأحرف ذات العلامات بما يقابلها (ä → ae).",
+    "description": "The spaces around the arrow are no-break spaces (U+00A0), so the example cannot wrap and get reordered inside right-to-left text."
+  },
+  "phSlug": {
+    "message": "المضيف + المسار"
+  },
+  "phHost": {
+    "message": "اسم المضيف"
+  },
+  "phPath": {
+    "message": "المسار فقط"
+  },
+  "phTitle": {
+    "message": "عنوان الصفحة"
+  },
+  "phDate": {
+    "message": "YYYY-MM-DD"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "التاريخ + الوقت"
+  },
+  "secShortcut": {
+    "message": "اختصار لوحة المفاتيح"
+  },
+  "scCurrent": {
+    "message": "الاختصار الحالي:"
+  },
+  "scNone": {
+    "message": "غير معيّن"
+  },
+  "scChange": {
+    "message": "تغيير في Chrome"
+  },
+  "scHint": {
+    "message": "يدير Chrome اختصارات الإضافات من صفحة إعداداته."
+  },
+  "secPrivacy": {
+    "message": "الخصوصية أولاً"
+  },
+  "privacyText": {
+    "message": "لا يتصل Snapnatic بالإنترنت أبداً. لا تتبّع، لا تحليلات، لا حسابات، لا شيفرة خارجية، لا تبعيات برمجية. كل شيء يتم على جهازك."
+  },
+  "saved": {
+    "message": "تم الحفظ"
+  },
+  "footerSource": {
+    "message": "الشيفرة المصدرية"
+  },
+  "footerLicense": {
+    "message": "ترخيص MIT"
+  },
+  "footerResetAll": {
+    "message": "إعادة ضبط كل الإعدادات"
+  },
+  "toastSaved": {
+    "message": "تم حفظ $FILE$",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "تم الحفظ (عدد الأجزاء: $COUNT$): $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "لا يسمح Chrome بأخذ لقطات شاشة لهذه الصفحة."
+  },
+  "errBusy": {
+    "message": "هناك عملية التقاط جارية بالفعل في علامة التبويب هذه."
+  },
+  "errGeneric": {
+    "message": "تعذّر على Snapnatic التقاط هذه الصفحة: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "طلبات شبكة"
+  },
+  "statDeps": {
+    "message": "تبعيات"
+  },
+  "statTrackers": {
+    "message": "أدوات تتبّع"
+  },
+  "confirmReset": {
+    "message": "هل تريد إعادة ضبط كل إعدادات Snapnatic إلى قيمها الافتراضية؟"
+  }
+}

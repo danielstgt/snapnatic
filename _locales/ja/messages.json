@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "ja"
+  },
+  "extName": {
+    "message": "Snapnatic – フルページ スクリーンショット"
+  },
+  "extDescription": {
+    "message": "ワンクリックでページ全体をキャプチャ。フルページのスクリーンショットを PNG または JPG で保存。プライバシー第一、依存関係ゼロ、トラッキングなし。"
+  },
+  "actionTitle": {
+    "message": "Snapnatic – ページ全体をキャプチャ"
+  },
+  "optTitle": {
+    "message": "Snapnatic の設定"
+  },
+  "skipToSettings": {
+    "message": "設定へスキップ"
+  },
+  "tagline": {
+    "message": "ワンクリック。ページ全体。それだけ。"
+  },
+  "secLocation": {
+    "message": "保存先"
+  },
+  "locDefaultTitle": {
+    "message": "Chrome のダウンロード フォルダ"
+  },
+  "locDefaultDesc": {
+    "message": "スクリーンショットは、Chrome のダウンロード保存先に保存されます。"
+  },
+  "locFolderTitle": {
+    "message": "ダウンロード フォルダ内のサブフォルダ"
+  },
+  "locFolderDesc": {
+    "message": "スクリーンショットを専用のフォルダにまとめて整理できます。snaps/work のような階層フォルダも使えます。"
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "毎回確認する"
+  },
+  "locAskDesc": {
+    "message": "キャプチャのたびにシステムの保存ダイアログが開き、好きな場所を選べます。"
+  },
+  "locHint": {
+    "message": "Chrome では、拡張機能はダウンロード フォルダ内にしか書き込めません。それ以外の場所に保存するには「毎回確認する」を選択してください。"
+  },
+  "secFormat": {
+    "message": "画像形式"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "劣化なし、ピクセル単位で正確。ファイルは大きめ。おすすめ。"
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "わずかな圧縮で、ファイルはずっと小さめ。"
+  },
+  "fmtQuality": {
+    "message": "JPG の画質"
+  },
+  "secFilename": {
+    "message": "ファイル名"
+  },
+  "fnPatternLabel": {
+    "message": "パターン"
+  },
+  "fnPlaceholders": {
+    "message": "クリックして挿入"
+  },
+  "fnPreview": {
+    "message": "プレビュー"
+  },
+  "fnReset": {
+    "message": "リセット"
+  },
+  "fnHint": {
+    "message": "すべて安全なスラッグに変換されます（小文字、ASCII のみ、特殊文字なし）。ウムラウトなどのアクセント付き文字は置き換えられます（ä → ae）。"
+  },
+  "phSlug": {
+    "message": "ホスト名 + パス"
+  },
+  "phHost": {
+    "message": "ホスト名"
+  },
+  "phPath": {
+    "message": "パスのみ"
+  },
+  "phTitle": {
+    "message": "ページのタイトル"
+  },
+  "phDate": {
+    "message": "YYYY-MM-DD"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "日付 + 時刻"
+  },
+  "secShortcut": {
+    "message": "キーボード ショートカット"
+  },
+  "scCurrent": {
+    "message": "現在のショートカット:"
+  },
+  "scNone": {
+    "message": "未設定"
+  },
+  "scChange": {
+    "message": "Chrome で変更"
+  },
+  "scHint": {
+    "message": "拡張機能のショートカットは、Chrome 側の設定ページで管理されています。"
+  },
+  "secPrivacy": {
+    "message": "プライバシー第一"
+  },
+  "privacyText": {
+    "message": "Snapnatic はインターネットと一切通信しません。トラッキングなし、アクセス解析なし、アカウント不要、外部コードなし、依存関係なし。すべての処理はお使いのデバイス上で完結します。"
+  },
+  "saved": {
+    "message": "保存しました"
+  },
+  "footerSource": {
+    "message": "ソースコード"
+  },
+  "footerLicense": {
+    "message": "MIT ライセンス"
+  },
+  "footerResetAll": {
+    "message": "すべての設定をリセット"
+  },
+  "toastSaved": {
+    "message": "$FILE$ を保存しました",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "$COUNT$ 個に分割して保存しました: $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "Chrome では、このページのスクリーンショット撮影は許可されていません。"
+  },
+  "errBusy": {
+    "message": "このタブではすでにキャプチャを実行中です。"
+  },
+  "errGeneric": {
+    "message": "Snapnatic はこのページをキャプチャできませんでした: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "ネットワーク リクエスト"
+  },
+  "statDeps": {
+    "message": "依存関係"
+  },
+  "statTrackers": {
+    "message": "トラッカー"
+  },
+  "confirmReset": {
+    "message": "Snapnatic のすべての設定を既定値に戻しますか？"
+  }
+}

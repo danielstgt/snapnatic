@@ -2,6 +2,12 @@
 
 All notable changes to Snapnatic are documented here.
 
+## Unreleased
+
+- Translated into 30 languages: Amharic, Arabic, Bengali, Chinese (Simplified and Traditional), English, Filipino, French, German, Gujarati, Hindi, Indonesian, Italian, Japanese, Kannada, Korean, Malay, Malayalam, Marathi, Persian, Polish, Portuguese (Brazil and Portugal), Russian, Spanish, Swahili, Tamil, Telugu, Thai, Turkish, Ukrainian and Vietnamese
+- Right-to-left layout of the settings page and the in-page message for Arabic and Persian
+- The settings page now declares the language it is actually shown in, for screen readers and correct typography
+
 ## 1.0.0 – 2026-09-02
 
 Initial release.

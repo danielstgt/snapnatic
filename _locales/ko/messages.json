@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "ko"
+  },
+  "extName": {
+    "message": "Snapnatic – 전체 페이지 스크린샷"
+  },
+  "extDescription": {
+    "message": "클릭 한 번으로 페이지 전체를 캡처하세요. 전체 페이지 스크린샷을 PNG 또는 JPG로 저장합니다. 개인정보 보호 우선, 의존성 제로, 추적 없음."
+  },
+  "actionTitle": {
+    "message": "Snapnatic – 전체 페이지 캡처"
+  },
+  "optTitle": {
+    "message": "Snapnatic 설정"
+  },
+  "skipToSettings": {
+    "message": "설정으로 건너뛰기"
+  },
+  "tagline": {
+    "message": "클릭 한 번. 페이지 전체. 그게 전부."
+  },
+  "secLocation": {
+    "message": "저장 위치"
+  },
+  "locDefaultTitle": {
+    "message": "Chrome 다운로드 폴더"
+  },
+  "locDefaultDesc": {
+    "message": "스크린샷이 Chrome에서 다운로드 파일을 저장하는 위치에 저장됩니다."
+  },
+  "locFolderTitle": {
+    "message": "다운로드 폴더 안의 하위 폴더"
+  },
+  "locFolderDesc": {
+    "message": "스크린샷을 전용 폴더에 깔끔하게 모아 둡니다. snaps/work 같은 중첩 폴더도 사용할 수 있습니다."
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "매번 확인"
+  },
+  "locAskDesc": {
+    "message": "캡처할 때마다 시스템 저장 대화상자가 열려 원하는 위치를 선택할 수 있습니다."
+  },
+  "locHint": {
+    "message": "Chrome에서는 확장 프로그램이 다운로드 폴더 안에만 파일을 저장할 수 있습니다. 다른 위치에 저장하려면 ‘매번 확인’을 선택하세요."
+  },
+  "secFormat": {
+    "message": "이미지 형식"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "무손실이라 픽셀 하나까지 정확합니다. 파일이 더 큽니다. 권장."
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "약간 압축되어 파일이 훨씬 작습니다."
+  },
+  "fmtQuality": {
+    "message": "JPG 품질"
+  },
+  "secFilename": {
+    "message": "파일 이름"
+  },
+  "fnPatternLabel": {
+    "message": "패턴"
+  },
+  "fnPlaceholders": {
+    "message": "클릭하여 삽입"
+  },
+  "fnPreview": {
+    "message": "미리보기"
+  },
+  "fnReset": {
+    "message": "초기화"
+  },
+  "fnHint": {
+    "message": "모든 값은 안전한 슬러그로 변환됩니다. 소문자와 ASCII 문자만 사용하고 특수문자는 쓰지 않습니다. 움라우트 등 발음 구별 기호가 붙은 문자는 풀어서 적습니다(ä → ae)."
+  },
+  "phSlug": {
+    "message": "호스트 + 경로"
+  },
+  "phHost": {
+    "message": "호스트 이름"
+  },
+  "phPath": {
+    "message": "경로만"
+  },
+  "phTitle": {
+    "message": "페이지 제목"
+  },
+  "phDate": {
+    "message": "YYYY-MM-DD"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "날짜 + 시간"
+  },
+  "secShortcut": {
+    "message": "단축키"
+  },
+  "scCurrent": {
+    "message": "현재 단축키:"
+  },
+  "scNone": {
+    "message": "설정되지 않음"
+  },
+  "scChange": {
+    "message": "Chrome에서 변경"
+  },
+  "scHint": {
+    "message": "확장 프로그램 단축키는 Chrome의 자체 설정 페이지에서 관리됩니다."
+  },
+  "secPrivacy": {
+    "message": "개인정보 보호 우선"
+  },
+  "privacyText": {
+    "message": "Snapnatic은 인터넷과 전혀 통신하지 않습니다. 추적도, 분석도, 계정도, 외부 코드도, 의존성도 없습니다. 모든 작업은 사용자의 기기 안에서만 이루어집니다."
+  },
+  "saved": {
+    "message": "저장됨"
+  },
+  "footerSource": {
+    "message": "소스 코드"
+  },
+  "footerLicense": {
+    "message": "MIT 라이선스"
+  },
+  "footerResetAll": {
+    "message": "모든 설정 초기화"
+  },
+  "toastSaved": {
+    "message": "$FILE$ 저장됨",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "$COUNT$개로 나누어 저장됨: $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "Chrome에서 이 페이지의 스크린샷을 허용하지 않습니다."
+  },
+  "errBusy": {
+    "message": "이 탭에서 이미 캡처가 진행 중입니다."
+  },
+  "errGeneric": {
+    "message": "Snapnatic이 이 페이지를 캡처하지 못했습니다: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "네트워크 요청"
+  },
+  "statDeps": {
+    "message": "의존성"
+  },
+  "statTrackers": {
+    "message": "추적기"
+  },
+  "confirmReset": {
+    "message": "Snapnatic의 모든 설정을 기본값으로 초기화하시겠습니까?"
+  }
+}

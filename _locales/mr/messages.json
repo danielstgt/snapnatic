@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "mr"
+  },
+  "extName": {
+    "message": "Snapnatic – संपूर्ण पेजचा स्क्रीनशॉट"
+  },
+  "extDescription": {
+    "message": "एका क्लिकमध्ये संपूर्ण पेजचा स्क्रीनशॉट, PNG किंवा JPG मध्ये. गोपनीयतेला प्राधान्य, शून्य डिपेंडन्सी, ट्रॅकिंग नाही."
+  },
+  "actionTitle": {
+    "message": "Snapnatic – संपूर्ण पेज कॅप्चर करा"
+  },
+  "optTitle": {
+    "message": "Snapnatic सेटिंग्ज"
+  },
+  "skipToSettings": {
+    "message": "थेट सेटिंग्जवर जा"
+  },
+  "tagline": {
+    "message": "एक क्लिक. संपूर्ण पेज. बाकी काही नाही."
+  },
+  "secLocation": {
+    "message": "सेव्ह करण्याचे ठिकाण"
+  },
+  "locDefaultTitle": {
+    "message": "Chrome चे डाउनलोड फोल्डर"
+  },
+  "locDefaultDesc": {
+    "message": "Chrome जिथे डाउनलोड सेव्ह करते, तिथेच स्क्रीनशॉट सेव्ह होतात."
+  },
+  "locFolderTitle": {
+    "message": "डाउनलोडमधील सबफोल्डर"
+  },
+  "locFolderDesc": {
+    "message": "स्क्रीनशॉट त्यांच्या स्वतःच्या फोल्डरमध्ये नीटनेटके राहतात. snaps/work सारखे फोल्डरमधील फोल्डरही चालतात."
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "प्रत्येक वेळी विचारा"
+  },
+  "locAskDesc": {
+    "message": "प्रत्येक कॅप्चरच्या वेळी सिस्टमचा सेव्ह डायलॉग उघडतो, त्यामुळे तुम्ही कोणतेही ठिकाण निवडू शकता."
+  },
+  "locHint": {
+    "message": "Chrome एक्स्टेंशनना फक्त स्वतःच्या डाउनलोड फोल्डरमध्येच फाइल सेव्ह करू देते. इतर कुठेही सेव्ह करण्यासाठी “प्रत्येक वेळी विचारा” निवडा."
+  },
+  "secFormat": {
+    "message": "इमेज फॉरमॅट"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "गुणवत्तेत अजिबात घट नाही, प्रत्येक पिक्सेल अचूक. फाइल मोठ्या असतात. शिफारस केलेले."
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "किंचित कंप्रेशनसह खूपच लहान फाइल."
+  },
+  "fmtQuality": {
+    "message": "JPG गुणवत्ता"
+  },
+  "secFilename": {
+    "message": "फाइलचे नाव"
+  },
+  "fnPatternLabel": {
+    "message": "पॅटर्न"
+  },
+  "fnPlaceholders": {
+    "message": "जोडण्यासाठी क्लिक करा"
+  },
+  "fnPreview": {
+    "message": "पूर्वावलोकन"
+  },
+  "fnReset": {
+    "message": "रीसेट करा"
+  },
+  "fnHint": {
+    "message": "सर्व काही सुरक्षित स्लगमध्ये बदलते: लहान लिपीतील इंग्रजी अक्षरे, फक्त ASCII, विशेष वर्ण नाहीत. उमलाउटसारखी चिन्हे असलेली अक्षरे साध्या अक्षरांमध्ये बदलली जातात (ä → ae)."
+  },
+  "phSlug": {
+    "message": "होस्ट + पाथ"
+  },
+  "phHost": {
+    "message": "होस्टचे नाव"
+  },
+  "phPath": {
+    "message": "फक्त पाथ"
+  },
+  "phTitle": {
+    "message": "पेजचे शीर्षक"
+  },
+  "phDate": {
+    "message": "YYYY-MM-DD"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "तारीख + वेळ"
+  },
+  "secShortcut": {
+    "message": "कीबोर्ड शॉर्टकट"
+  },
+  "scCurrent": {
+    "message": "सध्याचा शॉर्टकट:"
+  },
+  "scNone": {
+    "message": "सेट केलेला नाही"
+  },
+  "scChange": {
+    "message": "Chrome मध्ये बदला"
+  },
+  "scHint": {
+    "message": "Chrome स्वतःच्या सेटिंग्ज पेजवर एक्स्टेंशनचे शॉर्टकट व्यवस्थापित करते."
+  },
+  "secPrivacy": {
+    "message": "गोपनीयतेला प्राधान्य"
+  },
+  "privacyText": {
+    "message": "Snapnatic कधीही इंटरनेटशी संपर्क साधत नाही. ट्रॅकिंग नाही, ॲनालिटिक्स नाही, खाते नाही, बाहेरचा कोड नाही, डिपेंडन्सी नाहीत. सर्व काही तुमच्या कॉंप्युटरवरच घडते."
+  },
+  "saved": {
+    "message": "सेव्ह झाले"
+  },
+  "footerSource": {
+    "message": "सोर्स कोड"
+  },
+  "footerLicense": {
+    "message": "MIT परवाना"
+  },
+  "footerResetAll": {
+    "message": "सर्व सेटिंग्ज रीसेट करा"
+  },
+  "toastSaved": {
+    "message": "सेव्ह झाले: $FILE$",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "$COUNT$ भागांमध्ये सेव्ह झाले: $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "Chrome या पेजचा स्क्रीनशॉट घेण्याची परवानगी देत नाही."
+  },
+  "errBusy": {
+    "message": "या टॅबमध्ये कॅप्चर आधीपासून सुरू आहे."
+  },
+  "errGeneric": {
+    "message": "Snapnatic ला हे पेज कॅप्चर करता आले नाही: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "नेटवर्क विनंत्या"
+  },
+  "statDeps": {
+    "message": "डिपेंडन्सी"
+  },
+  "statTrackers": {
+    "message": "ट्रॅकर"
+  },
+  "confirmReset": {
+    "message": "Snapnatic ची सर्व सेटिंग्ज डीफॉल्टवर रीसेट करायची का?"
+  }
+}

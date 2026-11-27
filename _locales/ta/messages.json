@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "ta"
+  },
+  "extName": {
+    "message": "Snapnatic – முழுப் பக்க ஸ்கிரீன்ஷாட்"
+  },
+  "extDescription": {
+    "message": "ஒரே கிளிக்கில் முழுப் பக்க ஸ்கிரீன்ஷாட். PNG அல்லது JPG. தனியுரிமைக்கே முதலிடம், சார்புநிலைகள் இல்லை, கண்காணிப்பு இல்லை."
+  },
+  "actionTitle": {
+    "message": "Snapnatic – முழுப் பக்க ஸ்கிரீன்ஷாட் எடு"
+  },
+  "optTitle": {
+    "message": "Snapnatic அமைப்புகள்"
+  },
+  "skipToSettings": {
+    "message": "அமைப்புகளுக்குச் செல்"
+  },
+  "tagline": {
+    "message": "ஒரே கிளிக். முழுப் பக்கம். வேறெதுவும் இல்லை."
+  },
+  "secLocation": {
+    "message": "சேமிக்கும் இடம்"
+  },
+  "locDefaultTitle": {
+    "message": "Chrome பதிவிறக்க ஃபோல்டர்"
+  },
+  "locDefaultDesc": {
+    "message": "Chrome உங்கள் பதிவிறக்கங்களைச் சேமிக்கும் அதே இடத்தில் ஸ்கிரீன்ஷாட்களும் சேமிக்கப்படும்."
+  },
+  "locFolderTitle": {
+    "message": "பதிவிறக்க ஃபோல்டருக்குள் துணை ஃபோல்டர்"
+  },
+  "locFolderDesc": {
+    "message": "ஸ்கிரீன்ஷாட்களைத் தனி ஃபோல்டரில் ஒழுங்காக வைத்திருக்கும். snaps/work போன்று ஃபோல்டருக்குள் ஃபோல்டரையும் பயன்படுத்தலாம்."
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "ஒவ்வொரு முறையும் கேள்"
+  },
+  "locAskDesc": {
+    "message": "ஒவ்வொரு ஸ்கிரீன்ஷாட்டுக்கும் சேமிப்பதற்கான சிஸ்டம் உரையாடல் பெட்டி திறக்கும், எனவே எந்த இடத்தையும் தேர்வுசெய்யலாம்."
+  },
+  "locHint": {
+    "message": "Chrome அதன் பதிவிறக்க ஃபோல்டருக்குள் மட்டுமே சேமிக்க நீட்டிப்புகளை அனுமதிக்கும். வேறு இடத்தில் சேமிக்க “ஒவ்வொரு முறையும் கேள்” என்பதைத் தேர்வுசெய்யவும்."
+  },
+  "secFormat": {
+    "message": "பட வடிவம்"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "தரம் குறையாது, ஒவ்வொரு பிக்சலும் துல்லியம். ஃபைல் அளவு பெரிது. பரிந்துரைக்கப்படுகிறது."
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "லேசான சுருக்கத்துடன் மிகச் சிறிய ஃபைல்கள்."
+  },
+  "fmtQuality": {
+    "message": "JPG தரம்"
+  },
+  "secFilename": {
+    "message": "ஃபைல் பெயர்"
+  },
+  "fnPatternLabel": {
+    "message": "பேட்டர்ன்"
+  },
+  "fnPlaceholders": {
+    "message": "சேர்க்க கிளிக் செய்யவும்"
+  },
+  "fnPreview": {
+    "message": "மாதிரிக்காட்சி"
+  },
+  "fnReset": {
+    "message": "மீட்டமை"
+  },
+  "fnHint": {
+    "message": "அனைத்தும் பாதுகாப்பான ஸ்லக்காக மாற்றப்படும்: ஆங்கிலச் சிறிய எழுத்துகள், ASCII மட்டும், சிறப்பு எழுத்துகள் இல்லை. உம்லவுட் எழுத்துகள் ஆங்கில எழுத்துகளாக மாற்றப்படும் (ä → ae)."
+  },
+  "phSlug": {
+    "message": "ஹோஸ்ட் + பாதை"
+  },
+  "phHost": {
+    "message": "ஹோஸ்ட் பெயர்"
+  },
+  "phPath": {
+    "message": "பாதை மட்டும்"
+  },
+  "phTitle": {
+    "message": "பக்கத் தலைப்பு"
+  },
+  "phDate": {
+    "message": "YYYY-MM-DD"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "தேதி + நேரம்"
+  },
+  "secShortcut": {
+    "message": "கீபோர்டு ஷார்ட்கட்"
+  },
+  "scCurrent": {
+    "message": "தற்போதைய ஷார்ட்கட்:"
+  },
+  "scNone": {
+    "message": "அமைக்கப்படவில்லை"
+  },
+  "scChange": {
+    "message": "Chromeமில் மாற்று"
+  },
+  "scHint": {
+    "message": "நீட்டிப்புகளின் ஷார்ட்கட்களை Chrome அதன் சொந்த அமைப்புகள் பக்கத்தில் நிர்வகிக்கிறது."
+  },
+  "secPrivacy": {
+    "message": "தனியுரிமைக்கே முதலிடம்"
+  },
+  "privacyText": {
+    "message": "Snapnatic ஒருபோதும் இணையத்துடன் தொடர்புகொள்ளாது. கண்காணிப்பு இல்லை, பகுப்பாய்வு இல்லை, கணக்குகள் இல்லை, வெளிப்புறக் குறியீடு இல்லை, சார்புநிலைகள் இல்லை. அனைத்தும் உங்கள் கம்ப்யூட்டரிலேயே நடக்கும்."
+  },
+  "saved": {
+    "message": "சேமிக்கப்பட்டது"
+  },
+  "footerSource": {
+    "message": "மூலக் குறியீடு"
+  },
+  "footerLicense": {
+    "message": "MIT உரிமம்"
+  },
+  "footerResetAll": {
+    "message": "எல்லா அமைப்புகளையும் மீட்டமை"
+  },
+  "toastSaved": {
+    "message": "$FILE$ சேமிக்கப்பட்டது",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "$COUNT$ பகுதிகளாகச் சேமிக்கப்பட்டது: $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "இந்தப் பக்கத்தின் ஸ்கிரீன்ஷாட்டை எடுக்க Chrome அனுமதிப்பதில்லை."
+  },
+  "errBusy": {
+    "message": "இந்தத் தாவலில் ஏற்கெனவே ஒரு ஸ்கிரீன்ஷாட் எடுக்கப்படுகிறது."
+  },
+  "errGeneric": {
+    "message": "Snapnatic மூலம் இந்தப் பக்கத்தின் ஸ்கிரீன்ஷாட்டை எடுக்க முடியவில்லை: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "நெட்வொர்க் கோரிக்கைகள்"
+  },
+  "statDeps": {
+    "message": "சார்புநிலைகள்"
+  },
+  "statTrackers": {
+    "message": "டிராக்கர்கள்"
+  },
+  "confirmReset": {
+    "message": "Snapnatic அமைப்புகள் அனைத்தையும் இயல்புநிலைக்கு மீட்டமைக்கவா?"
+  }
+}

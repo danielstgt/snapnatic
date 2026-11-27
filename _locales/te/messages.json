@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "te"
+  },
+  "extName": {
+    "message": "Snapnatic – పూర్తి పేజీ స్క్రీన్‌షాట్"
+  },
+  "extDescription": {
+    "message": "ఒక్క క్లిక్‌తో పూర్తి పేజీ స్క్రీన్‌షాట్. PNG లేదా JPG. గోప్యతకే ప్రాధాన్యత, డిపెండెన్సీలు లేవు, ట్రాకింగ్ లేదు."
+  },
+  "actionTitle": {
+    "message": "Snapnatic – పూర్తి పేజీ స్క్రీన్‌షాట్ తీయండి"
+  },
+  "optTitle": {
+    "message": "Snapnatic సెట్టింగ్‌లు"
+  },
+  "skipToSettings": {
+    "message": "సెట్టింగ్‌లకు స్కిప్ చేయండి"
+  },
+  "tagline": {
+    "message": "ఒక్క క్లిక్. మొత్తం పేజీ. ఇంకేమీ లేదు."
+  },
+  "secLocation": {
+    "message": "సేవ్ చేసే లొకేషన్"
+  },
+  "locDefaultTitle": {
+    "message": "Chrome డౌన్‌లోడ్‌ల ఫోల్డర్"
+  },
+  "locDefaultDesc": {
+    "message": "Chrome మీ డౌన్‌లోడ్‌లను సేవ్ చేసే చోటే స్క్రీన్‌షాట్‌లు కూడా సేవ్ అవుతాయి."
+  },
+  "locFolderTitle": {
+    "message": "డౌన్‌లోడ్‌ల లోపల సబ్‌ఫోల్డర్"
+  },
+  "locFolderDesc": {
+    "message": "స్క్రీన్‌షాట్‌లను వాటి సొంత ఫోల్డర్‌లో చక్కగా ఉంచుతుంది. snaps/work లాగా ఫోల్డర్ లోపల ఫోల్డర్ కూడా వాడవచ్చు."
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "ప్రతిసారి అడగాలి"
+  },
+  "locAskDesc": {
+    "message": "ప్రతి స్క్రీన్‌షాట్‌కు సిస్టమ్ సేవ్ డైలాగ్ తెరుచుకుంటుంది, కాబట్టి మీరు ఏ లొకేషన్‌నైనా ఎంచుకోవచ్చు."
+  },
+  "locHint": {
+    "message": "Chrome తన డౌన్‌లోడ్‌ల ఫోల్డర్ లోపల మాత్రమే సేవ్ చేయడానికి ఎక్స్‌టెన్షన్‌లను అనుమతిస్తుంది. వేరే ఎక్కడైనా సేవ్ చేయడానికి “ప్రతిసారి అడగాలి” ఆప్షన్‌ను ఎంచుకోండి."
+  },
+  "secFormat": {
+    "message": "ఇమేజ్ ఫార్మాట్"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "క్వాలిటీ తగ్గదు, ప్రతి పిక్సెల్ ఖచ్చితం. పెద్ద ఫైల్స్. సిఫార్సు చేయబడింది."
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "కొద్దిపాటి కంప్రెషన్‌తో చాలా చిన్న ఫైల్స్."
+  },
+  "fmtQuality": {
+    "message": "JPG క్వాలిటీ"
+  },
+  "secFilename": {
+    "message": "ఫైల్ పేరు"
+  },
+  "fnPatternLabel": {
+    "message": "ప్యాటర్న్"
+  },
+  "fnPlaceholders": {
+    "message": "చేర్చడానికి క్లిక్ చేయండి"
+  },
+  "fnPreview": {
+    "message": "ప్రివ్యూ"
+  },
+  "fnReset": {
+    "message": "రీసెట్ చేయండి"
+  },
+  "fnHint": {
+    "message": "ప్రతిదీ సురక్షితమైన స్లగ్‌గా మారుతుంది: ఇంగ్లీష్ లోయర్‌కేస్ అక్షరాలు, ASCII మాత్రమే, స్పెషల్ క్యారెక్టర్‌లు ఉండవు. ఉమ్లౌట్‌లు ఇంగ్లీష్ అక్షరాలుగా మారతాయి (ä → ae)."
+  },
+  "phSlug": {
+    "message": "హోస్ట్ + పాత్"
+  },
+  "phHost": {
+    "message": "హోస్ట్ పేరు"
+  },
+  "phPath": {
+    "message": "పాత్ మాత్రమే"
+  },
+  "phTitle": {
+    "message": "పేజీ టైటిల్"
+  },
+  "phDate": {
+    "message": "YYYY-MM-DD"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "తేదీ + సమయం"
+  },
+  "secShortcut": {
+    "message": "కీబోర్డ్ షార్ట్‌కట్"
+  },
+  "scCurrent": {
+    "message": "ప్రస్తుత షార్ట్‌కట్:"
+  },
+  "scNone": {
+    "message": "సెట్ చేయలేదు"
+  },
+  "scChange": {
+    "message": "Chromeలో మార్చండి"
+  },
+  "scHint": {
+    "message": "ఎక్స్‌టెన్షన్ షార్ట్‌కట్‌లను Chrome తన సొంత సెట్టింగ్‌ల పేజీలో మేనేజ్ చేస్తుంది."
+  },
+  "secPrivacy": {
+    "message": "గోప్యతకే ప్రాధాన్యత"
+  },
+  "privacyText": {
+    "message": "Snapnatic ఎప్పుడూ ఇంటర్నెట్‌కు కనెక్ట్ కాదు. ట్రాకింగ్ లేదు, ఎనలిటిక్స్ లేదు, ఖాతాలు లేవు, బయటి కోడ్ లేదు, డిపెండెన్సీలు లేవు. అంతా మీ కంప్యూటర్‌లోనే జరుగుతుంది."
+  },
+  "saved": {
+    "message": "సేవ్ అయింది"
+  },
+  "footerSource": {
+    "message": "సోర్స్ కోడ్"
+  },
+  "footerLicense": {
+    "message": "MIT లైసెన్స్"
+  },
+  "footerResetAll": {
+    "message": "అన్ని సెట్టింగ్‌లను రీసెట్ చేయండి"
+  },
+  "toastSaved": {
+    "message": "$FILE$ సేవ్ అయింది",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "$COUNT$ భాగాలుగా సేవ్ అయింది: $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "ఈ పేజీ స్క్రీన్‌షాట్ తీయడానికి Chrome అనుమతించదు."
+  },
+  "errBusy": {
+    "message": "ఈ ట్యాబ్‌లో ఇప్పటికే స్క్రీన్‌షాట్ తీయడం జరుగుతోంది."
+  },
+  "errGeneric": {
+    "message": "Snapnatic ఈ పేజీని క్యాప్చర్ చేయలేకపోయింది: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "నెట్‌వర్క్ రిక్వెస్ట్‌లు"
+  },
+  "statDeps": {
+    "message": "డిపెండెన్సీలు"
+  },
+  "statTrackers": {
+    "message": "ట్రాకర్‌లు"
+  },
+  "confirmReset": {
+    "message": "Snapnatic సెట్టింగ్‌లన్నింటినీ డిఫాల్ట్‌కు రీసెట్ చేయాలా?"
+  }
+}

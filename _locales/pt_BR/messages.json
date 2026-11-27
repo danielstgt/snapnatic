@@ -1,0 +1,185 @@
+{
+  "langTag": {
+    "message": "pt-BR"
+  },
+  "extName": {
+    "message": "Snapnatic – Captura de tela de página inteira"
+  },
+  "extDescription": {
+    "message": "Um clique, a página toda. Capturas de tela em PNG ou JPG. Privacidade em primeiro lugar, zero dependências, sem rastreamento."
+  },
+  "actionTitle": {
+    "message": "Snapnatic – capturar a página inteira"
+  },
+  "optTitle": {
+    "message": "Configurações do Snapnatic"
+  },
+  "skipToSettings": {
+    "message": "Pular para as configurações"
+  },
+  "tagline": {
+    "message": "Um clique. A página inteira. Nada mais."
+  },
+  "secLocation": {
+    "message": "Onde salvar"
+  },
+  "locDefaultTitle": {
+    "message": "Pasta de downloads do Chrome"
+  },
+  "locDefaultDesc": {
+    "message": "As capturas vão para onde o Chrome salva seus downloads."
+  },
+  "locFolderTitle": {
+    "message": "Subpasta em Downloads"
+  },
+  "locFolderDesc": {
+    "message": "Mantém as capturas organizadas em uma pasta própria. Pastas aninhadas, como snaps/trabalho, também funcionam."
+  },
+  "locFolderPlaceholder": {
+    "message": "Snapnatic"
+  },
+  "locAskTitle": {
+    "message": "Perguntar sempre"
+  },
+  "locAskDesc": {
+    "message": "Abre a caixa de diálogo de salvamento do sistema a cada captura, para você escolher qualquer local."
+  },
+  "locHint": {
+    "message": "O Chrome só permite que extensões salvem arquivos na pasta de downloads dele. Escolha “Perguntar sempre” para salvar em qualquer outro lugar."
+  },
+  "secFormat": {
+    "message": "Formato da imagem"
+  },
+  "fmtPngTitle": {
+    "message": "PNG"
+  },
+  "fmtPngDesc": {
+    "message": "Sem perdas e fiel a cada pixel. Arquivos maiores. Recomendado."
+  },
+  "fmtJpgTitle": {
+    "message": "JPG"
+  },
+  "fmtJpgDesc": {
+    "message": "Arquivos bem menores, com uma leve compressão."
+  },
+  "fmtQuality": {
+    "message": "Qualidade do JPG"
+  },
+  "secFilename": {
+    "message": "Nome do arquivo"
+  },
+  "fnPatternLabel": {
+    "message": "Modelo"
+  },
+  "fnPlaceholders": {
+    "message": "Clique para inserir"
+  },
+  "fnPreview": {
+    "message": "Prévia"
+  },
+  "fnReset": {
+    "message": "Redefinir"
+  },
+  "fnHint": {
+    "message": "Tudo vira um slug seguro: minúsculas, apenas ASCII, sem caracteres especiais. Letras acentuadas são transliteradas (ä → ae)."
+  },
+  "phSlug": {
+    "message": "host + caminho"
+  },
+  "phHost": {
+    "message": "nome do host"
+  },
+  "phPath": {
+    "message": "só o caminho"
+  },
+  "phTitle": {
+    "message": "título da página"
+  },
+  "phDate": {
+    "message": "AAAA-MM-DD"
+  },
+  "phTime": {
+    "message": "HH-MM-SS"
+  },
+  "phTimestamp": {
+    "message": "data + hora"
+  },
+  "secShortcut": {
+    "message": "Atalho do teclado"
+  },
+  "scCurrent": {
+    "message": "Atalho atual:"
+  },
+  "scNone": {
+    "message": "não definido"
+  },
+  "scChange": {
+    "message": "Alterar no Chrome"
+  },
+  "scHint": {
+    "message": "O Chrome gerencia os atalhos das extensões em uma página de configurações própria."
+  },
+  "secPrivacy": {
+    "message": "Privacidade em primeiro lugar"
+  },
+  "privacyText": {
+    "message": "O Snapnatic nunca se conecta à internet. Sem rastreamento, sem estatísticas de uso, sem contas, sem código externo, sem dependências. Tudo acontece no seu dispositivo."
+  },
+  "saved": {
+    "message": "Salvo"
+  },
+  "footerSource": {
+    "message": "Código-fonte"
+  },
+  "footerLicense": {
+    "message": "Licença MIT"
+  },
+  "footerResetAll": {
+    "message": "Redefinir tudo"
+  },
+  "toastSaved": {
+    "message": "Salvo: $FILE$",
+    "placeholders": {
+      "FILE": {
+        "content": "$1"
+      }
+    }
+  },
+  "toastSavedParts": {
+    "message": "$COUNT$ partes salvas: $FILE$",
+    "placeholders": {
+      "COUNT": {
+        "content": "$1"
+      },
+      "FILE": {
+        "content": "$2"
+      }
+    }
+  },
+  "errRestricted": {
+    "message": "O Chrome não permite capturas de tela desta página."
+  },
+  "errBusy": {
+    "message": "Já existe uma captura em andamento nesta guia."
+  },
+  "errGeneric": {
+    "message": "O Snapnatic não conseguiu capturar esta página: $MSG$",
+    "placeholders": {
+      "MSG": {
+        "content": "$1"
+      }
+    }
+  },
+  "statRequests": {
+    "message": "solicitações de rede"
+  },
+  "statDeps": {
+    "message": "dependências"
+  },
+  "statTrackers": {
+    "message": "rastreadores"
+  },
+  "confirmReset": {
+    "message": "Redefinir todas as configurações do Snapnatic para os valores padrão?"
+  }
+}
