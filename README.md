@@ -148,6 +148,7 @@ snapnatic/
 ├── lib/                   shared pure helpers (file names, settings, locale)
 ├── _locales/              en (source) and 31 translations, one messages.json each
 ├── icons/                 snapnatic.svg (source) and rendered PNGs
+├── store/                 Chrome Web Store listing: description and screenshot copy per language
 └── scripts/               icon rendering, tests, packaging
 ```
 
@@ -158,7 +159,8 @@ snapnatic/
 | Same, at Retina scale (device scale factor 2) | `E2E_DPR=2 node scripts/e2e.mjs` |
 | Re-render icons from the SVG | `scripts/build-icons.sh` |
 | Build the Web Store zip | `scripts/package.sh` |
-| Render the Web Store screenshots (1280 × 800) into `dist/store/` | `node scripts/store-screenshots.mjs` |
+| Render the Web Store screenshots (1280 × 800) for every language into `dist/store/<locale>/` | `node scripts/store-screenshots.mjs` |
+| Same, for some languages only | `node scripts/store-screenshots.mjs de ja ar` |
 
 The scripts need only Node.js (22+) and a local browser. Nothing is downloaded.
 
@@ -167,6 +169,8 @@ The end-to-end test loads the extension into a headless browser and verifies the
 ### Translations
 
 `_locales/en/messages.json` is the source. Every other locale must have exactly the same keys and placeholders; the unit tests check that, along with the Chrome Web Store limits for the name (75 characters) and the description (132 characters). Only [locales the Chrome Web Store supports](https://developer.chrome.com/docs/extensions/reference/api/i18n#locales) can be added. Chrome ignores any other folder.
+
+The store listing is translated too: `store/descriptions/<locale>.txt` holds the long description and `store/screenshots.json` the copy of the first screenshot. Both are pasted or uploaded per language in the Web Store dashboard; they are not part of the extension package.
 
 ## Contributing
 

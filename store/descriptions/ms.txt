@@ -1,0 +1,19 @@
+Snapnatic menyimpan seluruh halaman web yang sedang anda lihat sebagai satu imej. Klik ikon, siap.
+
+APA YANG ANDA DAPAT
+• Seluruh halaman dalam satu imej, dari atas hingga bawah, pada resolusi penuh skrin anda
+• PNG (tanpa kehilangan kualiti, lalai) atau JPG dengan kualiti boleh laras
+• Simpan ke folder muat turun Chrome, ke subfolder di dalamnya, atau pilih lokasi setiap kali
+• Nama fail berdasarkan corak: {slug}, {host}, {path}, {title}, {date}, {time}, {timestamp}
+• Nama fail yang selamat pada setiap sistem pengendalian: slug ASCII huruf kecil, huruf berumlaut ditransliterasikan, tanpa aksara khas
+• Pengepala melekit, sepanduk kuki, latar belakang tetap, imej yang dimuatkan lewat dan bar tatal diuruskan secara automatik
+• Pintasan papan kekunci Alt+Shift+S (boleh diubah)
+
+PRIVASI DIUTAMAKAN
+Snapnatic tidak pernah berhubung dengan Internet. Tiada penjejakan, tiada analitis, tiada akaun, tiada muat naik, tiada kod jauh. Dasar keselamatan kandungannya melarang permintaan rangkaian sama sekali (connect-src 'none'). Satu-satunya perkara yang disimpan ialah tetapan anda.
+
+SIFAR KEBERGANTUNGAN
+Tiada pakej npm, tiada langkah binaan, tiada bundler, tiada rangka kerja, tiada fon atau skrip luaran. Kod dalam repositori sumber terbuka adalah sama persis dengan kod yang berjalan dalam pelayar anda, jadi serangan rantaian bekalan memang mustahil.
+
+SUMBER TERBUKA
+Berlesen MIT. Baca, audit, fork.

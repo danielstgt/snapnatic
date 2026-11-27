@@ -1,0 +1,19 @@
+Sine-save ng Snapnatic ang buong web page na tinitingnan mo bilang isang larawan. I-click ang icon, tapos na.
+
+ANG MAKUKUHA MO
+• Ang buong page sa iisang larawan, mula itaas hanggang ibaba, sa buong resolution ng display mo
+• PNG (lossless, default) o JPG na naa-adjust ang kalidad
+• I-save sa download folder ng Chrome, sa isang subfolder nito, o pumili ng lokasyon sa bawat pagkakataon
+• Mga pangalan ng file mula sa pattern: {slug}, {host}, {path}, {title}, {date}, {time}, {timestamp}
+• Ligtas na mga pangalan ng file sa lahat ng operating system: mga lowercase na ASCII slug, tina-transliterate ang mga umlaut, walang special character
+• Inaasikaso na para sa iyo ang mga sticky header, fixed na cookie banner, fixed na background, lazy-loaded na larawan, at scrollbar
+• Keyboard shortcut na Alt+Shift+S (puwedeng palitan)
+
+PRIVACY MUNA
+Hindi kailanman kumokonekta sa internet ang Snapnatic. Walang tracking, walang analytics, walang account, walang upload, walang remote na code. Tahasang ipinagbabawal ng content security policy nito ang mga network request (connect-src 'none'). Ang mga setting mo lang ang sine-save.
+
+WALANG DEPENDENCY
+Walang npm package, walang build step, walang bundler, walang framework, walang external na font o script. Ang code sa open-source na repository ay eksaktong code na tumatakbo sa browser mo, kaya imposible talaga ang mga supply chain attack.
+
+OPEN SOURCE
+MIT ang lisensya. Basahin, i-audit, i-fork.

@@ -1,0 +1,19 @@
+Snapnatic lưu toàn bộ trang web bạn đang xem thành một ảnh duy nhất. Nhấp vào biểu tượng là xong.
+
+BẠN NHẬN ĐƯỢC GÌ
+• Toàn bộ trang trong một ảnh, từ đầu đến cuối, ở độ phân giải đầy đủ của màn hình
+• PNG (không giảm chất lượng, mặc định) hoặc JPG với chất lượng tùy chỉnh
+• Lưu vào thư mục tải xuống của Chrome, vào một thư mục con trong đó, hoặc chọn vị trí mỗi lần
+• Tên tệp theo mẫu đặt tên: {slug}, {host}, {path}, {title}, {date}, {time}, {timestamp}
+• Tên tệp an toàn trên mọi hệ điều hành: slug ASCII chữ thường, chữ có dấu được chuyển thành chữ Latinh không dấu, không có ký tự đặc biệt
+• Tự động xử lý tiêu đề cố định, biểu ngữ cookie, nền cố định, ảnh tải chậm và thanh cuộn
+• Phím tắt Alt+Shift+S (có thể thay đổi)
+
+ƯU TIÊN QUYỀN RIÊNG TƯ
+Snapnatic không bao giờ kết nối Internet. Không theo dõi, không phân tích, không tài khoản, không tải lên, không mã từ xa. Chính sách bảo mật nội dung của tiện ích cấm hoàn toàn các yêu cầu mạng (connect-src 'none'). Thứ duy nhất được lưu là các cài đặt của bạn.
+
+KHÔNG CÓ PHẦN PHỤ THUỘC
+Không gói npm, không bước build, không bundler, không framework, không phông chữ hay tập lệnh bên ngoài. Mã trong kho mã nguồn mở chính là mã chạy trong trình duyệt của bạn, nên tấn công chuỗi cung ứng là điều không thể xảy ra.
+
+MÃ NGUỒN MỞ
+Giấy phép MIT. Hãy đọc, kiểm tra và fork.

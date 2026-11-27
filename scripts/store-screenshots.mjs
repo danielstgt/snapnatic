@@ -1,11 +1,16 @@
 #!/usr/bin/env node
 // Snapnatic – Chrome Web Store screenshots.
 // Loads the extension into headless Chrome, captures a demo page with Snapnatic
-// for real, and composes 1280×800 store screenshots from the result. Uses only
-// Node.js built-ins and a local Chrome; ImageMagick (optional) strips the alpha
-// channel the Web Store dislikes.
+// for real, and composes 1280×800 store screenshots from the result, once per
+// language. Uses only Node.js built-ins and a local Chrome; ImageMagick
+// (optional) strips the alpha channel the Web Store dislikes.
 //
-//   node scripts/store-screenshots.mjs        writes dist/store/*.png
+//   node scripts/store-screenshots.mjs            every locale in _locales/
+//   node scripts/store-screenshots.mjs de ja ar   only these
+//
+// Writes dist/store/<locale>/screenshot-1-hero.png and screenshot-2-settings.png.
+// The hero's copy lives in store/screenshots.json; its three "0 …" pills and the
+// whole settings page come from the extension's own messages.
 
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -14,11 +19,30 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { sleep, log, findChrome, waitFor, Cdp, prepareExtension, launchChrome, fetchJson, findDownloadedFile } from './e2e.mjs';
+import { directionFor } from '../lib/locale.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = path.join(ROOT, 'dist', 'store');
+const LOCALES_DIR = path.join(ROOT, '_locales');
+const HERO_COPY = JSON.parse(fs.readFileSync(path.join(ROOT, 'store', 'screenshots.json'), 'utf8'));
 const WIDTH = 1280;
 const HEIGHT = 800;
+const COPY_BOTTOM_LIMIT = HEIGHT - 48;   // the hero's text column must end above this line
+const MIN_COPY_TOP = 56;                 // …and may move up to the top edge of the captured page
+const MIN_HEADLINE_PX = 30;
+const MIN_SUB_PX = 17;
+
+// Scripts with stacked marks or connected letters: more line height, no tracking.
+const TALL_SCRIPTS = new Set(['am', 'ar', 'bn', 'fa', 'gu', 'hi', 'kn', 'ml', 'mr', 'ta', 'te', 'th']);
+
+const escapeHtml = (text) => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+function allLocales() {
+  return fs.readdirSync(LOCALES_DIR, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .sort();
+}
 
 // -----------------------------------------------------------------------------
 // Demo page: a fictional magazine article, tall enough for several frames
@@ -96,9 +120,16 @@ const DEMO_HTML = `<!doctype html>
 // Hero composition, in the same neo-brutalist style as the options page
 // -----------------------------------------------------------------------------
 
-function heroHtml({ fullWidth, fullHeight }) {
+function heroHtml({ fullWidth, fullHeight, locale }) {
+  const copy = HERO_COPY[locale];
+  if (!copy) throw new Error(`store/screenshots.json has no entry for "${locale}"`);
+  const messages = JSON.parse(fs.readFileSync(path.join(LOCALES_DIR, locale, 'messages.json'), 'utf8'));
+  const lang = locale.replace('_', '-');
+  const tall = TALL_SCRIPTS.has(lang.split('-')[0]);
+  const sub = escapeHtml(copy.sub).replace(/\b(PNG|JPG)\b/g, '<b>$1</b>');
+  const stat = (key) => `<li class="stat"><em>0</em> ${escapeHtml(messages[key].message)}</li>`;
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Snapnatic – store screenshot</title>
+<html lang="${lang}" dir="${directionFor(lang)}"${tall ? ' class="tall"' : ''}><head><meta charset="utf-8"><title>Snapnatic – store screenshot</title>
 <style>
   :root { --bg: #f7eedb; --paper: #fffaf0; --white: #fffdf8; --ink: #16130f; --muted: #6b6255; --orange: #ff7a1a; --yellow: #ffd43b; --mint: #9be7c4; --pink: #ffb3c7; --sky: #a8d8ff;
     --border: 3px solid var(--ink); --shadow: 8px 8px 0 var(--ink); --shadow-sm: 4px 4px 0 var(--ink);
@@ -108,27 +139,29 @@ function heroHtml({ fullWidth, fullHeight }) {
   body { position: relative; font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased;
     background: radial-gradient(circle at 10% 0%, rgba(255,122,26,0.18), transparent 40%), radial-gradient(circle at 100% 15%, rgba(255,212,59,0.26), transparent 38%), var(--bg); }
 
-  .copy { position: absolute; left: 60px; top: 116px; width: 480px; }
+  .copy { position: absolute; inset-inline-start: 60px; top: 116px; width: 480px; }
   .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 44px; }
   .brand img { width: 64px; height: 64px; border-radius: 17px; border: var(--border); box-shadow: var(--shadow-sm); background: var(--orange); }
   .brand span { font-size: 30px; font-weight: 900; letter-spacing: -0.03em; }
-  h1 { margin: 0 0 22px; font-size: 64px; line-height: 1.0; font-weight: 900; letter-spacing: -0.04em; }
-  h1 mark { background: none; color: inherit; position: relative; white-space: nowrap; }
-  h1 mark::before { content: ""; position: absolute; left: -6px; right: -6px; bottom: 9px; height: 28px; background: var(--yellow); border-radius: 6px; z-index: -1; transform: rotate(-1.2deg); }
-  .sub { margin: 0 0 30px; font-size: 21px; line-height: 1.45; color: var(--muted); font-weight: 500; }
+  h1 { margin: 0 0 22px; font-size: 64px; line-height: 1.0; font-weight: 900; letter-spacing: -0.04em; white-space: nowrap; }
+  h1 mark { background: none; color: inherit; position: relative; }
+  h1 mark::before { content: ""; position: absolute; left: -0.09em; right: -0.09em; bottom: 0.14em; height: 0.44em; background: var(--yellow); border-radius: 6px; z-index: -1; transform: rotate(-1.2deg); }
+  .tall h1 { line-height: 1.3; letter-spacing: normal; }
+  .sub { margin: 0 0 30px; font-size: 21px; line-height: 1.45; color: var(--muted); font-weight: 500; text-wrap: balance; }
   .sub b { color: var(--ink); font-weight: 700; }
-  .stats { display: flex; gap: 12px; margin: 0 0 34px; padding: 0; list-style: none; }
-  .stat { display: flex; align-items: baseline; gap: 7px; padding: 9px 14px 9px 12px; background: var(--white); border: var(--border); border-radius: 999px; box-shadow: var(--shadow-sm); font-size: 14px; font-weight: 700; }
+  .stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 34px; padding: 0; list-style: none; }
+  .stat { display: flex; align-items: baseline; gap: 7px; white-space: nowrap; padding: 9px 14px 9px 12px; background: var(--white); border: var(--border); border-radius: 999px; box-shadow: var(--shadow-sm); font-size: 14px; font-weight: 700; }
   .stat em { font-style: normal; font-size: 20px; font-weight: 900; color: var(--orange); }
-  .how { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 600; color: var(--muted); }
+  .how { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; font-size: 16px; font-weight: 600; color: var(--muted); }
+  .keys { display: inline-flex; align-items: center; gap: 10px; }
   kbd { display: inline-block; min-width: 34px; padding: 6px 10px; text-align: center; font-family: var(--font); font-size: 14px; font-weight: 800; color: var(--ink); background: var(--white); border: var(--border); border-radius: 9px; box-shadow: 3px 3px 0 var(--ink); }
   .how .plus { font-weight: 900; }
-  .how .or { margin-left: 6px; }
+  .how .or { margin-inline-start: 6px; }
 
-  .full { position: absolute; right: 60px; top: 56px; height: ${HEIGHT - 112}px; border: var(--border); border-radius: 16px; box-shadow: var(--shadow); background: #fff; display: block; }
-  .tag { position: absolute; right: 44px; top: ${HEIGHT - 84}px; padding: 8px 14px; background: var(--yellow); border: var(--border); border-radius: 999px; box-shadow: var(--shadow-sm); font-family: var(--mono); font-size: 13px; font-weight: 700; transform: rotate(-2deg); white-space: nowrap; }
+  .full { position: absolute; inset-inline-end: 60px; top: 56px; height: ${HEIGHT - 112}px; border: var(--border); border-radius: 16px; box-shadow: var(--shadow); background: #fff; display: block; }
+  .tag { position: absolute; inset-inline-end: 44px; top: ${HEIGHT - 84}px; padding: 8px 14px; background: var(--yellow); border: var(--border); border-radius: 999px; box-shadow: var(--shadow-sm); font-family: var(--mono); font-size: 13px; font-weight: 700; transform: rotate(-2deg); white-space: nowrap; }
 
-  .browser { position: absolute; left: 574px; top: 236px; width: 440px; border: var(--border); border-radius: 18px; background: var(--white); box-shadow: var(--shadow); overflow: hidden; }
+  .browser { position: absolute; inset-inline-start: 574px; top: 236px; width: 440px; border: var(--border); border-radius: 18px; background: var(--white); box-shadow: var(--shadow); overflow: hidden; }
   .bar { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border-bottom: var(--border); background: var(--paper); }
   .dots { display: flex; gap: 6px; }
   .dots i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--ink); background: var(--white); }
@@ -142,21 +175,21 @@ function heroHtml({ fullWidth, fullHeight }) {
 <body>
   <div class="copy">
     <div class="brand"><img src="/assets/icon.svg" alt=""><span>Snapnatic</span></div>
-    <h1>One click.<br><mark>The whole page.</mark></h1>
-    <p class="sub">Full-page screenshots as <b>PNG</b> or <b>JPG</b>, saved straight to your downloads. No popup, no upload, no account.</p>
+    <h1>${escapeHtml(copy.headline[0])}<br><mark>${escapeHtml(copy.headline[1])}</mark></h1>
+    <p class="sub">${sub}</p>
     <ul class="stats">
-      <li class="stat"><em>0</em> network requests</li>
-      <li class="stat"><em>0</em> dependencies</li>
-      <li class="stat"><em>0</em> trackers</li>
+      ${stat('statRequests')}
+      ${stat('statDeps')}
+      ${stat('statTrackers')}
     </ul>
-    <p class="how"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>S</kbd><span class="or">or click the icon</span></p>
+    <p class="how"><span class="keys" dir="ltr"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>S</kbd></span><span class="or">${escapeHtml(copy.or)}</span></p>
   </div>
 
   <img class="full" src="/assets/full.png" alt="">
-  <span class="tag">fieldnotes-journal-baltic.png · ${fullWidth} × ${fullHeight}</span>
+  <span class="tag"><bdi dir="ltr">fieldnotes-journal-baltic.png · ${fullWidth} × ${fullHeight}</bdi></span>
 
   <div class="browser">
-    <div class="bar">
+    <div class="bar" dir="ltr">
       <span class="dots"><i></i><i></i><i></i></span>
       <span class="url">fieldnotes.example/journal/baltic-coast</span>
       <span class="action"><img src="/assets/icon.svg" alt=""><span class="badge">62%</span></span>
@@ -165,6 +198,32 @@ function heroHtml({ fullWidth, fullHeight }) {
   </div>
 </body></html>`;
 }
+
+// Runs inside the hero page. Translations differ a lot in length: the headline
+// shrinks until its longer line fits the text column, and a column that grows
+// too tall first moves up, then gets a smaller paragraph.
+const FIT_COPY = `(() => {
+  const copy = document.querySelector('.copy');
+  const h1 = copy.querySelector('h1');
+  const sub = copy.querySelector('.sub');
+  const bottom = () => copy.getBoundingClientRect().bottom;
+  let headline = parseFloat(getComputedStyle(h1).fontSize);
+  while (h1.scrollWidth > h1.clientWidth && headline > ${MIN_HEADLINE_PX}) {
+    headline -= 1;
+    h1.style.fontSize = headline + 'px';
+  }
+  let top = copy.offsetTop;
+  if (bottom() > ${COPY_BOTTOM_LIMIT}) {
+    top = Math.max(${MIN_COPY_TOP}, top - Math.ceil(bottom() - ${COPY_BOTTOM_LIMIT}));
+    copy.style.top = top + 'px';
+  }
+  let paragraph = parseFloat(getComputedStyle(sub).fontSize);
+  while (bottom() > ${COPY_BOTTOM_LIMIT} && paragraph > ${MIN_SUB_PX}) {
+    paragraph -= 1;
+    sub.style.fontSize = paragraph + 'px';
+  }
+  return { headline, paragraph, top, bottom: Math.round(bottom()), headlineFits: h1.scrollWidth <= h1.clientWidth };
+})()`;
 
 // -----------------------------------------------------------------------------
 // Local server for the demo page, the composition and its assets
@@ -226,23 +285,46 @@ function savePng(file, base64, magick) {
 // -----------------------------------------------------------------------------
 
 async function main() {
+  const requested = process.argv.slice(2);
+  const locales = requested.length > 0 ? requested : allLocales();
+  for (const locale of locales) {
+    if (!fs.existsSync(path.join(LOCALES_DIR, locale, 'messages.json'))) throw new Error(`Unknown locale "${locale}"`);
+    if (!HERO_COPY[locale]) throw new Error(`store/screenshots.json has no entry for "${locale}"`);
+  }
+
   const chromeBin = findChrome();
   const magick = hasMagick();
   if (!magick) console.warn('[store] ImageMagick not found; PNGs keep their alpha channel.');
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'snapnatic-store-'));
   const extensionDir = path.join(tmp, 'ext');
-  const profileDir = path.join(tmp, 'profile');
-  const downloadDir = path.join(tmp, 'downloads');
-  fs.mkdirSync(downloadDir, { recursive: true });
-  fs.mkdirSync(OUT_DIR, { recursive: true });
   prepareExtension(extensionDir);
   assets.set('/assets/icon.svg', { type: 'image/svg+xml', body: fs.readFileSync(path.join(ROOT, 'icons/snapnatic.svg')) });
 
   const server = await startServer();
   const baseUrl = `http://127.0.0.1:${server.address().port}`;
-  const port = 20000 + Math.floor(Math.random() * 20000);
   log('Chrome:', chromeBin);
-  const chrome = launchChrome(chromeBin, { extensionDir, profileDir, downloadDir, port });
+
+  try {
+    // Chrome's UI language is fixed per process, so every locale gets its own browser.
+    for (const locale of locales) {
+      await renderLocale(locale, { chromeBin, magick, tmp, extensionDir, baseUrl });
+    }
+  } finally {
+    server.close();
+    if (!process.env.KEEP_TMP) fs.rmSync(tmp, { recursive: true, force: true });
+  }
+  log(`done: ${locales.length} locale(s) in ${path.relative(ROOT, OUT_DIR)}/`);
+}
+
+async function renderLocale(locale, { chromeBin, magick, tmp, extensionDir, baseUrl }) {
+  const lang = locale.replace('_', '-');
+  const outDir = path.join(OUT_DIR, locale);
+  const profileDir = path.join(tmp, `profile-${locale}`);
+  const downloadDir = path.join(tmp, `downloads-${locale}`);
+  fs.mkdirSync(downloadDir, { recursive: true });
+  fs.mkdirSync(outDir, { recursive: true });
+  const port = 20000 + Math.floor(Math.random() * 20000);
+  const chrome = launchChrome(chromeBin, { extensionDir, profileDir, downloadDir, port, locale });
   let cdp = null;
 
   const shot = (session) => cdp.send('Page.captureScreenshot', { format: 'png' }, session).then((r) => r.data);
@@ -263,44 +345,51 @@ async function main() {
       return targetInfos.find((t) => t.type === 'service_worker' && t.url.includes('background.js')) || null;
     }, { label: 'extension service worker' });
     const extensionId = new URL(swTarget.url).host;
-    log('Extension id:', extensionId);
 
-    // 2 · Settings page, as is.
+    // 2 · Settings page, as is. It also proves that Chrome really runs in this language.
     const options = await open(`chrome-extension://${extensionId}/options/options.html`);
     await fit(options.session);
     await settled(options.session);
+    const shown = await cdp.evaluate(options.session, 'document.documentElement.lang');
+    if (shown !== lang) throw new Error(`Chrome shows the extension in "${shown}", not "${lang}". Its UI language could not be switched.`);
     await sleep(400);
-    savePng(path.join(OUT_DIR, 'screenshot-2-settings.png'), await shot(options.session), magick);
+    savePng(path.join(outDir, 'screenshot-2-settings.png'), await shot(options.session), magick);
 
     // 1 · Demo page: viewport shot for the browser mock, then a real Snapnatic capture.
-    const demoUrl = `${baseUrl}/demo`;
-    const demo = await open(demoUrl);
-    await settled(demo.session);
-    await sleep(400);
-    const viewport = await cdp.evaluate(demo.session, '({ w: innerWidth, h: innerHeight, page: document.documentElement.scrollHeight })');
-    log(`demo page: viewport ${viewport.w}×${viewport.h}, height ${viewport.page}`);
-    assets.set('/assets/viewport.png', { type: 'image/png', body: Buffer.from(await shot(demo.session), 'base64') });
+    // The demo page reads the same in every language, so one capture serves them all.
+    if (!assets.has('/assets/full.png')) {
+      const demoUrl = `${baseUrl}/demo`;
+      const demo = await open(demoUrl);
+      await settled(demo.session);
+      await sleep(400);
+      const viewport = await cdp.evaluate(demo.session, '({ w: innerWidth, h: innerHeight, page: document.documentElement.scrollHeight })');
+      log(`demo page: viewport ${viewport.w}×${viewport.h}, height ${viewport.page}`);
+      assets.set('/assets/viewport.png', { type: 'image/png', body: Buffer.from(await shot(demo.session), 'base64') });
 
-    const result = await cdp.evaluate(options.session, `chrome.runtime.sendMessage(${JSON.stringify({ e2e: true, url: demoUrl, settings: { format: 'png', saveMode: 'default', filenamePattern: '{slug}' } })})`);
-    if (!result || !result.ok || result.badge === '!') throw new Error(`capture failed: ${result && (result.error || result.title)}`);
-    const file = await findDownloadedFile(downloadDir, '.png');
-    const full = fs.readFileSync(file);
-    const size = pngSize(full);
-    log(`snapnatic capture: ${size.width}×${size.height} (${path.basename(file)})`);
-    assets.set('/assets/full.png', { type: 'image/png', body: full });
-    await cdp.send('Target.closeTarget', { targetId: demo.targetId });
+      const result = await cdp.evaluate(options.session, `chrome.runtime.sendMessage(${JSON.stringify({ e2e: true, url: demoUrl, settings: { format: 'png', saveMode: 'default', filenamePattern: '{slug}' } })})`);
+      if (!result || !result.ok || result.badge === '!') throw new Error(`capture failed: ${result && (result.error || result.title)}`);
+      const file = await findDownloadedFile(downloadDir, '.png');
+      const full = fs.readFileSync(file);
+      const size = pngSize(full);
+      log(`snapnatic capture: ${size.width}×${size.height} (${path.basename(file)})`);
+      assets.set('/assets/full.png', { type: 'image/png', body: full });
+      await cdp.send('Target.closeTarget', { targetId: demo.targetId });
+    }
 
-    heroPage = heroHtml({ fullWidth: size.width, fullHeight: size.height });
+    const size = pngSize(assets.get('/assets/full.png').body);
+    heroPage = heroHtml({ fullWidth: size.width, fullHeight: size.height, locale });
     const hero = await open(`${baseUrl}/hero`);
     await fit(hero.session);
     await settled(hero.session);
+    const layout = await cdp.evaluate(hero.session, FIT_COPY);
+    if (!layout.headlineFits) throw new Error(`${locale}: the headline does not fit even at ${layout.headline}px`);
+    if (layout.bottom > COPY_BOTTOM_LIMIT) throw new Error(`${locale}: the hero text ends at ${layout.bottom}px, below ${COPY_BOTTOM_LIMIT}px`);
     await sleep(300);
-    savePng(path.join(OUT_DIR, 'screenshot-1-hero.png'), await shot(hero.session), magick);
+    savePng(path.join(outDir, 'screenshot-1-hero.png'), await shot(hero.session), magick);
+    log(`${locale}: headline ${layout.headline}px, paragraph ${layout.paragraph}px, text ${layout.top}–${layout.bottom}px`);
   } finally {
     if (cdp) cdp.close();
     chrome.kill('SIGKILL');
-    server.close();
-    if (!process.env.KEEP_TMP) fs.rmSync(tmp, { recursive: true, force: true });
   }
 }
 

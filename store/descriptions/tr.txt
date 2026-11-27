@@ -1,0 +1,19 @@
+Snapnatic, baktığınız web sayfasının tamamını tek bir görüntü olarak kaydeder. Simgeye tıklayın, hepsi bu.
+
+NELER SUNAR
+• Sayfanın tamamı tek görüntüde, en üstten en alta, ekranınızın tam çözünürlüğünde
+• PNG (kayıpsız, varsayılan) veya ayarlanabilir kaliteyle JPG
+• Chrome indirme klasörüne, onun bir alt klasörüne kaydedin ya da her seferinde konum seçin
+• Şablona göre dosya adları: {slug}, {host}, {path}, {title}, {date}, {time}, {timestamp}
+• Her işletim sisteminde güvenli dosya adları: küçük harfli ASCII slug’lar, aksanlı harfler ASCII karşılıklarına çevrilir, özel karakter yok
+• Yapışkan üst bilgiler, sabit çerez bildirimleri, sabit arka planlar, geç yüklenen görseller ve kaydırma çubukları sizin için halledilir
+• Klavye kısayolu Alt+Shift+S (değiştirilebilir)
+
+ÖNCE GİZLİLİK
+Snapnatic internete asla bağlanmaz. İzleme yok, analiz yok, hesap yok, yükleme yok, uzaktan kod yok. İçerik güvenliği politikası ağ isteklerini tümüyle yasaklar (connect-src 'none'). Saklanan tek şey ayarlarınızdır.
+
+SIFIR BAĞIMLILIK
+npm paketi yok, derleme adımı yok, paketleyici yok, framework yok, harici yazı tipi veya betik yok. Açık kaynak deposundaki kod, tarayıcınızda çalışan kodun birebir aynısıdır; bu yüzden tedarik zinciri saldırıları mümkün değildir.
+
+AÇIK KAYNAK
+MIT lisanslı. Okuyun, denetleyin, fork’layın.

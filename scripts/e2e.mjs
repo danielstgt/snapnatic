@@ -340,7 +340,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 // Chrome
 // -----------------------------------------------------------------------------
 
-function launchChrome(chromeBin, { extensionDir, profileDir, downloadDir, port }) {
+function launchChrome(chromeBin, { extensionDir, profileDir, downloadDir, port, locale }) {
   fs.mkdirSync(path.join(profileDir, 'Default'), { recursive: true });
   fs.writeFileSync(path.join(profileDir, 'Default', 'Preferences'), JSON.stringify({
     download: { default_directory: downloadDir, prompt_for_download: false, directory_upgrade: true },
@@ -359,9 +359,19 @@ function launchChrome(chromeBin, { extensionDir, profileDir, downloadDir, port }
     `--disable-extensions-except=${extensionDir}`,
     '--window-size=1280,900',
     `--force-device-scale-factor=${process.env.E2E_DPR || 1}`,
-    'about:blank',
   ];
-  const proc = spawn(chromeBin, args, { stdio: ['ignore', 'ignore', 'ignore'] });
+  const env = { ...process.env };
+  if (locale && process.platform === 'darwin') {
+    // macOS ignores --lang and takes the UI language from the Cocoa argument domain.
+    // Chrome reads the value as the start page, so nothing but the local test server may resolve.
+    args.push('--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1', '-AppleLanguages', `(${locale.replace('_', '-')})`);
+  } else if (locale) {
+    env.LANGUAGE = locale;
+    args.push(`--lang=${locale.replace('_', '-')}`, 'about:blank');
+  } else {
+    args.push('about:blank');
+  }
+  const proc = spawn(chromeBin, args, { stdio: ['ignore', 'ignore', 'ignore'], env });
   return proc;
 }
 

@@ -1,0 +1,19 @@
+Snapnatic zapisuje całą stronę internetową, którą właśnie oglądasz, jako jeden obraz. Klikasz ikonę i gotowe.
+
+CO DOSTAJESZ
+• Cała strona na jednym obrazie, od góry do dołu, w pełnej rozdzielczości Twojego ekranu
+• PNG (bezstratny, domyślny) lub JPG z regulowaną jakością
+• Zapis w folderze pobierania Chrome, w jego podfolderze albo za każdym razem w wybranym miejscu
+• Nazwy plików według wzorca: {slug}, {host}, {path}, {title}, {date}, {time}, {timestamp}
+• Bezpieczne nazwy plików w każdym systemie operacyjnym: slugi z małych liter ASCII, transliteracja liter ze znakami diakrytycznymi, bez znaków specjalnych
+• Przyklejone nagłówki, banery cookie, nieruchome tła, obrazy ładowane z opóźnieniem i paski przewijania są obsługiwane automatycznie
+• Skrót klawiszowy Alt+Shift+S (można go zmienić)
+
+PRYWATNOŚĆ PRZEDE WSZYSTKIM
+Snapnatic nigdy nie łączy się z internetem. Żadnego śledzenia, analityki, kont, wysyłania danych ani zdalnego kodu. Polityka bezpieczeństwa treści rozszerzenia całkowicie zabrania żądań sieciowych (connect-src 'none'). Zapisywane są wyłącznie Twoje ustawienia.
+
+ZERO ZALEŻNOŚCI
+Żadnych pakietów npm, etapu budowania, bundlera, frameworka, zewnętrznych czcionek ani skryptów. Kod w otwartym repozytorium to dokładnie ten kod, który działa w Twojej przeglądarce, więc ataki na łańcuch dostaw są po prostu niemożliwe.
+
+OTWARTY KOD ŹRÓDŁOWY
+Licencja MIT. Czytaj, audytuj, forkuj.

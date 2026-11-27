@@ -218,6 +218,16 @@ test('the hint about "Ask every time" quotes that option by its exact label', ()
   }
 });
 
+test('every locale has its Chrome Web Store description and screenshot copy', () => {
+  const copy = JSON.parse(fs.readFileSync(path.join(ROOT, 'store', 'screenshots.json'), 'utf8'));
+  assert.deepEqual(Object.keys(copy).sort(), locales);
+  for (const locale of locales) {
+    assert.ok(fs.existsSync(path.join(ROOT, 'store', 'descriptions', `${locale}.txt`)), `${locale}: store description missing`);
+    const { headline, sub, or } = copy[locale];
+    assert.ok(Array.isArray(headline) && headline.length === 2 && sub && or, `${locale}: incomplete screenshot copy`);
+  }
+});
+
 test('every message key used by the extension exists, and every message is used', () => {
   const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
   const used = new Set();

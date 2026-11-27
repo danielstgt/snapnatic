@@ -1,0 +1,162 @@
+{
+  "en": {
+    "headline": ["One click.", "The whole page."],
+    "sub": "Full-page screenshots as PNG or JPG, saved straight to your downloads. No popup, no upload, no account.",
+    "or": "or click the icon"
+  },
+  "am": {
+    "headline": ["አንድ ጠቅታ።", "ሙሉው ገጽ።"],
+    "sub": "የሙሉ ገጽ ቅጽበታዊ ገጽ እይታዎች በPNG ወይም JPG፣ በቀጥታ ወደ ውርዶችዎ ይቀመጣሉ። ብቅ-ባይ የለም፣ መስቀል የለም፣ መለያ የለም።",
+    "or": "ወይም አዶውን ጠቅ ያድርጉ"
+  },
+  "ar": {
+    "headline": ["نقرة واحدة.", "الصفحة كاملة."],
+    "sub": "لقطات شاشة للصفحة كاملة بصيغة PNG أو JPG، تُحفظ مباشرة في تنزيلاتك. بلا نوافذ منبثقة، بلا رفع، بلا حساب.",
+    "or": "أو انقر على الأيقونة"
+  },
+  "bn": {
+    "headline": ["এক ক্লিক।", "পুরো পেজ।"],
+    "sub": "পুরো পেজের স্ক্রিনশট PNG বা JPG ফর্ম্যাটে, সরাসরি আপনার ডাউনলোডে সেভ হয়। পপ-আপ নেই, আপলোড নেই, অ্যাকাউন্ট নেই।",
+    "or": "অথবা আইকনে ক্লিক করুন"
+  },
+  "de": {
+    "headline": ["Ein Klick.", "Die ganze Seite."],
+    "sub": "Ganzseitige Screenshots als PNG oder JPG, direkt in deinen Downloads gespeichert. Kein Popup, kein Upload, kein Konto.",
+    "or": "oder aufs Symbol klicken"
+  },
+  "es": {
+    "headline": ["Un clic.", "Toda la página."],
+    "sub": "Capturas de página completa en PNG o JPG, guardadas directamente en tus descargas. Sin ventanas emergentes, sin subidas, sin cuenta.",
+    "or": "o haz clic en el icono"
+  },
+  "fa": {
+    "headline": ["یک کلیک.", "کل صفحه."],
+    "sub": "اسکرین‌شات از کل صفحه با قالب PNG یا JPG، مستقیم در بارگیری‌های شما ذخیره می‌شود. بدون پنجره بازشو، بدون آپلود، بدون حساب کاربری.",
+    "or": "یا روی نماد کلیک کنید"
+  },
+  "fil": {
+    "headline": ["Isang click.", "Buong page."],
+    "sub": "Mga full-page screenshot bilang PNG o JPG, diretsong sine-save sa mga download mo. Walang popup, walang upload, walang account.",
+    "or": "o i-click ang icon"
+  },
+  "fr": {
+    "headline": ["Un clic.", "Toute la page."],
+    "sub": "Captures d’écran pleine page en PNG ou JPG, enregistrées directement dans vos téléchargements. Sans pop-up, sans mise en ligne, sans compte.",
+    "or": "ou cliquez sur l’icône"
+  },
+  "gu": {
+    "headline": ["એક ક્લિક.", "આખું પેજ."],
+    "sub": "આખા પેજના સ્ક્રીનશૉટ PNG કે JPGમાં, સીધા તમારા ડાઉનલોડમાં સેવ. કોઈ પૉપ-અપ નહીં, કોઈ અપલોડ નહીં, કોઈ એકાઉન્ટ નહીં.",
+    "or": "અથવા આઇકન પર ક્લિક કરો"
+  },
+  "hi": {
+    "headline": ["एक क्लिक।", "पूरा पेज।"],
+    "sub": "पूरे पेज के स्क्रीनशॉट PNG या JPG में, सीधे आपके डाउनलोड में सेव। न पॉप-अप, न अपलोड, न खाता।",
+    "or": "या आइकॉन पर क्लिक करें"
+  },
+  "id": {
+    "headline": ["Sekali klik.", "Seluruh halaman."],
+    "sub": "Screenshot halaman penuh sebagai PNG atau JPG, langsung tersimpan di folder download Anda. Tanpa popup, tanpa upload, tanpa akun.",
+    "or": "atau klik ikonnya"
+  },
+  "it": {
+    "headline": ["Un clic.", "Tutta la pagina."],
+    "sub": "Screenshot a pagina intera in PNG o JPG, salvati direttamente nei tuoi download. Nessun popup, nessun caricamento online, nessun account.",
+    "or": "oppure fai clic sull’icona"
+  },
+  "ja": {
+    "headline": ["ワンクリック。", "ページ全体。"],
+    "sub": "フルページのスクリーンショットを PNG または JPG で、ダウンロード フォルダに直接保存。ポップアップなし、アップロードなし、アカウント不要。",
+    "or": "またはアイコンをクリック"
+  },
+  "kn": {
+    "headline": ["ಒಂದೇ ಕ್ಲಿಕ್.", "ಇಡೀ ಪುಟ."],
+    "sub": "ಪೂರ್ಣ ಪುಟದ ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳು PNG ಅಥವಾ JPG ಆಗಿ, ನೇರವಾಗಿ ನಿಮ್ಮ ಡೌನ್‌ಲೋಡ್‌ಗಳಲ್ಲಿ ಸೇವ್ ಆಗುತ್ತವೆ. ಪಾಪ್-ಅಪ್ ಇಲ್ಲ, ಅಪ್‌ಲೋಡ್ ಇಲ್ಲ, ಖಾತೆ ಇಲ್ಲ.",
+    "or": "ಅಥವಾ ಐಕಾನ್ ಕ್ಲಿಕ್ ಮಾಡಿ"
+  },
+  "ko": {
+    "headline": ["클릭 한 번.", "페이지 전체."],
+    "sub": "전체 페이지 스크린샷을 PNG 또는 JPG로 다운로드 폴더에 바로 저장합니다. 팝업도, 업로드도, 계정도 없습니다.",
+    "or": "또는 아이콘 클릭"
+  },
+  "ml": {
+    "headline": ["ഒറ്റ ക്ലിക്ക്.", "മുഴുവൻ പേജ്."],
+    "sub": "മുഴുവൻ പേജ് സ്ക്രീൻഷോട്ടുകൾ PNG അല്ലെങ്കിൽ JPG ആയി, നേരിട്ട് നിങ്ങളുടെ ഡൗൺലോഡുകളിൽ സംരക്ഷിക്കുന്നു. പോപ്പ്-അപ്പില്ല, അപ്‌ലോഡില്ല, അക്കൗണ്ടില്ല.",
+    "or": "അല്ലെങ്കിൽ ഐക്കണിൽ ക്ലിക്ക് ചെയ്യുക"
+  },
+  "mr": {
+    "headline": ["एक क्लिक.", "संपूर्ण पेज."],
+    "sub": "संपूर्ण पेजचे स्क्रीनशॉट PNG किंवा JPG मध्ये, थेट तुमच्या डाउनलोडमध्ये सेव्ह. पॉप-अप नाही, अपलोड नाही, खाते नाही.",
+    "or": "किंवा आयकॉनवर क्लिक करा"
+  },
+  "ms": {
+    "headline": ["Satu klik.", "Seluruh halaman."],
+    "sub": "Tangkapan skrin halaman penuh sebagai PNG atau JPG, disimpan terus ke folder muat turun anda. Tiada pop timbul, tiada muat naik, tiada akaun.",
+    "or": "atau klik ikon"
+  },
+  "pl": {
+    "headline": ["Jedno kliknięcie.", "Cała strona."],
+    "sub": "Zrzuty całych stron w PNG lub JPG, zapisywane prosto do pobranych plików. Bez wyskakujących okienek, bez wysyłania danych, bez konta.",
+    "or": "lub kliknij ikonę"
+  },
+  "pt_BR": {
+    "headline": ["Um clique.", "A página inteira."],
+    "sub": "Capturas de tela de página inteira em PNG ou JPG, salvas direto nos seus downloads. Sem pop-up, sem upload, sem conta.",
+    "or": "ou clique no ícone"
+  },
+  "pt_PT": {
+    "headline": ["Um clique.", "A página inteira."],
+    "sub": "Capturas de ecrã de página inteira em PNG ou JPG, guardadas diretamente nas suas transferências. Sem pop-ups, sem envio de ficheiros, sem conta.",
+    "or": "ou clique no ícone"
+  },
+  "ru": {
+    "headline": ["Один клик.", "Вся страница."],
+    "sub": "Скриншоты всей страницы в PNG или JPG сохраняются прямо в загрузки. Без всплывающих окон, без отправки данных, без аккаунта.",
+    "or": "или нажмите на значок"
+  },
+  "sw": {
+    "headline": ["Mbofyo mmoja.", "Ukurasa mzima."],
+    "sub": "Picha za skrini za ukurasa mzima kama PNG au JPG, zinahifadhiwa moja kwa moja kwenye vipakuliwa vyako. Hakuna dirisha ibukizi, hakuna upakiaji, hakuna akaunti.",
+    "or": "au bofya aikoni"
+  },
+  "ta": {
+    "headline": ["ஒரே கிளிக்.", "முழுப் பக்கம்."],
+    "sub": "முழுப் பக்க ஸ்கிரீன்ஷாட்கள் PNG அல்லது JPG ஆக, நேரடியாக உங்கள் பதிவிறக்கங்களில் சேமிக்கப்படும். பாப்-அப் இல்லை, பதிவேற்றம் இல்லை, கணக்கு இல்லை.",
+    "or": "அல்லது ஐகானைக் கிளிக் செய்யுங்கள்"
+  },
+  "te": {
+    "headline": ["ఒక్క క్లిక్.", "మొత్తం పేజీ."],
+    "sub": "పూర్తి పేజీ స్క్రీన్‌షాట్‌లు PNG లేదా JPGగా, నేరుగా మీ డౌన్‌లోడ్‌లలో సేవ్ అవుతాయి. పాప్-అప్ లేదు, అప్‌లోడ్ లేదు, ఖాతా లేదు.",
+    "or": "లేదా ఐకాన్‌ను క్లిక్ చేయండి"
+  },
+  "th": {
+    "headline": ["คลิกเดียว", "ได้ทั้งหน้า"],
+    "sub": "จับภาพหน้าจอเต็มหน้าเว็บเป็น PNG หรือ JPG บันทึกลงโฟลเดอร์ดาวน์โหลดทันที ไม่มีป๊อปอัป ไม่มีการอัปโหลด ไม่ต้องมีบัญชี",
+    "or": "หรือคลิกไอคอน"
+  },
+  "tr": {
+    "headline": ["Tek tık.", "Tüm sayfa."],
+    "sub": "PNG veya JPG olarak tam sayfa ekran görüntüleri, doğrudan indirilenlerinize kaydedilir. Açılır pencere yok, yükleme yok, hesap yok.",
+    "or": "veya simgeye tıklayın"
+  },
+  "uk": {
+    "headline": ["Один клік.", "Уся сторінка."],
+    "sub": "Знімки всієї сторінки у PNG або JPG зберігаються просто в завантаження. Без спливних вікон, без надсилання даних, без облікового запису.",
+    "or": "або натисніть на значок"
+  },
+  "vi": {
+    "headline": ["Một cú nhấp.", "Trọn cả trang."],
+    "sub": "Ảnh chụp toàn trang dạng PNG hoặc JPG, lưu thẳng vào thư mục tải xuống. Không cửa sổ bật lên, không tải lên, không cần tài khoản.",
+    "or": "hoặc nhấp vào biểu tượng"
+  },
+  "zh_CN": {
+    "headline": ["一键。", "整页。"],
+    "sub": "整页截图，保存为 PNG 或 JPG，直接存入下载文件夹。无弹窗、不上传、无需账号。",
+    "or": "或点击图标"
+  },
+  "zh_TW": {
+    "headline": ["一鍵。", "整頁。"],
+    "sub": "整頁截圖，存成 PNG 或 JPG，直接儲存到下載資料夾。沒有彈出式視窗、不上傳、不需帳戶。",
+    "or": "或按一下圖示"
+  }
+}

@@ -1,0 +1,19 @@
+Snapnatic huhifadhi ukurasa mzima wa wavuti unaoutazama kama picha moja. Bofya aikoni, basi.
+
+UNACHOPATA
+• Ukurasa mzima katika picha moja, kuanzia juu hadi chini, kwa ubora kamili wa skrini yako
+• PNG (haipotezi ubora, chaguomsingi) au JPG yenye ubora unaoweza kurekebishwa
+• Hifadhi kwenye folda ya vipakuliwa ya Chrome, kwenye folda ndogo ndani yake, au chagua mahali kila wakati
+• Majina ya faili kutokana na ruwaza: {slug}, {host}, {path}, {title}, {date}, {time}, {timestamp}
+• Majina salama ya faili kwenye kila mfumo wa uendeshaji: slug za herufi ndogo za ASCII, herufi zenye alama kama umlaut hubadilishwa, bila herufi maalum
+• Vichwa vinavyonata, mabango ya vidakuzi, mandharinyuma yasiyosogea, picha zinazopakiwa baadaye na pau za kusogeza hushughulikiwa kiotomatiki
+• Mkato wa kibodi Alt+Shift+S (unaweza kubadilishwa)
+
+FARAGHA KWANZA
+Snapnatic haiwasiliani na intaneti kamwe. Hakuna ufuatiliaji, hakuna takwimu, hakuna akaunti, hakuna upakiaji, hakuna msimbo wa mbali. Sera yake ya usalama wa maudhui inakataza kabisa maombi ya mtandao (connect-src 'none'). Kitu pekee kinachohifadhiwa ni mipangilio yako.
+
+BILA VITEGEMEZI
+Hakuna vifurushi vya npm, hakuna hatua ya kuunda, hakuna bundler, hakuna framework, hakuna fonti wala hati za nje. Msimbo ulio kwenye hazina ya programu huria ndio msimbo hasa unaoendeshwa kwenye kivinjari chako, kwa hiyo mashambulizi ya mnyororo wa ugavi hayawezekani kabisa.
+
+PROGRAMU HURIA
+Leseni ya MIT. Isome, ikague, itumie kuunda yako.

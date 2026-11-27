@@ -1,0 +1,19 @@
+Snapnatic salva l’intera pagina web che stai guardando in un’unica immagine. Un clic sull’icona ed è fatta.
+
+COSA OTTIENI
+• Tutta la pagina in un’unica immagine, dall’inizio alla fine, alla piena risoluzione del tuo schermo
+• PNG (senza perdita di qualità, predefinito) o JPG con qualità regolabile
+• Salvataggio nella cartella dei download di Chrome, in una sua sottocartella oppure dove scegli tu ogni volta
+• Nomi dei file basati su un modello: {slug}, {host}, {path}, {title}, {date}, {time}, {timestamp}
+• Nomi dei file sicuri su ogni sistema operativo: slug in minuscole ASCII, lettere con accenti o dieresi convertite, nessun carattere speciale
+• Intestazioni fisse, banner dei cookie, sfondi fissi, immagini a caricamento differito e barre di scorrimento vengono gestiti automaticamente
+• Scorciatoia da tastiera Alt+Shift+S (configurabile)
+
+LA PRIVACY PRIMA DI TUTTO
+Snapnatic non si connette mai a Internet. Nessun tracciamento, nessuna statistica d’uso, nessun account, nessun caricamento online, nessun codice remoto. La sua Content Security Policy vieta del tutto le richieste di rete (connect-src 'none'). Vengono salvate soltanto le tue impostazioni.
+
+ZERO DIPENDENZE
+Nessun pacchetto npm, nessuna fase di build, nessun bundler, nessun framework, nessun font o script esterno. Il codice nel repository open source è esattamente quello che viene eseguito nel tuo browser, quindi gli attacchi alla supply chain sono semplicemente impossibili.
+
+OPEN SOURCE
+Licenza MIT. Leggilo, verificalo, fanne un fork.

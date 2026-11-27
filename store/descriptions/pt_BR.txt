@@ -1,0 +1,19 @@
+O Snapnatic salva a página da web inteira que você está vendo em uma única imagem. Clique no ícone e pronto.
+
+O QUE VOCÊ RECEBE
+• A página inteira em uma única imagem, do topo ao fim, na resolução total da sua tela
+• PNG (sem perdas, padrão) ou JPG com qualidade ajustável
+• Salve na pasta de downloads do Chrome, em uma subpasta dela ou escolha o local a cada captura
+• Nomes de arquivo a partir de um modelo: {slug}, {host}, {path}, {title}, {date}, {time}, {timestamp}
+• Nomes de arquivo seguros em qualquer sistema operacional: slugs em minúsculas ASCII, letras acentuadas transliteradas, sem caracteres especiais
+• Cabeçalhos fixos, banners de cookies, fundos fixos, imagens de carregamento lento e barras de rolagem são tratados automaticamente
+• Atalho do teclado Alt+Shift+S (configurável)
+
+PRIVACIDADE EM PRIMEIRO LUGAR
+O Snapnatic nunca se conecta à internet. Sem rastreamento, sem estatísticas de uso, sem contas, sem upload, sem código remoto. A política de segurança de conteúdo da extensão proíbe totalmente as solicitações de rede (connect-src 'none'). A única coisa armazenada são as suas configurações.
+
+ZERO DEPENDÊNCIAS
+Sem pacotes npm, sem etapa de build, sem bundler, sem framework, sem fontes ou scripts externos. O código no repositório de código aberto é exatamente o código que roda no seu navegador, então ataques à cadeia de suprimentos são simplesmente impossíveis.
+
+CÓDIGO ABERTO
+Licença MIT. Leia, audite, faça um fork.
