@@ -1,0 +1,9 @@
+{
+  "small": {
+    "line": "Full page screenshots"
+  },
+  "marquee": {
+    "headline": ["One click.", "The whole page."],
+    "sub": "Saves the page as one PNG or JPG and never talks to the internet."
+  }
+}

@@ -1,16 +1,21 @@
 #!/usr/bin/env node
-// Snapnatic – Chrome Web Store screenshots.
+// Snapnatic – Chrome Web Store screenshots and promo tiles.
 // Loads the extension into headless Chrome, captures a demo page with Snapnatic
-// for real, and composes 1280×800 store screenshots from the result, once per
-// language. Uses only Node.js built-ins and a local Chrome; ImageMagick
-// (optional) strips the alpha channel the Web Store dislikes.
+// for real, and composes the store graphics from the result: two 1280×800
+// screenshots per language, and the two promo tiles (440×280 and 1400×560),
+// which the Web Store shows in one version for every language. Uses only
+// Node.js built-ins and a local Chrome; ImageMagick (optional) strips the alpha
+// channel the Web Store dislikes.
 //
-//   node scripts/store-screenshots.mjs            every locale in _locales/
-//   node scripts/store-screenshots.mjs de ja ar   only these
+//   node scripts/store-screenshots.mjs            every locale in _locales/, and the promo tiles
+//   node scripts/store-screenshots.mjs de ja ar   only these locales
+//   node scripts/store-screenshots.mjs promo      only the promo tiles
 //
-// Writes dist/store/<locale>/screenshot-1-hero.png and screenshot-2-settings.png.
-// The hero's copy lives in store/screenshots.json; its three "0 …" pills and the
-// whole settings page come from the extension's own messages.
+// Writes dist/store/<locale>/screenshot-1-hero.png and screenshot-2-settings.png,
+// and dist/store/promo/small-440x280.png and marquee-1400x560.png.
+// The hero's copy lives in store/screenshots.json, the tiles' in store/promo.json;
+// the hero's three "0 …" pills and the whole settings page come from the
+// extension's own messages.
 
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -25,8 +30,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = path.join(ROOT, 'dist', 'store');
 const LOCALES_DIR = path.join(ROOT, '_locales');
 const HERO_COPY = JSON.parse(fs.readFileSync(path.join(ROOT, 'store', 'screenshots.json'), 'utf8'));
+const PROMO_COPY = JSON.parse(fs.readFileSync(path.join(ROOT, 'store', 'promo.json'), 'utf8'));
 const WIDTH = 1280;
 const HEIGHT = 800;
+const SCREENSHOT = { width: WIDTH, height: HEIGHT };
 const COPY_BOTTOM_LIMIT = HEIGHT - 48;   // the hero's text column must end above this line
 const MIN_COPY_TOP = 56;                 // …and may move up to the top edge of the captured page
 const MIN_HEADLINE_PX = 30;
@@ -117,8 +124,44 @@ const DEMO_HTML = `<!doctype html>
 </body></html>`;
 
 // -----------------------------------------------------------------------------
-// Hero composition, in the same neo-brutalist style as the options page
+// Compositions, in the same neo-brutalist style as the options page
 // -----------------------------------------------------------------------------
+
+// Palette and the three recurring pieces: the captured page, its file tag and
+// the browser mock. Every composition places and sizes them itself.
+const baseCss = ({ width, height }) => `
+  :root { --bg: #f7eedb; --paper: #fffaf0; --white: #fffdf8; --ink: #16130f; --muted: #6b6255; --orange: #ff7a1a; --yellow: #ffd43b; --mint: #9be7c4; --pink: #ffb3c7; --sky: #a8d8ff;
+    --border: 3px solid var(--ink); --shadow: 8px 8px 0 var(--ink); --shadow-sm: 4px 4px 0 var(--ink);
+    --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: ${width}px; height: ${height}px; overflow: hidden; }
+  body { position: relative; font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+  .full { position: absolute; border: var(--border); border-radius: 16px; box-shadow: var(--shadow); background: #fff; display: block; }
+  .tag { position: absolute; padding: 8px 14px; background: var(--yellow); border: var(--border); border-radius: 999px; box-shadow: var(--shadow-sm); font-family: var(--mono); font-size: 13px; font-weight: 700; transform: rotate(-2deg); white-space: nowrap; }
+
+  .browser { position: absolute; border: var(--border); border-radius: 18px; background: var(--white); box-shadow: var(--shadow); overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border-bottom: var(--border); background: var(--paper); }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--ink); background: var(--white); }
+  .dots i:nth-child(1) { background: #ff5c5c; } .dots i:nth-child(2) { background: var(--yellow); } .dots i:nth-child(3) { background: var(--mint); }
+  .url { flex: 1; height: 26px; margin-left: 4px; padding: 0 12px; display: flex; align-items: center; font-size: 12px; font-weight: 600; color: var(--muted); background: var(--white); border: 2px solid var(--ink); border-radius: 999px; }
+  .action { position: relative; width: 30px; height: 30px; }
+  .action img { width: 26px; height: 26px; border-radius: 7px; border: 2px solid var(--ink); background: var(--orange); }
+  .badge { position: absolute; right: -8px; bottom: -6px; padding: 1px 5px; font-size: 10px; font-weight: 900; color: var(--ink); background: var(--orange); border: 2px solid var(--ink); border-radius: 999px; }
+  .viewport { display: block; width: 100%; height: auto; }`;
+
+const captureHtml = ({ fullWidth, fullHeight }) => `<img class="full" src="/assets/full.png" alt="">
+  <span class="tag"><bdi dir="ltr">fieldnotes-journal-baltic.png · ${fullWidth} × ${fullHeight}</bdi></span>
+
+  <div class="browser">
+    <div class="bar" dir="ltr">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="url">fieldnotes.example/journal/baltic-coast</span>
+      <span class="action"><img src="/assets/icon.svg" alt=""><span class="badge">62%</span></span>
+    </div>
+    <img class="viewport" src="/assets/viewport.png" alt="">
+  </div>`;
 
 function heroHtml({ fullWidth, fullHeight, locale }) {
   const copy = HERO_COPY[locale];
@@ -130,14 +173,8 @@ function heroHtml({ fullWidth, fullHeight, locale }) {
   const stat = (key) => `<li class="stat"><em>0</em> ${escapeHtml(messages[key].message)}</li>`;
   return `<!doctype html>
 <html lang="${lang}" dir="${directionFor(lang)}"${tall ? ' class="tall"' : ''}><head><meta charset="utf-8"><title>Snapnatic – store screenshot</title>
-<style>
-  :root { --bg: #f7eedb; --paper: #fffaf0; --white: #fffdf8; --ink: #16130f; --muted: #6b6255; --orange: #ff7a1a; --yellow: #ffd43b; --mint: #9be7c4; --pink: #ffb3c7; --sky: #a8d8ff;
-    --border: 3px solid var(--ink); --shadow: 8px 8px 0 var(--ink); --shadow-sm: 4px 4px 0 var(--ink);
-    --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; width: ${WIDTH}px; height: ${HEIGHT}px; overflow: hidden; }
-  body { position: relative; font-family: var(--font); color: var(--ink); -webkit-font-smoothing: antialiased;
-    background: radial-gradient(circle at 10% 0%, rgba(255,122,26,0.18), transparent 40%), radial-gradient(circle at 100% 15%, rgba(255,212,59,0.26), transparent 38%), var(--bg); }
+<style>${baseCss(SCREENSHOT)}
+  body { background: radial-gradient(circle at 10% 0%, rgba(255,122,26,0.18), transparent 40%), radial-gradient(circle at 100% 15%, rgba(255,212,59,0.26), transparent 38%), var(--bg); }
 
   .copy { position: absolute; inset-inline-start: 60px; top: 116px; width: 480px; }
   .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 44px; }
@@ -158,19 +195,9 @@ function heroHtml({ fullWidth, fullHeight, locale }) {
   .how .plus { font-weight: 900; }
   .how .or { margin-inline-start: 6px; }
 
-  .full { position: absolute; inset-inline-end: 60px; top: 56px; height: ${HEIGHT - 112}px; border: var(--border); border-radius: 16px; box-shadow: var(--shadow); background: #fff; display: block; }
-  .tag { position: absolute; inset-inline-end: 44px; top: ${HEIGHT - 84}px; padding: 8px 14px; background: var(--yellow); border: var(--border); border-radius: 999px; box-shadow: var(--shadow-sm); font-family: var(--mono); font-size: 13px; font-weight: 700; transform: rotate(-2deg); white-space: nowrap; }
-
-  .browser { position: absolute; inset-inline-start: 574px; top: 236px; width: 440px; border: var(--border); border-radius: 18px; background: var(--white); box-shadow: var(--shadow); overflow: hidden; }
-  .bar { display: flex; align-items: center; gap: 10px; height: 46px; padding: 0 14px; border-bottom: var(--border); background: var(--paper); }
-  .dots { display: flex; gap: 6px; }
-  .dots i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--ink); background: var(--white); }
-  .dots i:nth-child(1) { background: #ff5c5c; } .dots i:nth-child(2) { background: var(--yellow); } .dots i:nth-child(3) { background: var(--mint); }
-  .url { flex: 1; height: 26px; margin-left: 4px; padding: 0 12px; display: flex; align-items: center; font-size: 12px; font-weight: 600; color: var(--muted); background: var(--white); border: 2px solid var(--ink); border-radius: 999px; }
-  .action { position: relative; width: 30px; height: 30px; }
-  .action img { width: 26px; height: 26px; border-radius: 7px; border: 2px solid var(--ink); background: var(--orange); }
-  .badge { position: absolute; right: -8px; bottom: -6px; padding: 1px 5px; font-size: 10px; font-weight: 900; color: var(--ink); background: var(--orange); border: 2px solid var(--ink); border-radius: 999px; }
-  .viewport { display: block; width: 100%; height: auto; }
+  .full { inset-inline-end: 60px; top: 56px; height: ${HEIGHT - 112}px; }
+  .tag { inset-inline-end: 44px; top: ${HEIGHT - 84}px; }
+  .browser { inset-inline-start: 574px; top: 236px; width: 440px; }
 </style></head>
 <body>
   <div class="copy">
@@ -185,17 +212,7 @@ function heroHtml({ fullWidth, fullHeight, locale }) {
     <p class="how"><span class="keys" dir="ltr"><kbd>Alt</kbd><span class="plus">+</span><kbd>Shift</kbd><span class="plus">+</span><kbd>S</kbd></span><span class="or">${escapeHtml(copy.or)}</span></p>
   </div>
 
-  <img class="full" src="/assets/full.png" alt="">
-  <span class="tag"><bdi dir="ltr">fieldnotes-journal-baltic.png · ${fullWidth} × ${fullHeight}</bdi></span>
-
-  <div class="browser">
-    <div class="bar" dir="ltr">
-      <span class="dots"><i></i><i></i><i></i></span>
-      <span class="url">fieldnotes.example/journal/baltic-coast</span>
-      <span class="action"><img src="/assets/icon.svg" alt=""><span class="badge">62%</span></span>
-    </div>
-    <img class="viewport" src="/assets/viewport.png" alt="">
-  </div>
+  ${captureHtml({ fullWidth, fullHeight })}
 </body></html>`;
 }
 
@@ -226,22 +243,93 @@ const FIT_COPY = `(() => {
 })()`;
 
 // -----------------------------------------------------------------------------
+// Promo tiles. The Web Store shows one version in every language, so they are
+// in English and say little. They sit on the store's light gray, hence the
+// orange instead of the paper background.
+// -----------------------------------------------------------------------------
+
+const SMALL_TILE = { width: 440, height: 280 };
+const MARQUEE_TILE = { width: 1400, height: 560 };
+const PROMO_BACKGROUND = 'radial-gradient(circle at 100% 0%, rgba(255,212,59,0.75), transparent 50%), var(--orange)';
+
+// The icon without its orange tile: on an orange background the page and the
+// shutter stand on their own.
+function markSvg(icon) {
+  const mark = icon
+    .replace(/\s*<rect class="bg"[^>]*\/>/, '')
+    .replace('viewBox="0 0 512 512" width="512" height="512"', 'viewBox="116 76 342 402" width="342" height="402"');
+  if (mark.includes('class="bg"') || !mark.includes('viewBox="116 76 342 402"')) throw new Error('icons/snapnatic.svg has changed; markSvg() no longer finds its background and viewBox');
+  return mark;
+}
+
+function smallTileHtml() {
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Snapnatic – small promo tile</title>
+<style>${baseCss(SMALL_TILE)}
+  body { background: ${PROMO_BACKGROUND}; }
+  .copy { position: absolute; inset: 0 auto 0 30px; display: flex; flex-direction: column; justify-content: center; }
+  .name { font-size: 46px; line-height: 1; font-weight: 900; letter-spacing: -0.04em; }
+  .line { margin-top: 12px; font-size: 19px; font-weight: 700; white-space: nowrap; }
+  .mark { position: absolute; right: 30px; top: 56px; height: 168px; width: auto; transform: rotate(5deg); }
+</style></head>
+<body>
+  <div class="copy"><span class="name">Snapnatic</span><span class="line">${escapeHtml(PROMO_COPY.small.line)}</span></div>
+  <img class="mark" src="/assets/mark.svg" alt="">
+</body></html>`;
+}
+
+function marqueeTileHtml(capture) {
+  const { headline, sub } = PROMO_COPY.marquee;
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Snapnatic – marquee promo tile</title>
+<style>${baseCss(MARQUEE_TILE)}
+  body { background: ${PROMO_BACKGROUND}; }
+  .copy { position: absolute; inset: 0 auto 0 72px; width: 560px; padding: 40px 0; display: flex; flex-direction: column; justify-content: center; }
+  .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 36px; }
+  .brand img { width: 60px; height: 60px; border-radius: 16px; border: var(--border); box-shadow: var(--shadow-sm); background: var(--orange); }
+  .brand span { font-size: 30px; font-weight: 900; letter-spacing: -0.03em; }
+  h1 { margin: 0 0 24px; font-size: 72px; line-height: 1.0; font-weight: 900; letter-spacing: -0.04em; white-space: nowrap; }
+  h1 mark { background: none; color: inherit; position: relative; }
+  h1 mark::before { content: ""; position: absolute; left: -0.09em; right: -0.09em; bottom: 0.14em; height: 0.44em; background: var(--white); border-radius: 6px; z-index: -1; transform: rotate(-1.2deg); }
+  .sub { margin: 0; font-size: 23px; line-height: 1.4; font-weight: 600; text-wrap: balance; }
+
+  .full { right: 72px; top: 40px; height: 480px; }
+  .tag { right: 52px; top: 486px; }
+  .browser { left: 648px; top: 96px; width: 540px; }
+</style></head>
+<body>
+  <div class="copy">
+    <div class="brand"><img src="/assets/icon.svg" alt=""><span>Snapnatic</span></div>
+    <h1>${escapeHtml(headline[0])}<br><mark>${escapeHtml(headline[1])}</mark></h1>
+    <p class="sub">${escapeHtml(sub)}</p>
+  </div>
+
+  ${captureHtml(capture)}
+</body></html>`;
+}
+
+// `fits` runs inside the tile and tells whether the text from store/promo.json has room.
+const PROMO_TILES = [
+  { name: 'small', size: SMALL_TILE, html: smallTileHtml,
+    fits: `document.querySelector('.copy').getBoundingClientRect().right + 12 <= document.querySelector('.mark').getBoundingClientRect().left` },
+  { name: 'marquee', size: MARQUEE_TILE, html: marqueeTileHtml,
+    fits: `(() => { const copy = document.querySelector('.copy'); const h1 = copy.querySelector('h1'); return h1.scrollWidth <= h1.clientWidth && copy.scrollHeight <= copy.clientHeight; })()` },
+];
+
+// -----------------------------------------------------------------------------
 // Local server for the demo page, the composition and its assets
 // -----------------------------------------------------------------------------
 
 const assets = new Map();
-let heroPage = '';
+const pages = new Map([['/demo', DEMO_HTML]]);
 
 function startServer() {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
       const url = req.url.split('?')[0];
-      if (url === '/demo') {
+      if (pages.has(url)) {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        res.end(DEMO_HTML);
-      } else if (url === '/hero') {
-        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-        res.end(heroPage);
+        res.end(pages.get(url));
       } else if (assets.has(url)) {
         const { type, body } = assets.get(url);
         res.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store' });
@@ -267,10 +355,10 @@ function pngSize(buffer) {
   return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
 }
 
-function savePng(file, base64, magick) {
+function savePng(file, base64, magick, expected) {
   const buffer = Buffer.from(base64, 'base64');
   const { width, height } = pngSize(buffer);
-  if (width !== WIDTH || height !== HEIGHT) throw new Error(`${path.basename(file)} is ${width}×${height}, expected ${WIDTH}×${HEIGHT}`);
+  if (width !== expected.width || height !== expected.height) throw new Error(`${path.basename(file)} is ${width}×${height}, expected ${expected.width}×${expected.height}`);
   if (magick) {
     const tmp = `${file}.rgba.png`;
     fs.writeFileSync(tmp, buffer);
@@ -286,7 +374,8 @@ function savePng(file, base64, magick) {
 
 async function main() {
   const requested = process.argv.slice(2);
-  const locales = requested.length > 0 ? requested : allLocales();
+  const locales = requested.length > 0 ? requested.filter((name) => name !== 'promo') : allLocales();
+  const promo = requested.length === 0 || requested.includes('promo');
   for (const locale of locales) {
     if (!fs.existsSync(path.join(LOCALES_DIR, locale, 'messages.json'))) throw new Error(`Unknown locale "${locale}"`);
     if (!HERO_COPY[locale]) throw new Error(`store/screenshots.json has no entry for "${locale}"`);
@@ -298,44 +387,35 @@ async function main() {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'snapnatic-store-'));
   const extensionDir = path.join(tmp, 'ext');
   prepareExtension(extensionDir);
-  assets.set('/assets/icon.svg', { type: 'image/svg+xml', body: fs.readFileSync(path.join(ROOT, 'icons/snapnatic.svg')) });
+  const icon = fs.readFileSync(path.join(ROOT, 'icons/snapnatic.svg'), 'utf8');
+  assets.set('/assets/icon.svg', { type: 'image/svg+xml', body: icon });
+  assets.set('/assets/mark.svg', { type: 'image/svg+xml', body: markSvg(icon) });
 
   const server = await startServer();
-  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  const context = { chromeBin, magick, tmp, extensionDir, baseUrl: `http://127.0.0.1:${server.address().port}` };
   log('Chrome:', chromeBin);
 
   try {
     // Chrome's UI language is fixed per process, so every locale gets its own browser.
     for (const locale of locales) {
-      await renderLocale(locale, { chromeBin, magick, tmp, extensionDir, baseUrl });
+      await renderLocale(locale, context);
     }
+    if (promo) await renderPromo(context);
   } finally {
     server.close();
     if (!process.env.KEEP_TMP) fs.rmSync(tmp, { recursive: true, force: true });
   }
-  log(`done: ${locales.length} locale(s) in ${path.relative(ROOT, OUT_DIR)}/`);
+  log(`done: ${locales.length} locale(s)${promo ? ' and the promo tiles' : ''} in ${path.relative(ROOT, OUT_DIR)}/`);
 }
 
-async function renderLocale(locale, { chromeBin, magick, tmp, extensionDir, baseUrl }) {
-  const lang = locale.replace('_', '-');
-  const outDir = path.join(OUT_DIR, locale);
-  const profileDir = path.join(tmp, `profile-${locale}`);
-  const downloadDir = path.join(tmp, `downloads-${locale}`);
+// Runs `run` against a headless Chrome that has the extension loaded and speaks `locale`.
+async function withChrome(name, locale, { chromeBin, tmp, extensionDir }, run) {
+  const profileDir = path.join(tmp, `profile-${name}`);
+  const downloadDir = path.join(tmp, `downloads-${name}`);
   fs.mkdirSync(downloadDir, { recursive: true });
-  fs.mkdirSync(outDir, { recursive: true });
   const port = 20000 + Math.floor(Math.random() * 20000);
   const chrome = launchChrome(chromeBin, { extensionDir, profileDir, downloadDir, port, locale });
   let cdp = null;
-
-  const shot = (session) => cdp.send('Page.captureScreenshot', { format: 'png' }, session).then((r) => r.data);
-  const open = async (url) => {
-    const { targetId } = await cdp.send('Target.createTarget', { url });
-    const session = await cdp.attach(targetId);
-    await waitFor(() => cdp.evaluate(session, `location.href === ${JSON.stringify(url)} && document.readyState === "complete"`), { label: url });
-    return { targetId, session };
-  };
-  const fit = (session) => cdp.send('Emulation.setDeviceMetricsOverride', { width: WIDTH, height: HEIGHT, deviceScaleFactor: 1, mobile: false }, session);
-  const settled = (session) => cdp.evaluate(session, 'Promise.all([...document.images].map((i) => i.decode())).then(() => document.fonts.ready).then(() => true)');
 
   try {
     const version = await waitFor(() => fetchJson(`http://127.0.0.1:${port}/json/version`).catch(() => null), { label: 'DevTools endpoint' });
@@ -344,53 +424,103 @@ async function renderLocale(locale, { chromeBin, magick, tmp, extensionDir, base
       const { targetInfos } = await cdp.send('Target.getTargets');
       return targetInfos.find((t) => t.type === 'service_worker' && t.url.includes('background.js')) || null;
     }, { label: 'extension service worker' });
-    const extensionId = new URL(swTarget.url).host;
+
+    await run({
+      cdp,
+      downloadDir,
+      optionsUrl: `chrome-extension://${new URL(swTarget.url).host}/options/options.html`,
+      shot: (session) => cdp.send('Page.captureScreenshot', { format: 'png' }, session).then((r) => r.data),
+      open: async (url) => {
+        const { targetId } = await cdp.send('Target.createTarget', { url });
+        const session = await cdp.attach(targetId);
+        await waitFor(() => cdp.evaluate(session, `location.href === ${JSON.stringify(url)} && document.readyState === "complete"`), { label: url });
+        return { targetId, session };
+      },
+      fit: (session, { width, height }) => cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }, session),
+      settled: (session) => cdp.evaluate(session, 'Promise.all([...document.images].map((i) => i.decode())).then(() => document.fonts.ready).then(() => true)'),
+    });
+  } finally {
+    if (cdp) cdp.close();
+    chrome.kill('SIGKILL');
+  }
+}
+
+// Demo page: viewport shot for the browser mock, then a real Snapnatic capture,
+// started from an extension page. The demo page reads the same in every
+// language, so one capture serves all compositions.
+async function captureDemo({ cdp, downloadDir, open, settled, shot }, extensionSession, baseUrl) {
+  if (!assets.has('/assets/full.png')) {
+    const demoUrl = `${baseUrl}/demo`;
+    const demo = await open(demoUrl);
+    await settled(demo.session);
+    await sleep(400);
+    const viewport = await cdp.evaluate(demo.session, '({ w: innerWidth, h: innerHeight, page: document.documentElement.scrollHeight })');
+    log(`demo page: viewport ${viewport.w}×${viewport.h}, height ${viewport.page}`);
+    assets.set('/assets/viewport.png', { type: 'image/png', body: Buffer.from(await shot(demo.session), 'base64') });
+
+    const result = await cdp.evaluate(extensionSession, `chrome.runtime.sendMessage(${JSON.stringify({ e2e: true, url: demoUrl, settings: { format: 'png', saveMode: 'default', filenamePattern: '{slug}' } })})`);
+    if (!result || !result.ok || result.badge === '!') throw new Error(`capture failed: ${result && (result.error || result.title)}`);
+    const file = await findDownloadedFile(downloadDir, '.png');
+    const full = fs.readFileSync(file);
+    const size = pngSize(full);
+    log(`snapnatic capture: ${size.width}×${size.height} (${path.basename(file)})`);
+    assets.set('/assets/full.png', { type: 'image/png', body: full });
+    await cdp.send('Target.closeTarget', { targetId: demo.targetId });
+  }
+  const { width, height } = pngSize(assets.get('/assets/full.png').body);
+  return { fullWidth: width, fullHeight: height };
+}
+
+async function renderLocale(locale, context) {
+  const lang = locale.replace('_', '-');
+  const outDir = path.join(OUT_DIR, locale);
+  fs.mkdirSync(outDir, { recursive: true });
+
+  await withChrome(locale, locale, context, async (browser) => {
+    const { cdp, open, fit, settled, shot } = browser;
 
     // 2 · Settings page, as is. It also proves that Chrome really runs in this language.
-    const options = await open(`chrome-extension://${extensionId}/options/options.html`);
-    await fit(options.session);
+    const options = await open(browser.optionsUrl);
+    await fit(options.session, SCREENSHOT);
     await settled(options.session);
     const shown = await cdp.evaluate(options.session, 'document.documentElement.lang');
     if (shown !== lang) throw new Error(`Chrome shows the extension in "${shown}", not "${lang}". Its UI language could not be switched.`);
     await sleep(400);
-    savePng(path.join(outDir, 'screenshot-2-settings.png'), await shot(options.session), magick);
+    savePng(path.join(outDir, 'screenshot-2-settings.png'), await shot(options.session), context.magick, SCREENSHOT);
 
-    // 1 · Demo page: viewport shot for the browser mock, then a real Snapnatic capture.
-    // The demo page reads the same in every language, so one capture serves them all.
-    if (!assets.has('/assets/full.png')) {
-      const demoUrl = `${baseUrl}/demo`;
-      const demo = await open(demoUrl);
-      await settled(demo.session);
-      await sleep(400);
-      const viewport = await cdp.evaluate(demo.session, '({ w: innerWidth, h: innerHeight, page: document.documentElement.scrollHeight })');
-      log(`demo page: viewport ${viewport.w}×${viewport.h}, height ${viewport.page}`);
-      assets.set('/assets/viewport.png', { type: 'image/png', body: Buffer.from(await shot(demo.session), 'base64') });
-
-      const result = await cdp.evaluate(options.session, `chrome.runtime.sendMessage(${JSON.stringify({ e2e: true, url: demoUrl, settings: { format: 'png', saveMode: 'default', filenamePattern: '{slug}' } })})`);
-      if (!result || !result.ok || result.badge === '!') throw new Error(`capture failed: ${result && (result.error || result.title)}`);
-      const file = await findDownloadedFile(downloadDir, '.png');
-      const full = fs.readFileSync(file);
-      const size = pngSize(full);
-      log(`snapnatic capture: ${size.width}×${size.height} (${path.basename(file)})`);
-      assets.set('/assets/full.png', { type: 'image/png', body: full });
-      await cdp.send('Target.closeTarget', { targetId: demo.targetId });
-    }
-
-    const size = pngSize(assets.get('/assets/full.png').body);
-    heroPage = heroHtml({ fullWidth: size.width, fullHeight: size.height, locale });
-    const hero = await open(`${baseUrl}/hero`);
-    await fit(hero.session);
+    // 1 · Hero, around the captured demo page.
+    const capture = await captureDemo(browser, options.session, context.baseUrl);
+    pages.set('/hero', heroHtml({ ...capture, locale }));
+    const hero = await open(`${context.baseUrl}/hero`);
+    await fit(hero.session, SCREENSHOT);
     await settled(hero.session);
     const layout = await cdp.evaluate(hero.session, FIT_COPY);
     if (!layout.headlineFits) throw new Error(`${locale}: the headline does not fit even at ${layout.headline}px`);
     if (layout.bottom > COPY_BOTTOM_LIMIT) throw new Error(`${locale}: the hero text ends at ${layout.bottom}px, below ${COPY_BOTTOM_LIMIT}px`);
     await sleep(300);
-    savePng(path.join(outDir, 'screenshot-1-hero.png'), await shot(hero.session), magick);
+    savePng(path.join(outDir, 'screenshot-1-hero.png'), await shot(hero.session), context.magick, SCREENSHOT);
     log(`${locale}: headline ${layout.headline}px, paragraph ${layout.paragraph}px, text ${layout.top}–${layout.bottom}px`);
-  } finally {
-    if (cdp) cdp.close();
-    chrome.kill('SIGKILL');
-  }
+  });
+}
+
+async function renderPromo(context) {
+  const outDir = path.join(OUT_DIR, 'promo');
+  fs.mkdirSync(outDir, { recursive: true });
+
+  await withChrome('promo', 'en', context, async (browser) => {
+    const { cdp, open, fit, settled, shot } = browser;
+    const options = await open(browser.optionsUrl);
+    const capture = await captureDemo(browser, options.session, context.baseUrl);
+    for (const { name, size, html, fits } of PROMO_TILES) {
+      pages.set(`/promo-${name}`, html(capture));
+      const tile = await open(`${context.baseUrl}/promo-${name}`);
+      await fit(tile.session, size);
+      await settled(tile.session);
+      if (!await cdp.evaluate(tile.session, fits)) throw new Error(`${name} promo tile: the text from store/promo.json does not fit`);
+      await sleep(300);
+      savePng(path.join(outDir, `${name}-${size.width}x${size.height}.png`), await shot(tile.session), context.magick, size);
+    }
+  });
 }
 
 main().catch((err) => {
