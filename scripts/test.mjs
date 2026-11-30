@@ -228,6 +228,28 @@ test('every locale has its Chrome Web Store description and screenshot copy', ()
   }
 });
 
+test('no text holds invisible characters beyond the ones its script needs', () => {
+  // Nothing hidden in the texts: no no-break or other special space, no zero-width space,
+  // no byte order mark. The Web Store turns no-break spaces into plain ones anyway, so a
+  // description with them would no longer match its listing. Zero-width (non-)joiners
+  // stay: they are part of the spelling in Persian and Indic scripts. So do direction
+  // marks, which keep Latin snippets in place in right-to-left text.
+  const allowed = new Set([' ', '\n', '‌', '‍', '‎', '‏']);
+  const unexpected = (text) => [...new Set(text.match(/[\p{Z}\p{Cc}\p{Cf}]/gu) || [])]
+    .filter((char) => !allowed.has(char))
+    .map((char) => `U+${char.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`);
+  const read = (...file) => fs.readFileSync(path.join(ROOT, ...file), 'utf8');
+  for (const locale of locales) {
+    assert.deepEqual(unexpected(read('store', 'descriptions', `${locale}.txt`)), [], `${locale}: store description`);
+    for (const [key, { message }] of Object.entries(readMessages(locale))) {
+      assert.deepEqual(unexpected(message), [], `${locale}.${key}`);
+    }
+  }
+  for (const file of ['screenshots.json', 'promo.json']) {
+    assert.deepEqual(unexpected(read('store', file)), [], `store/${file}`);
+  }
+});
+
 test('every message key used by the extension exists, and every message is used', () => {
   const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
   const used = new Set();

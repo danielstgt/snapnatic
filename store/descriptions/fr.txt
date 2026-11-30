@@ -4,8 +4,8 @@ CE QUE VOUS OBTENEZ
 • Toute la page dans une seule image, du haut jusqu’en bas, à la pleine résolution de votre écran
 • PNG (sans perte, par défaut) ou JPG avec qualité réglable
 • Enregistrement dans le dossier de téléchargement de Chrome, dans un sous-dossier de celui-ci, ou à l’emplacement de votre choix à chaque capture
-• Noms de fichiers à partir d’un modèle : {slug}, {host}, {path}, {title}, {date}, {time}, {timestamp}
-• Noms de fichiers sûrs sur tous les systèmes d’exploitation : slugs en minuscules ASCII, lettres accentuées converties, aucun caractère spécial
+• Noms de fichiers à partir d’un modèle : {slug}, {host}, {path}, {title}, {date}, {time}, {timestamp}
+• Noms de fichiers sûrs sur tous les systèmes d’exploitation : slugs en minuscules ASCII, lettres accentuées converties, aucun caractère spécial
 • En-têtes fixes, bandeaux de cookies, arrière-plans fixes, images à chargement différé et barres de défilement sont gérés pour vous
 • Raccourci clavier Alt+Shift+S (modifiable)
 
@@ -13,7 +13,7 @@ CONFIDENTIALITÉ AVANT TOUT
 Snapnatic ne se connecte jamais à Internet. Aucun pistage, aucune statistique d’utilisation, aucun compte, aucune mise en ligne, aucun code distant. Sa politique de sécurité du contenu interdit purement et simplement les requêtes réseau (connect-src 'none'). Seuls vos paramètres sont enregistrés.
 
 ZÉRO DÉPENDANCE
-Aucun paquet npm, aucune étape de compilation, aucun bundler, aucun framework, aucune police ni aucun script externes. Le code du dépôt open source est exactement celui qui s’exécute dans votre navigateur : les attaques de la chaîne d’approvisionnement sont tout simplement impossibles.
+Aucun paquet npm, aucune étape de compilation, aucun bundler, aucun framework, aucune police ni aucun script externes. Le code du dépôt open source est exactement celui qui s’exécute dans votre navigateur : les attaques de la chaîne d’approvisionnement sont tout simplement impossibles.
 
 OPEN SOURCE
 Sous licence MIT. Lisez-le, auditez-le, forkez-le.

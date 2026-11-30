@@ -45,7 +45,7 @@
     "message": "Ouvre la boîte de dialogue d’enregistrement du système à chaque capture, pour enregistrer où vous voulez."
   },
   "locHint": {
-    "message": "Chrome n’autorise les extensions à écrire que dans son dossier de téléchargement. Choisissez « Toujours demander » pour enregistrer ailleurs."
+    "message": "Chrome n’autorise les extensions à écrire que dans son dossier de téléchargement. Choisissez « Toujours demander » pour enregistrer ailleurs."
   },
   "secFormat": {
     "message": "Format d’image"
@@ -81,7 +81,7 @@
     "message": "Réinitialiser"
   },
   "fnHint": {
-    "message": "Tout devient un slug sûr : minuscules, ASCII uniquement, aucun caractère spécial. Les lettres accentuées sont converties (ä → ae)."
+    "message": "Tout devient un slug sûr : minuscules, ASCII uniquement, aucun caractère spécial. Les lettres accentuées sont converties (ä → ae)."
   },
   "phSlug": {
     "message": "hôte + chemin"
@@ -108,7 +108,7 @@
     "message": "Raccourci clavier"
   },
   "scCurrent": {
-    "message": "Raccourci actuel :"
+    "message": "Raccourci actuel :"
   },
   "scNone": {
     "message": "non défini"
@@ -138,7 +138,7 @@
     "message": "Tout réinitialiser"
   },
   "toastSaved": {
-    "message": "Enregistré : $FILE$",
+    "message": "Enregistré : $FILE$",
     "placeholders": {
       "FILE": {
         "content": "$1"
@@ -146,7 +146,7 @@
     }
   },
   "toastSavedParts": {
-    "message": "$COUNT$ parties enregistrées : $FILE$",
+    "message": "$COUNT$ parties enregistrées : $FILE$",
     "placeholders": {
       "COUNT": {
         "content": "$1"
@@ -163,7 +163,7 @@
     "message": "Une capture est déjà en cours dans cet onglet."
   },
   "errGeneric": {
-    "message": "Snapnatic n’a pas pu capturer cette page : $MSG$",
+    "message": "Snapnatic n’a pas pu capturer cette page : $MSG$",
     "placeholders": {
       "MSG": {
         "content": "$1"
@@ -180,6 +180,6 @@
     "message": "traqueur"
   },
   "confirmReset": {
-    "message": "Rétablir tous les paramètres par défaut de Snapnatic ?"
+    "message": "Rétablir tous les paramètres par défaut de Snapnatic ?"
   }
 }

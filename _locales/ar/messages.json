@@ -81,7 +81,7 @@
     "message": "إعادة ضبط"
   },
   "fnHint": {
-    "message": "يتحوّل كل شيء إلى نص آمن (slug): أحرف لاتينية صغيرة، ASCII فقط، بلا رموز خاصة. تُستبدل الأحرف ذات العلامات بما يقابلها (ä → ae).",
+    "message": "يتحوّل كل شيء إلى نص آمن (slug): أحرف لاتينية صغيرة، ASCII فقط، بلا رموز خاصة. تُستبدل الأحرف ذات العلامات بما يقابلها (ä → ae).",
     "description": "The spaces around the arrow are no-break spaces (U+00A0), so the example cannot wrap and get reordered inside right-to-left text."
   },
   "phSlug": {

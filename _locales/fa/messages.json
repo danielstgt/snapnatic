@@ -81,7 +81,7 @@
     "message": "بازنشانی"
   },
   "fnHint": {
-    "message": "همه‌چیز به یک slug امن تبدیل می‌شود: حروف کوچک لاتین، فقط ASCII، بدون نویسه‌های خاص. حروف علامت‌دار مثل اوملات نویسه‌گردانی می‌شوند (ä → ae).",
+    "message": "همه‌چیز به یک slug امن تبدیل می‌شود: حروف کوچک لاتین، فقط ASCII، بدون نویسه‌های خاص. حروف علامت‌دار مثل اوملات نویسه‌گردانی می‌شوند (ä → ae).",
     "description": "The spaces around the arrow are no-break spaces (U+00A0), so the example cannot wrap and get reordered inside right-to-left text."
   },
   "phSlug": {
