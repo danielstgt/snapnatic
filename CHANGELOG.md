@@ -2,6 +2,10 @@
 
 All notable changes to Snapnatic are documented here.
 
+## 1.1.1 – 2026-11-30
+
+- Spanish for Latin America is now its own translation, so the Chrome Web Store listing there is in Spanish throughout instead of falling back to English text
+
 ## 1.1.0 – 2026-11-27
 
 - Translated into 30 languages: Amharic, Arabic, Bengali, Chinese (Simplified and Traditional), English, Filipino, French, German, Gujarati, Hindi, Indonesian, Italian, Japanese, Kannada, Korean, Malay, Malayalam, Marathi, Persian, Polish, Portuguese (Brazil and Portugal), Russian, Spanish, Swahili, Tamil, Telugu, Thai, Turkish, Ukrainian and Vietnamese
