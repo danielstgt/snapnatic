@@ -120,7 +120,7 @@ The default is <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>. Change it at `chrom
 
 Snapnatic follows the language of your browser. It is available in the 30 most widely spoken languages that Chrome supports:
 
-Amharic, Arabic, Bengali, Chinese (Simplified and Traditional), English, Filipino, French, German, Gujarati, Hindi, Indonesian, Italian, Japanese, Kannada, Korean, Malay, Malayalam, Marathi, Persian, Polish, Portuguese (Brazil and Portugal), Russian, Spanish, Swahili, Tamil, Telugu, Thai, Turkish, Ukrainian and Vietnamese.
+Amharic, Arabic, Bengali, Chinese (Simplified and Traditional), English, Filipino, French, German, Gujarati, Hindi, Indonesian, Italian, Japanese, Kannada, Korean, Malay, Malayalam, Marathi, Persian, Polish, Portuguese (Brazil and Portugal), Russian, Spanish (Spain and Latin America), Swahili, Tamil, Telugu, Thai, Turkish, Ukrainian and Vietnamese.
 
 Any other browser language falls back to English. File names are always plain ASCII, whatever the language.
 
@@ -146,7 +146,7 @@ snapnatic/
 ├── offscreen/             stitches frames on a canvas, creates the blob URL
 ├── options/               settings page (plain HTML/CSS/JS)
 ├── lib/                   shared pure helpers (file names, settings, locale)
-├── _locales/              en (source) and 31 translations, one messages.json each
+├── _locales/              en (source) and 32 translations, one messages.json each
 ├── icons/                 snapnatic.svg (source) and rendered PNGs
 ├── store/                 Chrome Web Store listing: description and screenshot copy per language, promo tile copy
 └── scripts/               icon rendering, tests, packaging

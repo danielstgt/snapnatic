@@ -29,6 +29,11 @@
     "sub": "Capturas de página completa en PNG o JPG, guardadas directamente en tus descargas. Sin ventanas emergentes, sin subidas, sin cuenta.",
     "or": "o haz clic en el icono"
   },
+  "es_419": {
+    "headline": ["Un clic.", "Toda la página."],
+    "sub": "Capturas de página completa en PNG o JPG, guardadas directamente en tus descargas. Sin ventanas emergentes, sin subidas, sin cuenta.",
+    "or": "o haz clic en el ícono"
+  },
   "fa": {
     "headline": ["یک کلیک.", "کل صفحه."],
     "sub": "اسکرین‌شات از کل صفحه با قالب PNG یا JPG، مستقیم در بارگیری‌های شما ذخیره می‌شود. بدون پنجره بازشو، بدون آپلود، بدون حساب کاربری.",
