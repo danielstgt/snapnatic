@@ -479,12 +479,15 @@ async function renderLocale(locale, context) {
   await withChrome(locale, locale, context, async (browser) => {
     const { cdp, open, fit, settled, shot } = browser;
 
-    // 2 · Settings page, as is. It also proves that Chrome really runs in this language.
+    // 2 · Settings page, as is except for the version badge: without it the screenshot
+    // stays valid across releases and need not be uploaded again for each one.
+    // The page also proves that Chrome really runs in this language.
     const options = await open(browser.optionsUrl);
     await fit(options.session, SCREENSHOT);
     await settled(options.session);
     const shown = await cdp.evaluate(options.session, 'document.documentElement.lang');
     if (shown !== lang) throw new Error(`Chrome shows the extension in "${shown}", not "${lang}". Its UI language could not be switched.`);
+    await cdp.evaluate(options.session, 'document.getElementById("version").hidden = true');
     await sleep(400);
     savePng(path.join(outDir, 'screenshot-2-settings.png'), await shot(options.session), context.magick, SCREENSHOT);
 
