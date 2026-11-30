@@ -2,6 +2,10 @@
 
 All notable changes to Snapnatic are documented here.
 
+## 1.1.2 – 2026-11-30
+
+- Plain spaces instead of no-break spaces in the French, Arabic and Persian texts
+
 ## 1.1.1 – 2026-11-30
 
 - Spanish for Latin America is now its own translation, so the Chrome Web Store listing there is in Spanish throughout instead of falling back to English text
