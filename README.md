@@ -1,30 +1,70 @@
 <p align="center">
-  <img src="icons/snapnatic.svg" alt="Snapnatic icon" width="220" height="220">
+  <img src="icons/snapnatic.svg" alt="" width="96" height="96">
 </p>
 
 <h1 align="center">Snapnatic</h1>
 
-<p align="center"><strong>One click. The whole page. Nothing else.</strong></p>
+<p align="center">
+  <strong>One click. The whole page. Nothing else.</strong><br>
+  Full-page screenshots for Chrome and Firefox.
+</p>
 
 <p align="center">
-  Full-page screenshots for Chrome and Firefox.<br>
-  Privacy first · Zero dependencies · Open source (MIT)
+  <a href="https://chromewebstore.google.com/detail/gbjoienmdbmgjlengdgiefleobipgbpn"><img src=".github/readme/chrome-web-store.png" alt="Snapnatic for Chrome: available in the Chrome Web Store" height="60"></a>
+  &nbsp;&nbsp;
+  <a href="https://addons.mozilla.org/firefox/addon/snapnatic-full-page-screenshot/"><img src=".github/readme/firefox-add-ons.svg" alt="Snapnatic for Firefox: get the add-on" height="60"></a>
+</p>
+
+<p align="center">
+  <a href="https://snapnatic.com"><img src=".github/readme/hero.webp" alt="Click the Snapnatic icon in the toolbar and the whole page is saved as one tall image. 0 network requests, 0 dependencies, 0 trackers." width="900"></a>
+</p>
+
+<p align="center">
+  <a href="https://snapnatic.com">snapnatic.com</a> · <a href="#privacy-first">Privacy first</a> · <a href="#zero-dependencies-supply-chain-attacks-are-impossible">Zero dependencies</a> · <a href="LICENSE">Open source (MIT)</a>
 </p>
 
 ---
 
 ## What it does
 
-Click the Snapnatic icon in your toolbar (or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>) and the **entire page**, from the very top to the very bottom, is saved as one image straight into your downloads folder. No popup, no editor, no account, no upload. Just the screenshot.
+Click the icon or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>. The **entire page**, from top to bottom, lands as one image in your downloads folder.
 
-- **Whole page, one image.** Snapnatic scrolls through the page, captures it frame by frame and stitches the frames together pixel-perfectly, at the full resolution of your display (Retina/HiDPI included).
-- **PNG or JPG.** PNG is lossless and the default. Switch to JPG with adjustable quality when file size matters more than perfection.
-- **Your folder.** Save into the browser's download folder, into a subfolder of it (`Downloads/Snapnatic/…`), or get asked where to save every single time.
-- **Your file names.** Names come from a pattern with placeholders, by default `{slug}_{timestamp}` → `example-com-blog-hello-world_2026-09-02_14-05-09.png`.
-- **Safe file names, always.** Everything is turned into a safe slug: lowercase, ASCII only, umlauts transliterated (`ä → ae`), no special characters, no Windows-reserved names, no path tricks.
-- **Handles the annoying bits.** Sticky headers, fixed cookie banners, fixed backgrounds, smooth-scroll pages, lazy-loaded images, scrollbars, apps that scroll inside a container instead of the window.
-- **Never fails on huge pages.** Pages taller than the browser's canvas limit are saved in numbered parts instead of erroring out.
-- **Speaks your language.** Translated into [30 languages](#languages), including right-to-left layouts for Arabic and Persian.
+- **Sharp.** Captured at the full resolution of your display and stitched pixel-perfectly.
+- **PNG or JPG.** Lossless by default, smaller files if you prefer.
+- **Your folder, your file names.** For example `example-com-blog-hello-world_2026-09-02_14-05-09.png`.
+- **Handles the annoying bits.** Sticky headers, cookie banners, lazy-loaded images, apps that scroll inside a container, extremely long pages.
+- **Private.** No account, no upload, no tracking. Your screenshots never leave your computer.
+- **Speaks your language.** Translated into [30 languages](#languages).
+
+## Install
+
+| Browser | |
+| ------- | - |
+| **Chrome**, Edge, Brave, Vivaldi, Opera | [Install from the Chrome Web Store](https://chromewebstore.google.com/detail/gbjoienmdbmgjlengdgiefleobipgbpn) |
+| **Firefox** 140 or newer, desktop | [Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/snapnatic-full-page-screenshot/) |
+
+<details>
+<summary>Install from source in Chrome and other Chromium browsers</summary>
+
+1. Download or clone this repository.
+2. Open `chrome://extensions`.
+3. Turn on **Developer mode** (top right).
+4. Click **Load unpacked** and select the `snapnatic` folder.
+5. Pin the icon to your toolbar.
+
+</details>
+
+<details>
+<summary>Install from source in Firefox</summary>
+
+1. Download or clone this repository.
+2. Run `node scripts/build-firefox.mjs`. It writes the extension to `dist/firefox/`.
+3. Open `about:debugging#/runtime/this-firefox`.
+4. Click **Load Temporary Add-on…** and select `dist/firefox/manifest.json`.
+
+Firefox removes temporary add-ons when it closes.
+
+</details>
 
 ## Privacy first
 
@@ -58,33 +98,6 @@ This is not just tidiness. Most browser-extension compromises of the past years 
 | `offscreen` | Chrome only: stitch the frames together on a canvas outside the page and hand the result to the downloads API. Firefox can do that without a permission. |
 
 Snapnatic requests **no host permissions**. It cannot see or touch any page until you click its icon on that page.
-
-## Install
-
-### Chrome and other Chromium browsers
-
-**Chrome Web Store:** [Install Snapnatic](https://chromewebstore.google.com/detail/gbjoienmdbmgjlengdgiefleobipgbpn)
-
-**Manual install (Chrome, Edge, Brave, Vivaldi, Opera):**
-
-1. Download or clone this repository.
-2. Open `chrome://extensions`.
-3. Turn on **Developer mode** (top right).
-4. Click **Load unpacked** and select the `snapnatic` folder.
-5. Pin the icon to your toolbar.
-
-### Firefox
-
-Snapnatic runs in Firefox 140 or newer on the desktop. It is not on addons.mozilla.org yet.
-
-**Manual install:**
-
-1. Download or clone this repository.
-2. Run `node scripts/build-firefox.mjs`. It writes the extension to `dist/firefox/`.
-3. Open `about:debugging#/runtime/this-firefox`.
-4. Click **Load Temporary Add-on…** and select `dist/firefox/manifest.json`.
-
-Firefox removes temporary add-ons when it closes.
 
 ## Usage
 
@@ -127,7 +140,7 @@ Default: `{slug}_{timestamp}`
 | `{time}`      | time                         | `14-05-09`                                               |
 | `{timestamp}` | date + time                  | `2026-09-02_14-05-09`                                    |
 
-Any other text in the pattern is kept as long as it is safe for a file name. Internationalised domain names are decoded first, so `müller.de` becomes `mueller-de`, not `xn--mller-kva-de`.
+Placeholders always become safe slugs: lowercase, ASCII only, umlauts transliterated (`ä → ae`), no special characters. Any other text in the pattern is kept as long as it is safe for a file name. Internationalised domain names are decoded first, so `müller.de` becomes `mueller-de`, not `xn--mller-kva-de`.
 
 ### Keyboard shortcut
 
@@ -174,6 +187,7 @@ snapnatic/
 ├── icons/                 snapnatic.svg (source) and rendered PNGs
 ├── store/chrome/          Chrome Web Store listing: description and screenshot copy per language, promo tile copy
 ├── store/firefox/         addons.mozilla.org listing: description per language
+├── .github/readme/        images of this README: official store badges, first store screenshot
 └── scripts/               Firefox build, tests, packaging, icon and screenshot rendering
 ```
 
