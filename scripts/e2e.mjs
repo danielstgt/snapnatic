@@ -624,8 +624,7 @@ async function main() {
     // --- Test 4: restricted page fails gracefully --------------------------
     await runTest('restricted page (chrome://) fails without throwing', async () => {
       const url = 'chrome://version/';
-      const { targetId } = await cdp.send('Target.createTarget', { url });
-      await sleep(500);
+      const { targetId } = await openPage(url);
       const result = await capture(url, undefined, { expectFailure: true });
       log(`  badge: ${JSON.stringify(result.badge)}, title: ${JSON.stringify(result.title)}`);
       assert(result.badge === '!', 'badge shows "!"');
