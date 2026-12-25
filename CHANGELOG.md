@@ -2,7 +2,7 @@
 
 All notable changes to Snapnatic are documented here.
 
-## Unreleased
+## 1.2.0 – 2026-12-25
 
 - Snapnatic now runs in Firefox, too (140 or newer, desktop)
 - The settings page and all messages speak of "the browser" instead of Chrome, in every language
