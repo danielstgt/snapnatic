@@ -1,18 +1,24 @@
 #!/usr/bin/env node
-// Snapnatic – Chrome Web Store screenshots and promo tiles.
+// Snapnatic – screenshots for both stores, and the promo tiles for Chrome's.
 // Loads the extension into headless Chrome, captures a demo page with Snapnatic
-// for real, and composes the store graphics from the result: two 1280×800
-// screenshots per language, and the two promo tiles (440×280 and 1400×560),
-// which the Web Store shows in one version for every language. Uses only
-// Node.js built-ins and a local Chrome; ImageMagick (optional) strips the alpha
-// channel the Web Store dislikes.
+// for real, and composes the store graphics from the result:
 //
-//   node scripts/store-screenshots.mjs            every locale in _locales/, and the promo tiles
-//   node scripts/store-screenshots.mjs de ja ar   only these locales
+// - Chrome Web Store: two 1280×800 screenshots per language, and the two promo tiles
+//   (440×280 and 1400×560), which it shows in one version for every language.
+// - addons.mozilla.org: the same two screenshots, in English only, because it takes one
+//   set for all languages, but at 2400×1500. They show no particular browser.
+//
+// Uses only Node.js built-ins and a local Chrome; ImageMagick (optional) strips the
+// alpha channel the Web Store dislikes.
+//
+//   node scripts/store-screenshots.mjs            everything
+//   node scripts/store-screenshots.mjs de ja ar   Chrome Web Store, only these locales
 //   node scripts/store-screenshots.mjs promo      only the promo tiles
+//   node scripts/store-screenshots.mjs firefox    only the set for addons.mozilla.org
 //
-// Writes dist/store/<locale>/screenshot-1-hero.png and screenshot-2-settings.png,
-// and dist/store/promo/small-440x280.png and marquee-1400x560.png.
+// Writes screenshot-1-hero.png and screenshot-2-settings.png to dist/store/chrome/<locale>/
+// and dist/store/firefox/, and small-440x280.png and marquee-1400x560.png to
+// dist/store/chrome/promo/.
 // The hero's copy lives in store/chrome/screenshots.json, the tiles' in store/chrome/promo.json;
 // the hero's three "0 …" pills and the whole settings page come from the
 // extension's own messages.
@@ -28,12 +34,20 @@ import { directionFor } from '../lib/locale.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = path.join(ROOT, 'dist', 'store');
+const CHROME_DIR = path.join(OUT_DIR, 'chrome');
+const FIREFOX_DIR = path.join(OUT_DIR, 'firefox');
 const LOCALES_DIR = path.join(ROOT, '_locales');
 const HERO_COPY = JSON.parse(fs.readFileSync(path.join(ROOT, 'store', 'chrome', 'screenshots.json'), 'utf8'));
 const PROMO_COPY = JSON.parse(fs.readFileSync(path.join(ROOT, 'store', 'chrome', 'promo.json'), 'utf8'));
 const WIDTH = 1280;
 const HEIGHT = 800;
 const SCREENSHOT = { width: WIDTH, height: HEIGHT };
+
+// The Chrome Web Store insists on 1280×800. addons.mozilla.org shows screenshots at that
+// size, too, but stores up to 2400×1800 and scales anything larger down. So 2400×1500 is
+// the sharpest it can get: https://github.com/mozilla/addons-server, ADDON_PREVIEW_SIZES.
+const FIREFOX_SCALE = 2400 / WIDTH;
+const FIREFOX_LOCALE = 'en';
 const COPY_BOTTOM_LIMIT = HEIGHT - 48;   // the hero's text column must end above this line
 const MIN_COPY_TOP = 56;                 // …and may move up to the top edge of the captured page
 const MIN_HEADLINE_PX = 30;
@@ -374,8 +388,9 @@ function savePng(file, base64, magick, expected) {
 
 async function main() {
   const requested = process.argv.slice(2);
-  const locales = requested.length > 0 ? requested.filter((name) => name !== 'promo') : allLocales();
+  const locales = requested.length > 0 ? requested.filter((name) => name !== 'promo' && name !== 'firefox') : allLocales();
   const promo = requested.length === 0 || requested.includes('promo');
+  const firefox = requested.length === 0 || requested.includes('firefox');
   for (const locale of locales) {
     if (!fs.existsSync(path.join(LOCALES_DIR, locale, 'messages.json'))) throw new Error(`Unknown locale "${locale}"`);
     if (!HERO_COPY[locale]) throw new Error(`store/chrome/screenshots.json has no entry for "${locale}"`);
@@ -398,14 +413,16 @@ async function main() {
   try {
     // Chrome's UI language is fixed per process, so every locale gets its own browser.
     for (const locale of locales) {
-      await renderLocale(locale, context);
+      await renderScreenshots(locale, context, { outDir: path.join(CHROME_DIR, locale) });
     }
     if (promo) await renderPromo(context);
+    if (firefox) await renderScreenshots(FIREFOX_LOCALE, context, { outDir: FIREFOX_DIR, scale: FIREFOX_SCALE });
   } finally {
     server.close();
     if (!process.env.KEEP_TMP) fs.rmSync(tmp, { recursive: true, force: true });
   }
-  log(`done: ${locales.length} locale(s)${promo ? ' and the promo tiles' : ''} in ${path.relative(ROOT, OUT_DIR)}/`);
+  const done = [locales.length > 0 && `${locales.length} locale(s) for Chrome`, promo && 'the promo tiles', firefox && 'the Firefox set'].filter(Boolean);
+  log(`done: ${done.join(', ')} in ${path.relative(ROOT, OUT_DIR)}/`);
 }
 
 // Runs `run` against a headless Chrome that has the extension loaded and speaks `locale`.
@@ -436,7 +453,7 @@ async function withChrome(name, locale, { chromeBin, tmp, extensionDir }, run) {
         await waitFor(() => cdp.evaluate(session, `location.href === ${JSON.stringify(url)} && document.readyState === "complete"`), { label: url });
         return { targetId, session };
       },
-      fit: (session, { width, height }) => cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }, session),
+      fit: (session, { width, height }, scale = 1) => cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: scale, mobile: false }, session),
       settled: (session) => cdp.evaluate(session, 'Promise.all([...document.images].map((i) => i.decode())).then(() => document.fonts.ready).then(() => true)'),
     });
   } finally {
@@ -471,9 +488,10 @@ async function captureDemo({ cdp, downloadDir, open, settled, shot }, extensionS
   return { fullWidth: width, fullHeight: height };
 }
 
-async function renderLocale(locale, context) {
+// The two screenshots in one language. `scale` adds resolution, not content.
+async function renderScreenshots(locale, context, { outDir, scale = 1 }) {
   const lang = locale.replace('_', '-');
-  const outDir = path.join(OUT_DIR, locale);
+  const size = { width: Math.round(WIDTH * scale), height: Math.round(HEIGHT * scale) };
   fs.mkdirSync(outDir, { recursive: true });
 
   await withChrome(locale, locale, context, async (browser) => {
@@ -483,31 +501,31 @@ async function renderLocale(locale, context) {
     // stays valid across releases and need not be uploaded again for each one.
     // The page also proves that Chrome really runs in this language.
     const options = await open(browser.optionsUrl);
-    await fit(options.session, SCREENSHOT);
+    await fit(options.session, SCREENSHOT, scale);
     await settled(options.session);
     const shown = await cdp.evaluate(options.session, 'document.documentElement.lang');
     if (shown !== lang) throw new Error(`Chrome shows the extension in "${shown}", not "${lang}". Its UI language could not be switched.`);
     await cdp.evaluate(options.session, 'document.getElementById("version").hidden = true');
     await sleep(400);
-    savePng(path.join(outDir, 'screenshot-2-settings.png'), await shot(options.session), context.magick, SCREENSHOT);
+    savePng(path.join(outDir, 'screenshot-2-settings.png'), await shot(options.session), context.magick, size);
 
     // 1 · Hero, around the captured demo page.
     const capture = await captureDemo(browser, options.session, context.baseUrl);
     pages.set('/hero', heroHtml({ ...capture, locale }));
     const hero = await open(`${context.baseUrl}/hero`);
-    await fit(hero.session, SCREENSHOT);
+    await fit(hero.session, SCREENSHOT, scale);
     await settled(hero.session);
     const layout = await cdp.evaluate(hero.session, FIT_COPY);
     if (!layout.headlineFits) throw new Error(`${locale}: the headline does not fit even at ${layout.headline}px`);
     if (layout.bottom > COPY_BOTTOM_LIMIT) throw new Error(`${locale}: the hero text ends at ${layout.bottom}px, below ${COPY_BOTTOM_LIMIT}px`);
     await sleep(300);
-    savePng(path.join(outDir, 'screenshot-1-hero.png'), await shot(hero.session), context.magick, SCREENSHOT);
+    savePng(path.join(outDir, 'screenshot-1-hero.png'), await shot(hero.session), context.magick, size);
     log(`${locale}: headline ${layout.headline}px, paragraph ${layout.paragraph}px, text ${layout.top}–${layout.bottom}px`);
   });
 }
 
 async function renderPromo(context) {
-  const outDir = path.join(OUT_DIR, 'promo');
+  const outDir = path.join(CHROME_DIR, 'promo');
   fs.mkdirSync(outDir, { recursive: true });
 
   await withChrome('promo', 'en', context, async (browser) => {

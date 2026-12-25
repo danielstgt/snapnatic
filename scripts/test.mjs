@@ -13,6 +13,7 @@ import { normalizeSettings, DEFAULTS } from '../lib/settings.js';
 import { directionFor, isolateLtr } from '../lib/locale.js';
 import { captureScale } from '../lib/stitcher.js';
 import { firefoxManifest } from './build-firefox.mjs';
+import { AMO_LANGUAGES, chromeItems, firefoxItems } from './store-descriptions.mjs';
 
 const fixedDate = new Date(2026, 8, 2, 14, 5, 9);
 
@@ -147,12 +148,7 @@ const STORE_LOCALES = new Set([
   'ml', 'mr', 'ms', 'nl', 'no', 'pl', 'pt_BR', 'pt_PT', 'ro', 'ru', 'sk', 'sl', 'sr', 'sv', 'sw', 'ta',
   'te', 'th', 'tr', 'uk', 'vi', 'zh_CN', 'zh_TW',
 ]);
-// Locales addons.mozilla.org can show a listing in. Firefox itself uses every locale.
-// es_419 stands for its three American variants: es-AR, es-CL and es-MX.
-// https://github.com/mozilla/addons-server/blob/master/src/olympia/core/languages.py (PROD_LANGUAGES)
-const AMO_LOCALES = [
-  'de', 'en', 'es', 'es_419', 'fa', 'fr', 'it', 'ja', 'ko', 'pl', 'pt_BR', 'pt_PT', 'ru', 'tr', 'uk', 'vi', 'zh_CN', 'zh_TW',
-];
+const AMO_LOCALES = Object.keys(AMO_LANGUAGES);
 const MAX_NAME_LENGTH = 45;         // manifest "name": 75 in the Chrome Web Store, 45 on addons.mozilla.org
 const MAX_DESCRIPTION_LENGTH = 132; // manifest "description"
 
@@ -263,6 +259,17 @@ test('the Firefox listing has a description in every locale addons.mozilla.org s
       assert.match(text, own, `store/${store}/descriptions/${file}`);
       assert.doesNotMatch(text, other, `store/${store}/descriptions/${file}`);
     }
+  }
+});
+
+test('the copy-and-paste pages hold every text the stores ask for', () => {
+  assert.deepEqual(chromeItems().map((item) => item.code).sort(), locales);
+  const items = firefoxItems();
+  assert.equal(new Set(items.map((item) => item.language)).size, AMO_LOCALES.length + 2);   // es_419 serves three
+  for (const { language, fields } of items) {
+    const manual = ['es-AR', 'es-CL', 'es-MX'].includes(language) ? ['name', 'summary'] : [];
+    assert.deepEqual(fields.map((field) => field.id), [...manual, 'description', 'caption-1', 'caption-2'], language);
+    for (const { id, text } of fields) assert.ok(text && !/chrome/i.test(text), `${language}.${id}`);
   }
 });
 

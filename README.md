@@ -186,9 +186,11 @@ snapnatic/
 | Build the Firefox extension into `dist/firefox/` | `node scripts/build-firefox.mjs` |
 | Re-render icons from the SVG | `scripts/build-icons.sh` |
 | Build the zips for both stores | `scripts/package.sh` |
-| Render the store screenshots (1280 × 800) for every language into `dist/store/<locale>/`, and the promo tiles | `node scripts/store-screenshots.mjs` |
-| Same, for some languages only | `node scripts/store-screenshots.mjs de ja ar` |
-| Render only the promo tiles (440 × 280 and 1400 × 560) into `dist/store/promo/` | `node scripts/store-screenshots.mjs promo` |
+| Render all store graphics: Chrome Web Store screenshots (1280 × 800) for every language into `dist/store/chrome/<locale>/`, the promo tiles, and the Firefox set | `node scripts/store-screenshots.mjs` |
+| Render only the Chrome screenshots, for some languages | `node scripts/store-screenshots.mjs de ja ar` |
+| Render only the promo tiles (440 × 280 and 1400 × 560) into `dist/store/chrome/promo/` | `node scripts/store-screenshots.mjs promo` |
+| Render only the screenshots for addons.mozilla.org (2400 × 1500) into `dist/store/firefox/` | `node scripts/store-screenshots.mjs firefox` |
+| Build a page per store to copy all listing texts from, into `dist/store/chrome/descriptions.html` and `dist/store/firefox/descriptions.html` | `node scripts/store-descriptions.mjs` |
 
 The scripts need only Node.js (22+) and a local browser. Nothing is downloaded.
 
@@ -202,7 +204,7 @@ The Firefox test uses the regular Firefox with a throwaway profile, so your own 
 
 The store listings are translated too, but not part of the extension package. For the Chrome Web Store, `store/chrome/descriptions/<locale>.txt` holds the long description and `store/chrome/screenshots.json` the copy of the first screenshot; both are pasted or uploaded per language in the dashboard.
 
-addons.mozilla.org supports fewer languages, so `store/firefox/descriptions/` has 18 files. `es_419.txt` serves its Spanish variants for Argentina, Chile and Mexico. Screenshots exist only once there, for all languages: the English ones from `dist/store/en/` fit, since they show no particular browser.
+addons.mozilla.org supports fewer languages, so `store/firefox/descriptions/` has 18 files. `es_419.txt` serves its Spanish variants for Argentina, Chile and Mexico. It takes one set of screenshots for all languages, so those in `dist/store/firefox/` are in English. They are larger than Chrome's because addons.mozilla.org keeps up to 2400 pixels of width, which makes them sharp on HiDPI displays.
 
 The two promo tiles are the exception: the Web Store shows the same pair in every language, so they are in English and carry little text. Their copy lives in `store/chrome/promo.json`.
 
