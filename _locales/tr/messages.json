@@ -24,10 +24,10 @@
     "message": "Kaydetme konumu"
   },
   "locDefaultTitle": {
-    "message": "Chrome indirme klasörü"
+    "message": "Tarayıcının indirme klasörü"
   },
   "locDefaultDesc": {
-    "message": "Ekran görüntüleri, Chrome’un indirilenleri kaydettiği yere kaydedilir."
+    "message": "Ekran görüntüleri, tarayıcının indirilenleri kaydettiği yere kaydedilir."
   },
   "locFolderTitle": {
     "message": "İndirilenler içinde alt klasör"
@@ -45,7 +45,7 @@
     "message": "Her çekimde sistemin kaydetme iletişim kutusunu açar; böylece istediğiniz konumu seçebilirsiniz."
   },
   "locHint": {
-    "message": "Chrome, uzantıların yalnızca kendi indirme klasörüne yazmasına izin verir. Başka bir yere kaydetmek için “Her seferinde sor” seçeneğini belirleyin."
+    "message": "Tarayıcı, uzantıların yalnızca kendi indirme klasörüne yazmasına izin verir. Başka bir yere kaydetmek için “Her seferinde sor” seçeneğini belirleyin."
   },
   "secFormat": {
     "message": "Görüntü biçimi"
@@ -114,10 +114,10 @@
     "message": "ayarlanmadı"
   },
   "scChange": {
-    "message": "Chrome’da değiştir"
+    "message": "Tarayıcıda değiştir"
   },
   "scHint": {
-    "message": "Chrome, uzantı kısayollarını kendi ayarlar sayfasında yönetir."
+    "message": "Tarayıcı, uzantı kısayollarını kendi ayarlar sayfasında yönetir."
   },
   "secPrivacy": {
     "message": "Önce gizlilik"
@@ -157,7 +157,7 @@
     }
   },
   "errRestricted": {
-    "message": "Chrome bu sayfanın ekran görüntüsünün alınmasına izin vermiyor."
+    "message": "Tarayıcı bu sayfanın ekran görüntüsünün alınmasına izin vermiyor."
   },
   "errBusy": {
     "message": "Bu sekmede zaten bir ekran görüntüsü alınıyor."

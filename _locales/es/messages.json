@@ -24,10 +24,10 @@
     "message": "Ubicación de guardado"
   },
   "locDefaultTitle": {
-    "message": "Carpeta de descargas de Chrome"
+    "message": "Carpeta de descargas del navegador"
   },
   "locDefaultDesc": {
-    "message": "Las capturas van a la carpeta donde Chrome guarda tus descargas."
+    "message": "Las capturas van a la carpeta donde el navegador guarda tus descargas."
   },
   "locFolderTitle": {
     "message": "Subcarpeta dentro de Descargas"
@@ -45,7 +45,7 @@
     "message": "Abre el cuadro de diálogo de guardado del sistema en cada captura, para que elijas cualquier ubicación."
   },
   "locHint": {
-    "message": "Chrome solo permite que las extensiones guarden archivos en su carpeta de descargas. Elige “Preguntar siempre” para guardar en cualquier otro lugar."
+    "message": "El navegador solo permite que las extensiones guarden archivos en su carpeta de descargas. Elige “Preguntar siempre” para guardar en cualquier otro lugar."
   },
   "secFormat": {
     "message": "Formato de imagen"
@@ -114,10 +114,10 @@
     "message": "sin asignar"
   },
   "scChange": {
-    "message": "Cambiar en Chrome"
+    "message": "Cambiar en el navegador"
   },
   "scHint": {
-    "message": "Chrome gestiona las combinaciones de teclas de las extensiones en su propia página de configuración."
+    "message": "El navegador gestiona las combinaciones de teclas de las extensiones en su propia página de configuración."
   },
   "secPrivacy": {
     "message": "Privacidad ante todo"
@@ -157,7 +157,7 @@
     }
   },
   "errRestricted": {
-    "message": "Chrome no permite hacer capturas de pantalla de esta página."
+    "message": "El navegador no permite hacer capturas de pantalla de esta página."
   },
   "errBusy": {
     "message": "Ya hay una captura en curso en esta pestaña."

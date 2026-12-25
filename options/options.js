@@ -40,7 +40,7 @@ let saveTimer = null;
 
 function applyI18n() {
   // langTag names the locale whose messages are actually shown. The browser's UI
-  // language would be wrong whenever Chrome falls back to English.
+  // language would be wrong whenever the extension falls back to English.
   const lang = t('langTag');
   document.documentElement.lang = lang;
   document.documentElement.dir = directionFor(lang);
@@ -192,7 +192,9 @@ function bindEvents() {
   });
 
   els.changeShortcut.addEventListener('click', () => {
-    void chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
+    // Firefox has an API for this page, Chrome has a URL.
+    if (chrome.commands.openShortcutSettings) void chrome.commands.openShortcutSettings();
+    else void chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
   });
 
   els.resetAll.addEventListener('click', async () => {

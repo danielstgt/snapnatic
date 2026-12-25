@@ -24,10 +24,10 @@
     "message": "Lokasyon ng pag-save"
   },
   "locDefaultTitle": {
-    "message": "Download folder ng Chrome"
+    "message": "Download folder ng browser"
   },
   "locDefaultDesc": {
-    "message": "Mapupunta ang mga screenshot kung saan sine-save ng Chrome ang mga download mo."
+    "message": "Mapupunta ang mga screenshot kung saan sine-save ng browser ang mga download mo."
   },
   "locFolderTitle": {
     "message": "Subfolder sa loob ng Mga Download"
@@ -45,7 +45,7 @@
     "message": "Binubuksan ang save dialog ng system sa bawat capture, para makapili ka ng kahit anong lokasyon."
   },
   "locHint": {
-    "message": "Sa loob lang ng download folder nito pinapayagan ng Chrome na mag-save ang mga extension. Piliin ang “Itanong sa bawat pagkakataon” para makapag-save sa ibang lugar."
+    "message": "Sa loob lang ng download folder nito pinapayagan ng browser na mag-save ang mga extension. Piliin ang “Itanong sa bawat pagkakataon” para makapag-save sa ibang lugar."
   },
   "secFormat": {
     "message": "Format ng larawan"
@@ -114,10 +114,10 @@
     "message": "hindi nakatakda"
   },
   "scChange": {
-    "message": "Baguhin sa Chrome"
+    "message": "Baguhin sa browser"
   },
   "scHint": {
-    "message": "Pinapamahalaan ng Chrome ang mga shortcut ng extension sa sarili nitong page ng mga setting."
+    "message": "Pinapamahalaan ng browser ang mga shortcut ng extension sa sarili nitong page ng mga setting."
   },
   "secPrivacy": {
     "message": "Privacy muna"
@@ -157,7 +157,7 @@
     }
   },
   "errRestricted": {
-    "message": "Hindi pinapayagan ng Chrome ang pag-screenshot sa page na ito."
+    "message": "Hindi pinapayagan ng browser ang pag-screenshot sa page na ito."
   },
   "errBusy": {
     "message": "May tumatakbo nang capture sa tab na ito."

@@ -24,10 +24,10 @@
     "message": "Emplacement d’enregistrement"
   },
   "locDefaultTitle": {
-    "message": "Dossier de téléchargement de Chrome"
+    "message": "Dossier de téléchargement du navigateur"
   },
   "locDefaultDesc": {
-    "message": "Les captures arrivent là où Chrome enregistre vos téléchargements."
+    "message": "Les captures arrivent là où le navigateur enregistre vos téléchargements."
   },
   "locFolderTitle": {
     "message": "Sous-dossier dans Téléchargements"
@@ -45,7 +45,7 @@
     "message": "Ouvre la boîte de dialogue d’enregistrement du système à chaque capture, pour enregistrer où vous voulez."
   },
   "locHint": {
-    "message": "Chrome n’autorise les extensions à écrire que dans son dossier de téléchargement. Choisissez « Toujours demander » pour enregistrer ailleurs."
+    "message": "Le navigateur n’autorise les extensions à écrire que dans son dossier de téléchargement. Choisissez « Toujours demander » pour enregistrer ailleurs."
   },
   "secFormat": {
     "message": "Format d’image"
@@ -114,10 +114,10 @@
     "message": "non défini"
   },
   "scChange": {
-    "message": "Modifier dans Chrome"
+    "message": "Modifier dans le navigateur"
   },
   "scHint": {
-    "message": "Chrome gère les raccourcis des extensions sur sa propre page de paramètres."
+    "message": "Le navigateur gère les raccourcis des extensions sur sa propre page de paramètres."
   },
   "secPrivacy": {
     "message": "Confidentialité avant tout"
@@ -157,7 +157,7 @@
     }
   },
   "errRestricted": {
-    "message": "Chrome n’autorise pas les captures d’écran de cette page."
+    "message": "Le navigateur n’autorise pas les captures d’écran de cette page."
   },
   "errBusy": {
     "message": "Une capture est déjà en cours dans cet onglet."

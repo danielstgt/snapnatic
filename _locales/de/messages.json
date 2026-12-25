@@ -24,10 +24,10 @@
     "message": "Speicherort"
   },
   "locDefaultTitle": {
-    "message": "Chrome-Downloadordner"
+    "message": "Downloadordner des Browsers"
   },
   "locDefaultDesc": {
-    "message": "Screenshots landen dort, wo Chrome deine Downloads speichert."
+    "message": "Screenshots landen dort, wo der Browser deine Downloads speichert."
   },
   "locFolderTitle": {
     "message": "Unterordner im Downloadordner"
@@ -45,7 +45,7 @@
     "message": "Öffnet bei jeder Aufnahme den Speichern-Dialog des Systems, damit du einen beliebigen Ort wählen kannst."
   },
   "locHint": {
-    "message": "Chrome lässt Erweiterungen nur in seinen Downloadordner schreiben. Wähle „Jedes Mal fragen“, um woanders zu speichern."
+    "message": "Der Browser lässt Erweiterungen nur in seinen Downloadordner schreiben. Wähle „Jedes Mal fragen“, um woanders zu speichern."
   },
   "secFormat": {
     "message": "Bildformat"
@@ -114,10 +114,10 @@
     "message": "nicht festgelegt"
   },
   "scChange": {
-    "message": "In Chrome ändern"
+    "message": "Im Browser ändern"
   },
   "scHint": {
-    "message": "Chrome verwaltet die Tastenkombinationen von Erweiterungen auf einer eigenen Einstellungsseite."
+    "message": "Der Browser verwaltet die Tastenkombinationen von Erweiterungen auf einer eigenen Einstellungsseite."
   },
   "secPrivacy": {
     "message": "Datenschutz zuerst"
@@ -157,7 +157,7 @@
     }
   },
   "errRestricted": {
-    "message": "Chrome erlaubt keine Screenshots dieser Seite."
+    "message": "Der Browser erlaubt keine Screenshots dieser Seite."
   },
   "errBusy": {
     "message": "In diesem Tab läuft bereits eine Aufnahme."

@@ -24,10 +24,10 @@
     "message": "Miejsce zapisu"
   },
   "locDefaultTitle": {
-    "message": "Folder pobierania Chrome"
+    "message": "Folder pobierania przeglądarki"
   },
   "locDefaultDesc": {
-    "message": "Zrzuty ekranu trafiają tam, gdzie Chrome zapisuje pobrane pliki."
+    "message": "Zrzuty ekranu trafiają tam, gdzie przeglądarka zapisuje pobrane pliki."
   },
   "locFolderTitle": {
     "message": "Podfolder w folderze pobierania"
@@ -45,7 +45,7 @@
     "message": "Przy każdym zrzucie otwiera się systemowe okno zapisu, więc możesz wybrać dowolne miejsce."
   },
   "locHint": {
-    "message": "Chrome pozwala rozszerzeniom zapisywać pliki tylko w swoim folderze pobierania. Aby zapisywać w innym miejscu, wybierz „Pytaj za każdym razem”."
+    "message": "Przeglądarka pozwala rozszerzeniom zapisywać pliki tylko w swoim folderze pobierania. Aby zapisywać w innym miejscu, wybierz „Pytaj za każdym razem”."
   },
   "secFormat": {
     "message": "Format obrazu"
@@ -114,10 +114,10 @@
     "message": "nie ustawiono"
   },
   "scChange": {
-    "message": "Zmień w Chrome"
+    "message": "Zmień w przeglądarce"
   },
   "scHint": {
-    "message": "Chrome zarządza skrótami rozszerzeń na osobnej stronie ustawień."
+    "message": "Przeglądarka zarządza skrótami rozszerzeń na osobnej stronie ustawień."
   },
   "secPrivacy": {
     "message": "Prywatność przede wszystkim"
@@ -157,7 +157,7 @@
     }
   },
   "errRestricted": {
-    "message": "Chrome nie pozwala robić zrzutów ekranu tej strony."
+    "message": "Przeglądarka nie pozwala robić zrzutów ekranu tej strony."
   },
   "errBusy": {
     "message": "Na tej karcie już trwa wykonywanie zrzutu ekranu."

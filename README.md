@@ -7,7 +7,7 @@
 <p align="center"><strong>One click. The whole page. Nothing else.</strong></p>
 
 <p align="center">
-  Full-page screenshots for Chrome.<br>
+  Full-page screenshots for Chrome and Firefox.<br>
   Privacy first · Zero dependencies · Open source (MIT)
 </p>
 
@@ -19,7 +19,7 @@ Click the Snapnatic icon in your toolbar (or press <kbd>Alt</kbd>+<kbd>Shift</kb
 
 - **Whole page, one image.** Snapnatic scrolls through the page, captures it frame by frame and stitches the frames together pixel-perfectly, at the full resolution of your display (Retina/HiDPI included).
 - **PNG or JPG.** PNG is lossless and the default. Switch to JPG with adjustable quality when file size matters more than perfection.
-- **Your folder.** Save into Chrome's download folder, into a subfolder of it (`Downloads/Snapnatic/…`), or get asked where to save every single time.
+- **Your folder.** Save into the browser's download folder, into a subfolder of it (`Downloads/Snapnatic/…`), or get asked where to save every single time.
 - **Your file names.** Names come from a pattern with placeholders, by default `{slug}_{timestamp}` → `example-com-blog-hello-world_2026-09-02_14-05-09.png`.
 - **Safe file names, always.** Everything is turned into a safe slug: lowercase, ASCII only, umlauts transliterated (`ä → ae`), no special characters, no Windows-reserved names, no path tricks.
 - **Handles the annoying bits.** Sticky headers, fixed cookie banners, fixed backgrounds, smooth-scroll pages, lazy-loaded images, scrollbars, apps that scroll inside a container instead of the window.
@@ -31,10 +31,10 @@ Click the Snapnatic icon in your toolbar (or press <kbd>Alt</kbd>+<kbd>Shift</kb
 **Snapnatic does not collect, store, transmit or share any data. Ever.** It never talks to the internet. Not once.
 
 - **No data collection.** No personal data, no usage data, no analytics, no crash reports, no "anonymous usage statistics". No cookies, no fingerprinting, no tracking technology, no advertising.
-- **No network access.** No accounts, no cloud, no upload. There is no server, no API and no update channel besides the Chrome Web Store itself. The extension's content security policy sets `connect-src 'none'`. Even if a line of code *wanted* to make a network request, the browser would block it.
+- **No network access.** No accounts, no cloud, no upload. There is no server, no API and no update channel besides the browser's own add-on store. The extension's content security policy sets `connect-src 'none'`. Even if a line of code *wanted* to make a network request, the browser would block it.
 - **No remote code.** No external fonts, no CDN. Everything ships inside the extension.
 - **Screenshots stay on your disk.** They are created locally and written to the download location you chose. They are never uploaded, cached or kept by the extension.
-- **Settings are the only thing stored.** Save location, image format and file name pattern live in Chrome's extension storage (`chrome.storage.sync`). If you are signed in to Chrome, Chrome may sync them between your devices as part of your Google account. Snapnatic itself never sees or sends them.
+- **Settings are the only thing stored.** Save location, image format and file name pattern live in the browser's extension storage (`storage.sync`). If you are signed in to your browser, it may sync them between your devices as part of your Google or Mozilla account. Snapnatic itself never sees or sends them.
 - **No page access until you ask for it.** Snapnatic uses the `activeTab` permission, so it can only access a page when you explicitly trigger a capture on that page. It does not run in the background on any site.
 
 This section is Snapnatic's complete privacy policy. Questions about it can be raised as an issue in this repository.
@@ -42,6 +42,8 @@ This section is Snapnatic's complete privacy policy. Questions about it can be r
 ## Zero dependencies. Supply chain attacks are impossible.
 
 Snapnatic has **no `package.json`, no `node_modules`, no build step, no bundler, no framework, no third-party library, no icon font, no polyfill**. What you see in this repository is, byte for byte, what runs in your browser.
+
+The one exception is a single file in Firefox: its `manifest.json` is derived from Chrome's by a short script, [`scripts/build-firefox.mjs`](scripts/build-firefox.mjs), because the two browsers expect slightly different entries. All code is the same in both.
 
 This is not just tidiness. Most browser-extension compromises of the past years did not come from the extension's own code. They came from a hijacked npm package, a poisoned build pipeline, or an "analytics SDK" that quietly changed hands. With nothing to depend on, there is nothing to hijack. The whole extension is about 1,300 lines of plain JavaScript plus a little CSS and HTML. You can read all of it in an afternoon.
 
@@ -53,15 +55,17 @@ This is not just tidiness. Most browser-extension compromises of the past years 
 | `scripting` | Inject the small script that scrolls the page and hides scrollbars while capturing. |
 | `downloads` | Save the image, optionally into a subfolder or through the save dialog. |
 | `storage`   | Remember your settings. |
-| `offscreen` | Stitch the frames together on a canvas outside the page and hand the result to the downloads API. |
+| `offscreen` | Chrome only: stitch the frames together on a canvas outside the page and hand the result to the downloads API. Firefox can do that without a permission. |
 
 Snapnatic requests **no host permissions**. It cannot see or touch any page until you click its icon on that page.
 
 ## Install
 
+### Chrome and other Chromium browsers
+
 **Chrome Web Store:** [Install Snapnatic](https://chromewebstore.google.com/detail/gbjoienmdbmgjlengdgiefleobipgbpn)
 
-**Manual install (any Chromium browser: Chrome, Edge, Brave, Vivaldi, Opera):**
+**Manual install (Chrome, Edge, Brave, Vivaldi, Opera):**
 
 1. Download or clone this repository.
 2. Open `chrome://extensions`.
@@ -69,13 +73,26 @@ Snapnatic requests **no host permissions**. It cannot see or touch any page unti
 4. Click **Load unpacked** and select the `snapnatic` folder.
 5. Pin the icon to your toolbar.
 
+### Firefox
+
+Snapnatic runs in Firefox 140 or newer on the desktop. It is not on addons.mozilla.org yet.
+
+**Manual install:**
+
+1. Download or clone this repository.
+2. Run `node scripts/build-firefox.mjs`. It writes the extension to `dist/firefox/`.
+3. Open `about:debugging#/runtime/this-firefox`.
+4. Click **Load Temporary Add-on…** and select `dist/firefox/manifest.json`.
+
+Firefox removes temporary add-ons when it closes.
+
 ## Usage
 
 1. Open any page.
 2. Click the Snapnatic icon or press <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>.
 3. Watch the badge count up. A moment later the image is in your downloads folder.
 
-That's it. Right-click the icon and choose **Options** to change anything.
+That's it. To change anything, right-click the icon and choose **Options** in Chrome, or **Manage Extension** and then **Preferences** (on Windows **Options**) in Firefox.
 
 ## Settings
 
@@ -83,11 +100,11 @@ That's it. Right-click the icon and choose **Options** to change anything.
 
 | Option | What happens |
 | ------ | ------------ |
-| **Chrome download folder** (default) | Files go wherever Chrome saves downloads. |
+| **Browser download folder** (default) | Files go wherever your browser saves downloads. |
 | **Subfolder inside Downloads** | Files go into `Downloads/<your folder>/`. Nested folders like `snaps/work` are fine. |
 | **Ask every time** | The system save dialog opens for every capture. Pick any folder you like. |
 
-> Chrome only lets extensions write inside its download directory. That is a browser rule, not a Snapnatic limitation. To save somewhere else, use **Ask every time** or change Chrome's download folder in `chrome://settings/downloads`.
+> Browsers only let extensions write inside the download directory. That is a browser rule, not a Snapnatic limitation. To save somewhere else, use **Ask every time** or change the download folder in the browser's settings (`chrome://settings/downloads` or `about:preferences`).
 
 ### Image format
 
@@ -114,7 +131,7 @@ Any other text in the pattern is kept as long as it is safe for a file name. Int
 
 ### Keyboard shortcut
 
-The default is <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>. Change it at `chrome://extensions/shortcuts`.
+The default is <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>. The button on the settings page leads to where your browser lets you change it: `chrome://extensions/shortcuts` in Chrome, **Manage Extension Shortcuts** in `about:addons` in Firefox.
 
 ## Languages
 
@@ -122,58 +139,72 @@ Snapnatic follows the language of your browser. It is available in the 30 most w
 
 Amharic, Arabic, Bengali, Chinese (Simplified and Traditional), English, Filipino, French, German, Gujarati, Hindi, Indonesian, Italian, Japanese, Kannada, Korean, Malay, Malayalam, Marathi, Persian, Polish, Portuguese (Brazil and Portugal), Russian, Spanish (Spain and Latin America), Swahili, Tamil, Telugu, Thai, Turkish, Ukrainian and Vietnamese.
 
-Any other browser language falls back to English. File names are always plain ASCII, whatever the language.
+Both browsers get all of them. Any other browser language falls back to English. File names are always plain ASCII, whatever the language.
 
 Found a wording that sounds off? Each language is one file, `_locales/<code>/messages.json`. Corrections from native speakers are very welcome.
 
 ## Limitations
 
-- Chrome does not allow screenshots of its own pages (`chrome://…`), the Chrome Web Store, other extensions' pages or your new-tab page. Snapnatic shows a short message in that case.
+- Browsers do not allow screenshots of their own pages (`chrome://…`, `about:…`), their add-on store, other extensions' pages or the new-tab page. Snapnatic shows a short message in that case.
 - Canvas size is capped by the browser at 32,767 px per side. Taller pages are saved as `name-part1.png`, `name-part2.png`, …
 - Infinite-scroll pages never end; Snapnatic stops after 40,000 CSS px or 120 frames.
 - Content that only exists on screen (video frames, WebGL, cross-origin iframes) is captured as it is displayed at the moment of capture.
-- Chrome allows at most two captures per second, so a very long page takes a few seconds. The badge shows progress.
+- Chrome allows at most two captures per second, and Snapnatic keeps the same pace in Firefox, so a very long page takes a while. The badge shows progress.
+- Firefox for Android is not supported.
 
 ## Development
 
-There is no build step. Edit a file, hit reload on `chrome://extensions`, done.
+Chrome and Firefox share one code base. In Chrome there is no build step: edit a file, hit reload on `chrome://extensions`, done. For Firefox, run `node scripts/build-firefox.mjs` after a change and hit reload on `about:debugging`.
+
+The browsers differ in three places:
+
+- **Manifest.** `manifest.json` is Chrome's and the only one to edit. `scripts/build-firefox.mjs` derives Firefox's from it.
+- **Stitching.** It needs a DOM. Chrome's service worker has none and hands the frames to an offscreen document; Firefox's background page has one and calls `lib/stitcher.js` directly.
+- **Shortcut settings.** Firefox has an API to open them, Chrome a URL.
 
 ```
 snapnatic/
-├── manifest.json          Manifest V3
-├── background.js          service worker: orchestrates capture and download
+├── manifest.json          Manifest V3, for Chrome; Firefox's is derived from it
+├── background.js          orchestrates capture and download
 ├── content/content.js     injected on demand: scrolls, hides scrollbars and fixed elements
-├── offscreen/             stitches frames on a canvas, creates the blob URL
+├── offscreen/             Chrome only: gives the stitcher a DOM
 ├── options/               settings page (plain HTML/CSS/JS)
-├── lib/                   shared pure helpers (file names, settings, locale)
+├── lib/                   stitcher (canvas, blob URL) and helpers (file names, settings, locale)
 ├── _locales/              en (source) and 32 translations, one messages.json each
 ├── icons/                 snapnatic.svg (source) and rendered PNGs
-├── store/                 Chrome Web Store listing: description and screenshot copy per language, promo tile copy
-└── scripts/               icon rendering, tests, packaging
+├── store/chrome/          Chrome Web Store listing: description and screenshot copy per language, promo tile copy
+├── store/firefox/         addons.mozilla.org listing: description per language
+└── scripts/               Firefox build, tests, packaging, icon and screenshot rendering
 ```
 
 | Task | Command |
 | ---- | ------- |
-| Unit tests (file names, settings, locales) | `node --test scripts/test.mjs` |
+| Unit tests (file names, settings, locales, Firefox manifest) | `node --test scripts/test.mjs` |
 | End-to-end test in headless Chrome | `node scripts/e2e.mjs` |
-| Same, at Retina scale (device scale factor 2) | `E2E_DPR=2 node scripts/e2e.mjs` |
+| End-to-end test in headless Firefox | `node scripts/e2e-firefox.mjs` |
+| Same, at Retina scale (device scale factor 2) | `E2E_DPR=2 node scripts/e2e.mjs` or `e2e-firefox.mjs` |
+| Build the Firefox extension into `dist/firefox/` | `node scripts/build-firefox.mjs` |
 | Re-render icons from the SVG | `scripts/build-icons.sh` |
-| Build the Web Store zip | `scripts/package.sh` |
-| Render the Web Store screenshots (1280 × 800) for every language into `dist/store/<locale>/`, and the promo tiles | `node scripts/store-screenshots.mjs` |
+| Build the zips for both stores | `scripts/package.sh` |
+| Render the store screenshots (1280 × 800) for every language into `dist/store/<locale>/`, and the promo tiles | `node scripts/store-screenshots.mjs` |
 | Same, for some languages only | `node scripts/store-screenshots.mjs de ja ar` |
 | Render only the promo tiles (440 × 280 and 1400 × 560) into `dist/store/promo/` | `node scripts/store-screenshots.mjs promo` |
 
 The scripts need only Node.js (22+) and a local browser. Nothing is downloaded.
 
-The end-to-end test loads the extension into a headless browser and verifies the stitched image pixel by pixel. Branded Google Chrome ignores `--load-extension` since version 137, so the test looks for **Chrome for Testing** (Puppeteer/Playwright caches) or **Chromium**. Point it at any binary with `CHROME=/path/to/chrome node scripts/e2e.mjs`.
+The end-to-end tests load the extension into a headless browser and verify the stitched image pixel by pixel. Branded Google Chrome ignores `--load-extension` since version 137, so the test looks for **Chrome for Testing** (Puppeteer/Playwright caches) or **Chromium**. Point it at any binary with `CHROME=/path/to/chrome node scripts/e2e.mjs`.
+
+The Firefox test uses the regular Firefox with a throwaway profile, so your own is not touched. It presses the real toolbar button of the extension exactly as it gets packaged, and also covers captures that outlast Firefox's idle timeout for background pages. Another binary: `FIREFOX=/path/to/firefox node scripts/e2e-firefox.mjs`.
 
 ### Translations
 
-`_locales/en/messages.json` is the source. Every other locale must have exactly the same keys and placeholders; the unit tests check that, along with the Chrome Web Store limits for the name (75 characters) and the description (132 characters). Only [locales the Chrome Web Store supports](https://developer.chrome.com/docs/extensions/reference/api/i18n#locales) can be added. Chrome ignores any other folder.
+`_locales/en/messages.json` is the source. Every other locale must have exactly the same keys and placeholders; the unit tests check that, along with the store limits for the name (45 characters, set by addons.mozilla.org) and the description (132 characters, set by the Chrome Web Store). The messages are shown in both browsers, so none of them may name one. Only [locales the Chrome Web Store supports](https://developer.chrome.com/docs/extensions/reference/api/i18n#locales) can be added. Chrome ignores any other folder.
 
-The store listing is translated too: `store/descriptions/<locale>.txt` holds the long description and `store/screenshots.json` the copy of the first screenshot. Both are pasted or uploaded per language in the Web Store dashboard; they are not part of the extension package.
+The store listings are translated too, but not part of the extension package. For the Chrome Web Store, `store/chrome/descriptions/<locale>.txt` holds the long description and `store/chrome/screenshots.json` the copy of the first screenshot; both are pasted or uploaded per language in the dashboard.
 
-The two promo tiles are the exception: the Web Store shows the same pair in every language, so they are in English and carry little text. Their copy lives in `store/promo.json`.
+addons.mozilla.org supports fewer languages, so `store/firefox/descriptions/` has 18 files. `es_419.txt` serves its Spanish variants for Argentina, Chile and Mexico. Screenshots exist only once there, for all languages: the English ones from `dist/store/en/` fit, since they show no particular browser.
+
+The two promo tiles are the exception: the Web Store shows the same pair in every language, so they are in English and carry little text. Their copy lives in `store/chrome/promo.json`.
 
 ## Contributing
 

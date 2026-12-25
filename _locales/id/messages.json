@@ -24,10 +24,10 @@
     "message": "Lokasi penyimpanan"
   },
   "locDefaultTitle": {
-    "message": "Folder download Chrome"
+    "message": "Folder download browser"
   },
   "locDefaultDesc": {
-    "message": "Screenshot disimpan di tempat Chrome menyimpan hasil download Anda."
+    "message": "Screenshot disimpan di tempat browser menyimpan hasil download Anda."
   },
   "locFolderTitle": {
     "message": "Subfolder di dalam folder Download"
@@ -45,7 +45,7 @@
     "message": "Membuka dialog simpan sistem untuk setiap screenshot, sehingga Anda bisa memilih lokasi mana pun."
   },
   "locHint": {
-    "message": "Chrome hanya mengizinkan ekstensi menulis ke dalam folder download-nya. Pilih “Tanyakan setiap kali” untuk menyimpan di tempat lain."
+    "message": "Browser hanya mengizinkan ekstensi menulis ke dalam folder download-nya. Pilih “Tanyakan setiap kali” untuk menyimpan di tempat lain."
   },
   "secFormat": {
     "message": "Format gambar"
@@ -114,10 +114,10 @@
     "message": "belum disetel"
   },
   "scChange": {
-    "message": "Ubah di Chrome"
+    "message": "Ubah di browser"
   },
   "scHint": {
-    "message": "Chrome mengelola pintasan ekstensi di halaman setelannya sendiri."
+    "message": "Browser mengelola pintasan ekstensi di halaman setelannya sendiri."
   },
   "secPrivacy": {
     "message": "Privasi diutamakan"
@@ -157,7 +157,7 @@
     }
   },
   "errRestricted": {
-    "message": "Chrome tidak mengizinkan screenshot halaman ini."
+    "message": "Browser tidak mengizinkan screenshot halaman ini."
   },
   "errBusy": {
     "message": "Pengambilan screenshot sedang berjalan di tab ini."

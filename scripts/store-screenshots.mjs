@@ -13,7 +13,7 @@
 //
 // Writes dist/store/<locale>/screenshot-1-hero.png and screenshot-2-settings.png,
 // and dist/store/promo/small-440x280.png and marquee-1400x560.png.
-// The hero's copy lives in store/screenshots.json, the tiles' in store/promo.json;
+// The hero's copy lives in store/chrome/screenshots.json, the tiles' in store/chrome/promo.json;
 // the hero's three "0 …" pills and the whole settings page come from the
 // extension's own messages.
 
@@ -29,8 +29,8 @@ import { directionFor } from '../lib/locale.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = path.join(ROOT, 'dist', 'store');
 const LOCALES_DIR = path.join(ROOT, '_locales');
-const HERO_COPY = JSON.parse(fs.readFileSync(path.join(ROOT, 'store', 'screenshots.json'), 'utf8'));
-const PROMO_COPY = JSON.parse(fs.readFileSync(path.join(ROOT, 'store', 'promo.json'), 'utf8'));
+const HERO_COPY = JSON.parse(fs.readFileSync(path.join(ROOT, 'store', 'chrome', 'screenshots.json'), 'utf8'));
+const PROMO_COPY = JSON.parse(fs.readFileSync(path.join(ROOT, 'store', 'chrome', 'promo.json'), 'utf8'));
 const WIDTH = 1280;
 const HEIGHT = 800;
 const SCREENSHOT = { width: WIDTH, height: HEIGHT };
@@ -165,7 +165,7 @@ const captureHtml = ({ fullWidth, fullHeight }) => `<img class="full" src="/asse
 
 function heroHtml({ fullWidth, fullHeight, locale }) {
   const copy = HERO_COPY[locale];
-  if (!copy) throw new Error(`store/screenshots.json has no entry for "${locale}"`);
+  if (!copy) throw new Error(`store/chrome/screenshots.json has no entry for "${locale}"`);
   const messages = JSON.parse(fs.readFileSync(path.join(LOCALES_DIR, locale, 'messages.json'), 'utf8'));
   const lang = locale.replace('_', '-');
   const tall = TALL_SCRIPTS.has(lang.split('-')[0]);
@@ -308,7 +308,7 @@ function marqueeTileHtml(capture) {
 </body></html>`;
 }
 
-// `fits` runs inside the tile and tells whether the text from store/promo.json has room.
+// `fits` runs inside the tile and tells whether the text from store/chrome/promo.json has room.
 const PROMO_TILES = [
   { name: 'small', size: SMALL_TILE, html: smallTileHtml,
     fits: `document.querySelector('.copy').getBoundingClientRect().right + 12 <= document.querySelector('.mark').getBoundingClientRect().left` },
@@ -378,7 +378,7 @@ async function main() {
   const promo = requested.length === 0 || requested.includes('promo');
   for (const locale of locales) {
     if (!fs.existsSync(path.join(LOCALES_DIR, locale, 'messages.json'))) throw new Error(`Unknown locale "${locale}"`);
-    if (!HERO_COPY[locale]) throw new Error(`store/screenshots.json has no entry for "${locale}"`);
+    if (!HERO_COPY[locale]) throw new Error(`store/chrome/screenshots.json has no entry for "${locale}"`);
   }
 
   const chromeBin = findChrome();
@@ -519,7 +519,7 @@ async function renderPromo(context) {
       const tile = await open(`${context.baseUrl}/promo-${name}`);
       await fit(tile.session, size);
       await settled(tile.session);
-      if (!await cdp.evaluate(tile.session, fits)) throw new Error(`${name} promo tile: the text from store/promo.json does not fit`);
+      if (!await cdp.evaluate(tile.session, fits)) throw new Error(`${name} promo tile: the text from store/chrome/promo.json does not fit`);
       await sleep(300);
       savePng(path.join(outDir, `${name}-${size.width}x${size.height}.png`), await shot(tile.session), context.magick, size);
     }

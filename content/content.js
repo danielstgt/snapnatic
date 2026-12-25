@@ -42,7 +42,7 @@
   }
 
   function viewport() {
-    return { w: window.innerWidth, h: window.innerHeight };
+    return { w: window.innerWidth, h: window.innerHeight, dpr: window.devicePixelRatio || 1 };
   }
 
   function totalHeight() {
@@ -199,7 +199,6 @@
       totalHeight: totalHeight(),
       viewport: viewport(),
       region: region(),
-      dpr: window.devicePixelRatio || 1,
       containerScroll: Boolean(state.container),
     };
   }

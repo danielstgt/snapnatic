@@ -24,10 +24,10 @@
     "message": "Posizione di salvataggio"
   },
   "locDefaultTitle": {
-    "message": "Cartella dei download di Chrome"
+    "message": "Cartella dei download del browser"
   },
   "locDefaultDesc": {
-    "message": "Gli screenshot finiscono dove Chrome salva i tuoi download."
+    "message": "Gli screenshot finiscono dove il browser salva i tuoi download."
   },
   "locFolderTitle": {
     "message": "Sottocartella in Download"
@@ -45,7 +45,7 @@
     "message": "Apre la finestra di salvataggio del sistema a ogni screenshot, così puoi scegliere qualsiasi posizione."
   },
   "locHint": {
-    "message": "Chrome consente alle estensioni di scrivere solo nella sua cartella dei download. Scegli “Chiedi ogni volta” per salvare altrove."
+    "message": "Il browser consente alle estensioni di scrivere solo nella sua cartella dei download. Scegli “Chiedi ogni volta” per salvare altrove."
   },
   "secFormat": {
     "message": "Formato immagine"
@@ -114,10 +114,10 @@
     "message": "non impostata"
   },
   "scChange": {
-    "message": "Modifica in Chrome"
+    "message": "Modifica nel browser"
   },
   "scHint": {
-    "message": "Chrome gestisce le scorciatoie delle estensioni in una pagina delle impostazioni dedicata."
+    "message": "Il browser gestisce le scorciatoie delle estensioni in una pagina delle impostazioni dedicata."
   },
   "secPrivacy": {
     "message": "La privacy prima di tutto"
@@ -157,7 +157,7 @@
     }
   },
   "errRestricted": {
-    "message": "Chrome non consente gli screenshot di questa pagina."
+    "message": "Il browser non consente gli screenshot di questa pagina."
   },
   "errBusy": {
     "message": "In questa scheda è già in corso una cattura."

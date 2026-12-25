@@ -2,6 +2,12 @@
 
 All notable changes to Snapnatic are documented here.
 
+## Unreleased
+
+- Snapnatic now runs in Firefox, too (140 or newer, desktop)
+- The settings page and all messages speak of "the browser" instead of Chrome, in every language
+- Fixed: at fractional display scales or zoom levels, such as 150 %, tall pages could come out a few pixels too tall, with slightly misplaced seams
+
 ## 1.1.2 – 2026-11-30
 
 - Plain spaces instead of no-break spaces in the French, Arabic and Persian texts

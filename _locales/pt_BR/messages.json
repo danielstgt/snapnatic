@@ -24,10 +24,10 @@
     "message": "Onde salvar"
   },
   "locDefaultTitle": {
-    "message": "Pasta de downloads do Chrome"
+    "message": "Pasta de downloads do navegador"
   },
   "locDefaultDesc": {
-    "message": "As capturas vão para onde o Chrome salva seus downloads."
+    "message": "As capturas vão para onde o navegador salva seus downloads."
   },
   "locFolderTitle": {
     "message": "Subpasta em Downloads"
@@ -45,7 +45,7 @@
     "message": "Abre a caixa de diálogo de salvamento do sistema a cada captura, para você escolher qualquer local."
   },
   "locHint": {
-    "message": "O Chrome só permite que extensões salvem arquivos na pasta de downloads dele. Escolha “Perguntar sempre” para salvar em qualquer outro lugar."
+    "message": "O navegador só permite que extensões salvem arquivos na pasta de downloads dele. Escolha “Perguntar sempre” para salvar em qualquer outro lugar."
   },
   "secFormat": {
     "message": "Formato da imagem"
@@ -114,10 +114,10 @@
     "message": "não definido"
   },
   "scChange": {
-    "message": "Alterar no Chrome"
+    "message": "Alterar no navegador"
   },
   "scHint": {
-    "message": "O Chrome gerencia os atalhos das extensões em uma página de configurações própria."
+    "message": "O navegador gerencia os atalhos das extensões em uma página de configurações própria."
   },
   "secPrivacy": {
     "message": "Privacidade em primeiro lugar"
@@ -157,7 +157,7 @@
     }
   },
   "errRestricted": {
-    "message": "O Chrome não permite capturas de tela desta página."
+    "message": "O navegador não permite capturas de tela desta página."
   },
   "errBusy": {
     "message": "Já existe uma captura em andamento nesta guia."

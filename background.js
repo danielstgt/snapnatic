@@ -1,11 +1,12 @@
-// Snapnatic – service worker.
+// Snapnatic – background script: a service worker in Chrome, an event page in Firefox.
 // Orchestrates a full-page capture: injects the content script, scrolls the page
 // frame by frame, grabs each frame with chrome.tabs.captureVisibleTab, hands the
-// frames to the offscreen document for stitching and finally downloads the result.
+// frames to the stitcher and finally downloads the result.
 
 import { getSettings } from './lib/settings.js';
 import { buildContext, buildDownloadPath } from './lib/filename.js';
 import { directionFor, isolateLtr } from './lib/locale.js';
+import { stitch } from './lib/stitcher.js';
 
 const NS = 'snapnatic';
 const CAPTURE_MIN_INTERVAL_MS = 550;   // captureVisibleTab is limited to 2 calls per second
@@ -16,6 +17,10 @@ const MAX_PART_HEIGHT_PX = 32000;      // canvas hard limit is 32767 device px p
 const BADGE_BG = '#ff7a1a';
 const BADGE_FG = '#16130f';
 const OFFSCREEN_URL = 'offscreen/offscreen.html';
+
+// Chrome's service worker has no DOM and stitches in an offscreen document. Firefox has
+// no such API, but its background page has a DOM of its own and stitches right here.
+const USE_OFFSCREEN = Boolean(chrome.offscreen);
 
 const runningTabs = new Set();
 const pendingDownloads = new Map();    // downloadId -> blob URL
@@ -73,7 +78,7 @@ async function captureTab(tab) {
     prepared = true;
 
     jobId = `${tabId}-${Date.now()}`;
-    await sendToOffscreen({
+    await sendToStitcher({
       type: 'begin',
       jobId,
       format: settings.format,
@@ -95,7 +100,7 @@ async function captureTab(tab) {
       const dataUrl = await chrome.tabs.captureVisibleTab(tab.windowId, { format: 'png' });
       lastCaptureAt = Date.now();
 
-      await sendToOffscreen({
+      await sendToStitcher({
         type: 'frame',
         jobId,
         dataUrl,
@@ -118,7 +123,7 @@ async function captureTab(tab) {
     await sendToTab(tabId, { type: 'restore' });
     prepared = false;
 
-    const { parts } = await sendToOffscreen({ type: 'finish', jobId });
+    const { parts } = await sendToStitcher({ type: 'finish', jobId });
     jobId = null;
     if (!parts || parts.length === 0) throw new Error('No image data');
 
@@ -160,7 +165,7 @@ async function captureTab(tab) {
       await sendToTab(tabId, { type: 'restore' }).catch(() => {});
     }
     if (jobId) {
-      await sendToOffscreen({ type: 'abort', jobId }).catch(() => {});
+      await sendToStitcher({ type: 'abort', jobId }).catch(() => {});
     }
     const message = describeError(err);
     await setBadge(tabId, '!');
@@ -193,7 +198,9 @@ function describeError(err) {
 async function ensureContentScript(tabId) {
   const pong = await chrome.tabs.sendMessage(tabId, { ns: NS, type: 'ping' }).catch(() => null);
   if (pong && pong.ok) return;
-  await chrome.scripting.executeScript({ target: { tabId }, files: ['content/content.js'] });
+  const [result] = await chrome.scripting.executeScript({ target: { tabId }, files: ['content/content.js'] });
+  // On its own about: pages Firefox reports no error, it just does not run the script.
+  if (!result) throw new Error('Cannot access this page');
 }
 
 async function sendToTab(tabId, message) {
@@ -221,7 +228,7 @@ async function setBadge(tabId, text) {
 }
 
 // -----------------------------------------------------------------------------
-// Offscreen document (canvas stitching + blob URLs)
+// Stitcher (canvas and blob URLs), inside the offscreen document where there is one
 // -----------------------------------------------------------------------------
 
 async function ensureOffscreen() {
@@ -247,7 +254,8 @@ async function ensureOffscreen() {
   return offscreenCreating;
 }
 
-async function sendToOffscreen(message) {
+async function sendToStitcher(message) {
+  if (!USE_OFFSCREEN) return stitch(message);
   await ensureOffscreen();
   const response = await chrome.runtime.sendMessage({ target: 'offscreen', ...message });
   if (!response || response.ok === false) {
@@ -257,6 +265,7 @@ async function sendToOffscreen(message) {
 }
 
 async function closeOffscreen() {
+  if (!USE_OFFSCREEN) return;
   try {
     const contexts = await chrome.runtime.getContexts({ contextTypes: ['OFFSCREEN_DOCUMENT'] });
     if (contexts.length > 0) await chrome.offscreen.closeDocument();
@@ -266,6 +275,10 @@ async function closeOffscreen() {
 }
 
 async function releaseBlob(url) {
+  if (!USE_OFFSCREEN) {
+    await stitch({ type: 'revoke', urls: [url] });
+    return;
+  }
   try {
     const contexts = await chrome.runtime.getContexts({ contextTypes: ['OFFSCREEN_DOCUMENT'] });
     if (contexts.length === 0) return;

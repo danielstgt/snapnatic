@@ -24,10 +24,10 @@
     "message": "保存位置"
   },
   "locDefaultTitle": {
-    "message": "Chrome 下载文件夹"
+    "message": "浏览器的下载文件夹"
   },
   "locDefaultDesc": {
-    "message": "截图会保存到 Chrome 存放下载内容的位置。"
+    "message": "截图会保存到浏览器存放下载内容的位置。"
   },
   "locFolderTitle": {
     "message": "下载文件夹中的子文件夹"
@@ -45,7 +45,7 @@
     "message": "每次截图时都会打开系统的保存对话框，可任意选择保存位置。"
   },
   "locHint": {
-    "message": "Chrome 只允许扩展程序在其下载文件夹内写入文件。如需保存到其他位置，请选择“每次都询问”。"
+    "message": "浏览器只允许扩展程序在其下载文件夹内写入文件。如需保存到其他位置，请选择“每次都询问”。"
   },
   "secFormat": {
     "message": "图片格式"
@@ -114,10 +114,10 @@
     "message": "未设置"
   },
   "scChange": {
-    "message": "在 Chrome 中更改"
+    "message": "在浏览器中更改"
   },
   "scHint": {
-    "message": "扩展程序的快捷键由 Chrome 在其专门的设置页面中管理。"
+    "message": "扩展程序的快捷键由浏览器在其专门的设置页面中管理。"
   },
   "secPrivacy": {
     "message": "隐私优先"
@@ -157,7 +157,7 @@
     }
   },
   "errRestricted": {
-    "message": "Chrome 不允许对此页面截图。"
+    "message": "浏览器不允许对此页面截图。"
   },
   "errBusy": {
     "message": "此标签页已有截图正在进行。"

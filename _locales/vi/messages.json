@@ -24,10 +24,10 @@
     "message": "Vị trí lưu"
   },
   "locDefaultTitle": {
-    "message": "Thư mục tải xuống của Chrome"
+    "message": "Thư mục tải xuống của trình duyệt"
   },
   "locDefaultDesc": {
-    "message": "Ảnh chụp màn hình được lưu vào nơi Chrome lưu các tệp bạn tải xuống."
+    "message": "Ảnh chụp màn hình được lưu vào nơi trình duyệt lưu các tệp bạn tải xuống."
   },
   "locFolderTitle": {
     "message": "Thư mục con trong thư mục Tải xuống"
@@ -45,7 +45,7 @@
     "message": "Mở hộp thoại lưu của hệ thống mỗi lần chụp để bạn chọn vị trí bất kỳ."
   },
   "locHint": {
-    "message": "Chrome chỉ cho phép tiện ích ghi tệp vào bên trong thư mục tải xuống. Hãy chọn “Hỏi mỗi lần” để lưu ở nơi khác."
+    "message": "Trình duyệt chỉ cho phép tiện ích ghi tệp vào bên trong thư mục tải xuống. Hãy chọn “Hỏi mỗi lần” để lưu ở nơi khác."
   },
   "secFormat": {
     "message": "Định dạng ảnh"
@@ -114,10 +114,10 @@
     "message": "chưa đặt"
   },
   "scChange": {
-    "message": "Đổi trong Chrome"
+    "message": "Đổi trong trình duyệt"
   },
   "scHint": {
-    "message": "Chrome quản lý phím tắt của tiện ích trên trang cài đặt riêng."
+    "message": "Trình duyệt quản lý phím tắt của tiện ích trên trang cài đặt riêng."
   },
   "secPrivacy": {
     "message": "Ưu tiên quyền riêng tư"
@@ -157,7 +157,7 @@
     }
   },
   "errRestricted": {
-    "message": "Chrome không cho phép chụp ảnh màn hình trang này."
+    "message": "Trình duyệt không cho phép chụp ảnh màn hình trang này."
   },
   "errBusy": {
     "message": "Một lượt chụp khác đang chạy trong thẻ này."

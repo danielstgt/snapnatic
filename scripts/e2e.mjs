@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Snapnatic – end-to-end test.
+// Snapnatic – end-to-end test in Chrome. scripts/e2e-firefox.mjs is its counterpart.
 // Launches headless Chrome with the extension loaded, opens a tall test page served
 // from localhost, triggers a capture through the DevTools protocol and verifies the
 // stitched PNG pixel by pixel. Uses only Node.js built-ins and a local Chrome.
@@ -167,6 +167,68 @@ function decodePng(buffer) {
   };
 }
 
+/** Image dimensions from the SOF marker of a JPEG. */
+function jpegSize(bytes) {
+  assert(bytes[0] === 0xff && bytes[1] === 0xd8, 'file is a JPEG');
+  let pos = 2;
+  while (pos < bytes.length) {
+    if (bytes[pos] !== 0xff) { pos += 1; continue; }
+    const marker = bytes[pos + 1];
+    if (marker >= 0xc0 && marker <= 0xc3) {
+      return { height: bytes.readUInt16BE(pos + 5), width: bytes.readUInt16BE(pos + 7) };
+    }
+    pos += 2 + bytes.readUInt16BE(pos + 2);
+  }
+  throw new Error('Assertion failed: found JPEG dimensions');
+}
+
+/** Verifies a capture of the /window test page; `vh` is the viewport height in CSS pixels. */
+function checkWindowCapture(png, { scale, vh }) {
+  // At a scale like 1.1 most CSS pixels start between two device pixels, and the browser
+  // paints them on either one. The slack is the same all the way down, so an error that
+  // adds up from frame to frame still fails.
+  const slack = Number.isInteger(scale) ? 0 : 1;
+  assert(Math.abs(png.height - TOTAL_HEIGHT * scale) <= slack, `height ${png.height} equals page height ${TOTAL_HEIGHT * scale}`);
+  const x = Math.floor(png.width / 2);
+  const at = (cssY) => png.pixel(x, Math.round(cssY * scale));
+  // Sections in the right order.
+  for (const y of [30, 400, 1100, 1800, 2400, 3200, 3900, TOTAL_HEIGHT - 5]) {
+    const expected = sectionColorAt(y);
+    assert(closeTo(at(y), expected), `pixel at y=${y} is ${expected} (got ${at(y)})`);
+  }
+  // 1px markers survive stitching at exactly the right row.
+  const gap = 2 + 2 * slack;
+  for (const m of MARKERS) {
+    if (m >= vh - FIXED_HEIGHT && m < vh) continue;   // behind the fixed banner
+    const row = Math.round(m * scale);
+    const rows = slack ? [row - 1, row, row + 1] : [row];
+    assert(rows.some((y) => closeTo(png.pixel(x, y), [0, 0, 0])), `marker row ${m} is black (got ${rows.map((y) => png.pixel(x, y)).join(' | ')})`);
+    assert(!closeTo(at(m - gap), [0, 0, 0]), `row ${m - gap} above marker is not black`);
+    assert(!closeTo(at(m + gap), [0, 0, 0]), `row ${m + gap} below marker is not black`);
+  }
+  // Fixed banner shows in the first frame only.
+  assert(closeTo(at(vh - 25), [255, 255, 255]), `fixed banner visible in first frame at y=${vh - 25} (got ${at(vh - 25)})`);
+  assert(!closeTo(at(2 * vh - 25), [255, 255, 255]), `fixed banner hidden in second frame at y=${2 * vh - 25} (got ${at(2 * vh - 25)})`);
+  // Sticky header does not repeat.
+  assert(!closeTo(at(vh + 30), [0, 0, 0]), `sticky header not repeated at y=${vh + 30} (got ${at(vh + 30)})`);
+}
+
+// Runs inside the /window test page after a capture, for checkRestored().
+const PAGE_STATE = `({
+  top: scrollY,
+  style: !!document.getElementById('snapnatic-capture-style'),
+  fixedVisible: getComputedStyle(document.querySelector('.fixed')).visibility,
+  stickyPos: getComputedStyle(document.querySelector('.sticky')).position,
+})`;
+
+/** The page is back as it was: scrolled to the top, no leftover style, fixed and sticky elements restored. */
+function checkRestored(state) {
+  assert(state.top === 0, 'scroll position restored');
+  assert(state.style === false, 'temporary style removed');
+  assert(state.fixedVisible === 'visible', 'fixed element visible again');
+  assert(state.stickyPos === 'sticky', 'sticky element restored');
+}
+
 // -----------------------------------------------------------------------------
 // Test pages
 // -----------------------------------------------------------------------------
@@ -201,6 +263,14 @@ ${markersHtml()}
 <div class="fixed"></div>
 </body></html>`;
 
+// Taller than one canvas can be, so the capture is split into parts.
+const TALL_PAGE_HEIGHT = 34000;
+const PAGE_TALL = `<!doctype html>
+<html><head><meta charset="utf-8"><title>Snapnatic E2E – Very Tall Page</title>
+<style>
+body { margin: 0; height: ${TALL_PAGE_HEIGHT}px; background: linear-gradient(rgb(255,0,0), rgb(0,0,255)); }
+</style></head><body></body></html>`;
+
 const PAGE_CONTAINER = `<!doctype html>
 <html><head><meta charset="utf-8"><title>Snapnatic E2E – Scroll Container</title>
 <style>
@@ -223,7 +293,7 @@ ${markersHtml()}
 function startServer() {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
-      const body = req.url.startsWith('/container') ? PAGE_CONTAINER : PAGE_WINDOW;
+      const body = req.url.startsWith('/container') ? PAGE_CONTAINER : req.url.startsWith('/tall') ? PAGE_TALL : PAGE_WINDOW;
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
       res.end(body);
     });
@@ -391,7 +461,7 @@ async function findDownloadedFile(downloadDir, extension) {
       }
     };
     walk(downloadDir);
-    const done = files.find((f) => fs.statSync(f).size > 0 && !fs.existsSync(`${f}.crdownload`));
+    const done = files.find((f) => fs.statSync(f).size > 0 && !fs.existsSync(`${f}.crdownload`) && !fs.existsSync(`${f}.part`));
     return done || null;
   }, { timeout: 90000, interval: 300, label: `downloaded ${extension} file` });
 }
@@ -497,37 +567,8 @@ async function main() {
       const scale = png.width / vw;
       log(`  image: ${png.width}x${png.height}, viewport ${vw}x${vh}, dpr ${dpr}, scale ${scale}`);
       assert(scale === dpr, `captured at device resolution: scale ${scale} equals dpr ${dpr}`);
-      assert(png.height === Math.round(TOTAL_HEIGHT * scale), `height ${png.height} equals page height ${TOTAL_HEIGHT * scale}`);
-
-      const x = Math.floor(png.width / 2);
-      const at = (cssY) => png.pixel(x, Math.round(cssY * scale));
-      // Sections in the right order.
-      for (const y of [30, 400, 1100, 1800, 2400, 3200, 3900, TOTAL_HEIGHT - 5]) {
-        const expected = sectionColorAt(y);
-        assert(closeTo(at(y), expected), `pixel at y=${y} is ${expected} (got ${at(y)})`);
-      }
-      // 1px markers survive stitching at exactly the right row.
-      for (const m of MARKERS) {
-        assert(closeTo(at(m), [0, 0, 0]), `marker row ${m} is black (got ${at(m)})`);
-        assert(!closeTo(at(m - 2), [0, 0, 0]), `row ${m - 2} above marker is not black`);
-        assert(!closeTo(at(m + 2), [0, 0, 0]), `row ${m + 2} below marker is not black`);
-      }
-      // Fixed banner shows in the first frame only.
-      assert(closeTo(at(vh - 25), [255, 255, 255]), `fixed banner visible in first frame at y=${vh - 25} (got ${at(vh - 25)})`);
-      assert(!closeTo(at(2 * vh - 25), [255, 255, 255]), `fixed banner hidden in second frame at y=${2 * vh - 25} (got ${at(2 * vh - 25)})`);
-      // Sticky header does not repeat.
-      assert(!closeTo(at(vh + 30), [0, 0, 0]), `sticky header not repeated at y=${vh + 30} (got ${at(vh + 30)})`);
-      // Page restored: scrolled back to the top, no leftover style, fixed element visible again.
-      const state = await cdp.evaluate(page.session, `({
-        top: scrollY,
-        style: !!document.getElementById('snapnatic-capture-style'),
-        fixedVisible: getComputedStyle(document.querySelector('.fixed')).visibility,
-        stickyPos: getComputedStyle(document.querySelector('.sticky')).position,
-      })`);
-      assert(state.top === 0, 'scroll position restored');
-      assert(state.style === false, 'temporary style removed');
-      assert(state.fixedVisible === 'visible', 'fixed element visible again');
-      assert(state.stickyPos === 'sticky', 'sticky element restored');
+      checkWindowCapture(png, { scale, vh });
+      checkRestored(await cdp.evaluate(page.session, PAGE_STATE));
       fs.rmSync(file);
       await cdp.send('Target.closeTarget', { targetId: page.targetId });
     });
@@ -540,21 +581,7 @@ async function main() {
       const file = await findDownloadedFile(downloadDir, '.jpg');
       log('  file:', path.relative(downloadDir, file));
       assert(path.relative(downloadDir, file) === path.join('Snaps', 'e2e', '127-0-0-1-snapnatic-e2e-scroll-container.jpg'), `path is Snaps/e2e/127-0-0-1-snapnatic-e2e-scroll-container.jpg (got ${path.relative(downloadDir, file)})`);
-      const bytes = fs.readFileSync(file);
-      assert(bytes[0] === 0xff && bytes[1] === 0xd8, 'file is a JPEG');
-      // JPEG dimensions from the SOF0 marker.
-      let pos = 2;
-      let dims = null;
-      while (pos < bytes.length) {
-        if (bytes[pos] !== 0xff) { pos += 1; continue; }
-        const marker = bytes[pos + 1];
-        if (marker >= 0xc0 && marker <= 0xc3) {
-          dims = { height: bytes.readUInt16BE(pos + 5), width: bytes.readUInt16BE(pos + 7) };
-          break;
-        }
-        pos += 2 + bytes.readUInt16BE(pos + 2);
-      }
-      assert(dims, 'found JPEG dimensions');
+      const dims = jpegSize(fs.readFileSync(file));
       log(`  image: ${dims.width}x${dims.height}`);
       const expectedHeight = TOTAL_HEIGHT * page.viewport.dpr;
       assert(dims.height === expectedHeight, `height ${dims.height} equals container scroll height ${expectedHeight}`);
@@ -619,9 +646,12 @@ async function main() {
   log('All tests passed');
 }
 
-export { sleep, log, findChrome, waitFor, Cdp, prepareExtension, launchChrome, fetchJson, findDownloadedFile };
+export {
+  sleep, log, findChrome, waitFor, Cdp, prepareExtension, launchChrome, fetchJson, findDownloadedFile,
+  assert, closeTo, decodePng, jpegSize, checkWindowCapture, checkRestored, startServer, PAGE_STATE, TOTAL_HEIGHT, TALL_PAGE_HEIGHT,
+};
 
-// Run the suite only when executed directly; scripts/store-screenshots.mjs imports the helpers.
+// Run the suite only when executed directly; e2e-firefox.mjs and store-screenshots.mjs import the helpers.
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   main().catch((err) => {
     console.error('[e2e] fatal:', err);

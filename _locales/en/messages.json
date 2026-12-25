@@ -24,10 +24,10 @@
     "message": "Save location"
   },
   "locDefaultTitle": {
-    "message": "Chrome download folder"
+    "message": "Browser download folder"
   },
   "locDefaultDesc": {
-    "message": "Screenshots land wherever Chrome saves your downloads."
+    "message": "Screenshots land wherever your browser saves your downloads."
   },
   "locFolderTitle": {
     "message": "Subfolder inside Downloads"
@@ -45,7 +45,7 @@
     "message": "Opens the system save dialog for every capture, so you can pick any location."
   },
   "locHint": {
-    "message": "Chrome only lets extensions write inside its download folder. Choose “Ask every time” to save anywhere else."
+    "message": "Your browser only lets extensions write inside its download folder. Choose “Ask every time” to save anywhere else."
   },
   "secFormat": {
     "message": "Image format"
@@ -114,10 +114,10 @@
     "message": "not set"
   },
   "scChange": {
-    "message": "Change in Chrome"
+    "message": "Change in browser"
   },
   "scHint": {
-    "message": "Chrome manages extension shortcuts on its own settings page."
+    "message": "Your browser manages extension shortcuts on its own settings page."
   },
   "secPrivacy": {
     "message": "Privacy first"
@@ -157,7 +157,7 @@
     }
   },
   "errRestricted": {
-    "message": "Chrome does not allow screenshots of this page."
+    "message": "Your browser does not allow screenshots of this page."
   },
   "errBusy": {
     "message": "A capture is already running in this tab."

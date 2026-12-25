@@ -11,6 +11,8 @@ import {
 } from '../lib/filename.js';
 import { normalizeSettings, DEFAULTS } from '../lib/settings.js';
 import { directionFor, isolateLtr } from '../lib/locale.js';
+import { captureScale } from '../lib/stitcher.js';
+import { firefoxManifest } from './build-firefox.mjs';
 
 const fixedDate = new Date(2026, 8, 2, 14, 5, 9);
 
@@ -121,6 +123,14 @@ test('normalizeSettings repairs invalid values', () => {
   assert.equal(normalizeSettings({ saveMode: 'ask', format: 'jpeg' }).format, 'jpeg');
 });
 
+test('captureScale is exact at fractional scales and never trusts a wrong devicePixelRatio', () => {
+  assert.equal(captureScale(1280, { w: 1280, dpr: 1 }), 1);
+  assert.equal(captureScale(2560, { w: 1280, dpr: 2 }), 2);
+  assert.equal(captureScale(1281, { w: 853, dpr: 1.5 }), 1.5);   // 853.33 CSS px, reported as 853
+  assert.equal(captureScale(1280, { w: 1280, dpr: 2 }), 1);      // emulated, not what was captured
+  assert.equal(captureScale(1280, { w: 640 }), 2);
+});
+
 // -----------------------------------------------------------------------------
 // Locales
 // -----------------------------------------------------------------------------
@@ -137,7 +147,13 @@ const STORE_LOCALES = new Set([
   'ml', 'mr', 'ms', 'nl', 'no', 'pl', 'pt_BR', 'pt_PT', 'ro', 'ru', 'sk', 'sl', 'sr', 'sv', 'sw', 'ta',
   'te', 'th', 'tr', 'uk', 'vi', 'zh_CN', 'zh_TW',
 ]);
-const MAX_NAME_LENGTH = 75;         // manifest "name"
+// Locales addons.mozilla.org can show a listing in. Firefox itself uses every locale.
+// es_419 stands for its three American variants: es-AR, es-CL and es-MX.
+// https://github.com/mozilla/addons-server/blob/master/src/olympia/core/languages.py (PROD_LANGUAGES)
+const AMO_LOCALES = [
+  'de', 'en', 'es', 'es_419', 'fa', 'fr', 'it', 'ja', 'ko', 'pl', 'pt_BR', 'pt_PT', 'ru', 'tr', 'uk', 'vi', 'zh_CN', 'zh_TW',
+];
+const MAX_NAME_LENGTH = 45;         // manifest "name": 75 in the Chrome Web Store, 45 on addons.mozilla.org
 const MAX_DESCRIPTION_LENGTH = 132; // manifest "description"
 
 const locales = fs.readdirSync(LOCALES_DIR, { withFileTypes: true })
@@ -198,7 +214,7 @@ test('every locale names itself and keeps brand strings untouched', () => {
   }
 });
 
-test('store name and description fit the Chrome Web Store limits in every locale', () => {
+test('store name and description fit the limits of both stores in every locale', () => {
   for (const locale of locales) {
     const messages = readMessages(locale);
     const name = length(messages.extName.message);
@@ -218,11 +234,43 @@ test('the hint about "Ask every time" quotes that option by its exact label', ()
   }
 });
 
+test('no message names a browser, since all of them are shown in both', () => {
+  for (const locale of locales) {
+    for (const [key, { message }] of Object.entries(readMessages(locale))) {
+      assert.doesNotMatch(message, /chrome|firefox/i, `${locale}.${key}`);
+    }
+  }
+});
+
+test('the Firefox manifest differs from the Chrome one only where it has to', () => {
+  const chrome = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
+  const firefox = firefoxManifest(chrome);
+  const changed = [...new Set([...Object.keys(chrome), ...Object.keys(firefox)])]
+    .filter((key) => JSON.stringify(chrome[key]) !== JSON.stringify(firefox[key]));
+  assert.deepEqual(changed.sort(), ['action', 'background', 'browser_specific_settings', 'minimum_chrome_version', 'permissions']);
+  assert.deepEqual(firefox.background, { scripts: ['background.js'], type: 'module' });
+  assert.deepEqual(firefox.permissions, ['activeTab', 'scripting', 'storage', 'downloads']);
+  assert.deepEqual(firefox.browser_specific_settings.gecko.data_collection_permissions, { required: ['none'] });
+});
+
+test('the Firefox listing has a description in every locale addons.mozilla.org supports', () => {
+  const files = fs.readdirSync(path.join(ROOT, 'store', 'firefox', 'descriptions')).sort();
+  assert.deepEqual(files, AMO_LOCALES.map((locale) => `${locale}.txt`).sort());
+  for (const [store, own, other] of [['firefox', /Firefox/, /Chrome/], ['chrome', /Chrome/, /Firefox/]]) {
+    const dir = path.join(ROOT, 'store', store, 'descriptions');
+    for (const file of fs.readdirSync(dir)) {
+      const text = fs.readFileSync(path.join(dir, file), 'utf8');
+      assert.match(text, own, `store/${store}/descriptions/${file}`);
+      assert.doesNotMatch(text, other, `store/${store}/descriptions/${file}`);
+    }
+  }
+});
+
 test('every locale has its Chrome Web Store description and screenshot copy', () => {
-  const copy = JSON.parse(fs.readFileSync(path.join(ROOT, 'store', 'screenshots.json'), 'utf8'));
+  const copy = JSON.parse(fs.readFileSync(path.join(ROOT, 'store', 'chrome', 'screenshots.json'), 'utf8'));
   assert.deepEqual(Object.keys(copy).sort(), locales);
   for (const locale of locales) {
-    assert.ok(fs.existsSync(path.join(ROOT, 'store', 'descriptions', `${locale}.txt`)), `${locale}: store description missing`);
+    assert.ok(fs.existsSync(path.join(ROOT, 'store', 'chrome', 'descriptions', `${locale}.txt`)), `${locale}: store description missing`);
     const { headline, sub, or } = copy[locale];
     assert.ok(Array.isArray(headline) && headline.length === 2 && sub && or, `${locale}: incomplete screenshot copy`);
   }
@@ -240,13 +288,16 @@ test('no text holds invisible characters beyond the ones its script needs', () =
     .map((char) => `U+${char.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}`);
   const read = (...file) => fs.readFileSync(path.join(ROOT, ...file), 'utf8');
   for (const locale of locales) {
-    assert.deepEqual(unexpected(read('store', 'descriptions', `${locale}.txt`)), [], `${locale}: store description`);
+    assert.deepEqual(unexpected(read('store', 'chrome', 'descriptions', `${locale}.txt`)), [], `${locale}: Chrome description`);
+    if (AMO_LOCALES.includes(locale)) {
+      assert.deepEqual(unexpected(read('store', 'firefox', 'descriptions', `${locale}.txt`)), [], `${locale}: Firefox description`);
+    }
     for (const [key, { message }] of Object.entries(readMessages(locale))) {
       assert.deepEqual(unexpected(message), [], `${locale}.${key}`);
     }
   }
   for (const file of ['screenshots.json', 'promo.json']) {
-    assert.deepEqual(unexpected(read('store', file)), [], `store/${file}`);
+    assert.deepEqual(unexpected(read('store', 'chrome', file)), [], `store/chrome/${file}`);
   }
 });
 

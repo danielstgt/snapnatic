@@ -24,10 +24,10 @@
     "message": "Onde guardar"
   },
   "locDefaultTitle": {
-    "message": "Pasta de transferências do Chrome"
+    "message": "Pasta de transferências do navegador"
   },
   "locDefaultDesc": {
-    "message": "As capturas vão para onde o Chrome guarda as suas transferências."
+    "message": "As capturas vão para onde o navegador guarda as suas transferências."
   },
   "locFolderTitle": {
     "message": "Subpasta em Transferências"
@@ -45,7 +45,7 @@
     "message": "Abre a caixa de diálogo de gravação do sistema em cada captura, para poder escolher qualquer local."
   },
   "locHint": {
-    "message": "O Chrome só permite que as extensões guardem ficheiros na sua pasta de transferências. Escolha «Perguntar sempre» para guardar noutro local."
+    "message": "O navegador só permite que as extensões guardem ficheiros na sua pasta de transferências. Escolha «Perguntar sempre» para guardar noutro local."
   },
   "secFormat": {
     "message": "Formato da imagem"
@@ -114,10 +114,10 @@
     "message": "não definido"
   },
   "scChange": {
-    "message": "Alterar no Chrome"
+    "message": "Alterar no navegador"
   },
   "scHint": {
-    "message": "O Chrome gere os atalhos das extensões numa página de definições própria."
+    "message": "O navegador gere os atalhos das extensões numa página de definições própria."
   },
   "secPrivacy": {
     "message": "Privacidade em primeiro lugar"
@@ -157,7 +157,7 @@
     }
   },
   "errRestricted": {
-    "message": "O Chrome não permite capturas de ecrã desta página."
+    "message": "O navegador não permite capturas de ecrã desta página."
   },
   "errBusy": {
     "message": "Já está a decorrer uma captura neste separador."

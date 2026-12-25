@@ -24,10 +24,10 @@
     "message": "儲存位置"
   },
   "locDefaultTitle": {
-    "message": "Chrome 下載資料夾"
+    "message": "瀏覽器的下載資料夾"
   },
   "locDefaultDesc": {
-    "message": "螢幕截圖會儲存到 Chrome 存放下載檔案的位置。"
+    "message": "螢幕截圖會儲存到瀏覽器存放下載檔案的位置。"
   },
   "locFolderTitle": {
     "message": "下載資料夾中的子資料夾"
@@ -45,7 +45,7 @@
     "message": "每次擷取時都會開啟系統的儲存對話方塊，讓你自由選擇位置。"
   },
   "locHint": {
-    "message": "Chrome 只允許擴充功能將檔案寫入下載資料夾。如要儲存到其他位置，請選擇「每次都詢問」。"
+    "message": "瀏覽器只允許擴充功能將檔案寫入下載資料夾。如要儲存到其他位置，請選擇「每次都詢問」。"
   },
   "secFormat": {
     "message": "圖片格式"
@@ -114,10 +114,10 @@
     "message": "未設定"
   },
   "scChange": {
-    "message": "在 Chrome 中變更"
+    "message": "在瀏覽器中變更"
   },
   "scHint": {
-    "message": "擴充功能的快速鍵是由 Chrome 在專屬的設定頁面統一管理。"
+    "message": "擴充功能的快速鍵是由瀏覽器在專屬的設定頁面統一管理。"
   },
   "secPrivacy": {
     "message": "隱私優先"
@@ -157,7 +157,7 @@
     }
   },
   "errRestricted": {
-    "message": "Chrome 不允許擷取這個頁面的螢幕截圖。"
+    "message": "瀏覽器不允許擷取這個頁面的螢幕截圖。"
   },
   "errBusy": {
     "message": "這個分頁已有擷取作業正在進行。"

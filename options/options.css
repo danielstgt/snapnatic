@@ -347,6 +347,20 @@ body {
   background: var(--orange);
   box-shadow: var(--shadow-xs);
 }
+.range::-moz-range-track {
+  height: 8px;
+  background: var(--ink);
+  border-radius: var(--radius-pill);
+}
+.range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 30px;
+  height: 30px;
+  border: var(--border);
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: var(--shadow-xs);
+}
 .range:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; border-radius: var(--radius-md); }
 
 /* ---------- Inputs & buttons ---------- */

@@ -24,10 +24,10 @@
     "message": "Lokasi simpanan"
   },
   "locDefaultTitle": {
-    "message": "Folder muat turun Chrome"
+    "message": "Folder muat turun pelayar"
   },
   "locDefaultDesc": {
-    "message": "Tangkapan skrin disimpan di tempat Chrome menyimpan muat turun anda."
+    "message": "Tangkapan skrin disimpan di tempat pelayar menyimpan muat turun anda."
   },
   "locFolderTitle": {
     "message": "Subfolder dalam folder Muat Turun"
@@ -45,7 +45,7 @@
     "message": "Membuka dialog simpan sistem bagi setiap tangkapan, supaya anda boleh memilih mana-mana lokasi."
   },
   "locHint": {
-    "message": "Chrome hanya membenarkan sambungan menulis di dalam folder muat turunnya. Pilih “Tanya setiap kali” untuk menyimpan di tempat lain."
+    "message": "Pelayar hanya membenarkan sambungan menulis di dalam folder muat turunnya. Pilih “Tanya setiap kali” untuk menyimpan di tempat lain."
   },
   "secFormat": {
     "message": "Format imej"
@@ -114,10 +114,10 @@
     "message": "tidak ditetapkan"
   },
   "scChange": {
-    "message": "Tukar dalam Chrome"
+    "message": "Tukar dalam pelayar"
   },
   "scHint": {
-    "message": "Chrome mengurus pintasan sambungan pada halaman tetapannya sendiri."
+    "message": "Pelayar mengurus pintasan sambungan pada halaman tetapannya sendiri."
   },
   "secPrivacy": {
     "message": "Privasi diutamakan"
@@ -157,7 +157,7 @@
     }
   },
   "errRestricted": {
-    "message": "Chrome tidak membenarkan tangkapan skrin halaman ini."
+    "message": "Pelayar tidak membenarkan tangkapan skrin halaman ini."
   },
   "errBusy": {
     "message": "Tangkapan sedang berjalan dalam tab ini."

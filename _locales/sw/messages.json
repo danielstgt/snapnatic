@@ -24,10 +24,10 @@
     "message": "Mahali pa kuhifadhi"
   },
   "locDefaultTitle": {
-    "message": "Folda ya vipakuliwa ya Chrome"
+    "message": "Folda ya vipakuliwa ya kivinjari"
   },
   "locDefaultDesc": {
-    "message": "Picha za skrini huhifadhiwa mahali ambapo Chrome huhifadhi vipakuliwa vyako."
+    "message": "Picha za skrini huhifadhiwa mahali ambapo kivinjari huhifadhi vipakuliwa vyako."
   },
   "locFolderTitle": {
     "message": "Folda ndogo ndani ya Vipakuliwa"
@@ -45,7 +45,7 @@
     "message": "Hufungua kidirisha cha mfumo cha kuhifadhi kwa kila picha ya skrini, ili uweze kuchagua mahali popote."
   },
   "locHint": {
-    "message": "Chrome huruhusu viendelezi kuandika ndani ya folda yake ya vipakuliwa pekee. Chagua “Uliza kila wakati” ili kuhifadhi mahali pengine popote."
+    "message": "Kivinjari huruhusu viendelezi kuandika ndani ya folda yake ya vipakuliwa pekee. Chagua “Uliza kila wakati” ili kuhifadhi mahali pengine popote."
   },
   "secFormat": {
     "message": "Muundo wa picha"
@@ -114,10 +114,10 @@
     "message": "haujawekwa"
   },
   "scChange": {
-    "message": "Badilisha kwenye Chrome"
+    "message": "Badilisha kwenye kivinjari"
   },
   "scHint": {
-    "message": "Chrome hudhibiti mikato ya viendelezi kwenye ukurasa wake wa mipangilio."
+    "message": "Kivinjari hudhibiti mikato ya viendelezi kwenye ukurasa wake wa mipangilio."
   },
   "secPrivacy": {
     "message": "Faragha kwanza"
@@ -157,7 +157,7 @@
     }
   },
   "errRestricted": {
-    "message": "Chrome hairuhusu kupiga picha za skrini za ukurasa huu."
+    "message": "Kivinjari hakiruhusu kupiga picha za skrini za ukurasa huu."
   },
   "errBusy": {
     "message": "Upigaji picha tayari unaendelea kwenye kichupo hiki."
